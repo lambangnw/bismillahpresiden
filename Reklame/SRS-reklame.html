@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRS SIPAREK - Ultimate Full Specification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Mengadopsi Style FKG.html */
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #f9fafb;
+        }
+
+        .chapter-counter {
+            counter-reset: section;
+        }
+
+        .chapter-title::before {
+            counter-increment: section;
+            content: counter(section) ". ";
+        }
+
+        /* Custom scrollbar untuk tabel mockup */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .mockup-screen {
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+
+            .shadow-lg,
+            .shadow-sm {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation (Sticky) -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+                        <i class="fa-solid fa-file-invoice-dollar text-2xl"></i>
+                    </div>
+                    <div>
+                        <span
+                            class="font-extrabold text-2xl tracking-tight text-gray-900 block leading-none">SIPAREK</span>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Tax System SRS</span>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-gray-500">
+                    <a href="#pendahuluan" class="hover:text-indigo-600 transition-colors">Intro</a>
+                    <a href="#aktor" class="hover:text-indigo-600 transition-colors">Aktor</a>
+                    <a href="#alur-proses" class="hover:text-indigo-600 transition-colors">Alur</a>
+                    <a href="#kategori" class="hover:text-indigo-600 transition-colors">Objek</a>
+                    <a href="#spesifikasi" class="hover:text-indigo-600 transition-colors">Database</a>
+                    <a href="#kalkulasi" class="hover:text-indigo-600 transition-colors">Logic</a>
+                    <a href="#dokumen-resmi-output" class="hover:text-indigo-600 transition-colors">Dokumen</a>
+                    <a href="#peta-fitur" class="hover:text-indigo-600 transition-colors">Fitur</a>
+                    <a href="#mockup"
+                        class="px-4 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-all shadow-md shadow-indigo-200">
+                        <i class="fa-solid fa-desktop mr-2"></i>Mockup
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-14 chapter-counter">
+
+        <!-- Header Document -->
+        <div class="text-center mb-20 border-b pb-12">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">Spesifikasi Kebutuhan
+                Perangkat Lunak</h1>
+            <p class="text-2xl md:text-3xl text-gray-500 font-light">Sistem Informasi Pajak Reklame Daerah</p>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-6 text-lg text-gray-500 font-medium">
+                <span class="bg-white px-4 py-2 rounded-lg border shadow-sm"><i
+                        class="fas fa-code-branch mr-2 text-indigo-500"></i>Versi 3.0 (Full Spec Update)</span>
+                <span class="bg-white px-4 py-2 rounded-lg border shadow-sm"><i
+                        class="fas fa-building-columns mr-2 text-indigo-500"></i>Compliance: Perda No. 12/2011</span>
+                <span class="bg-white px-4 py-2 rounded-lg border shadow-sm text-green-600"><i
+                        class="fas fa-check-circle mr-2"></i>Approved for Dev</span>
+            </div>
+        </div>
+
+        <!-- 0. Dasar Hukum (NEW SECTION) -->
+        <section id="dasar-hukum"
+            class="mb-16 bg-gradient-to-br from-blue-50 to-indigo-50 p-10 md:p-12 rounded-3xl shadow-lg border-2 border-blue-100">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-10 border-l-8 border-blue-600 pl-6">
+                Dasar Hukum</h2>
+            <p class="text-lg text-gray-700 mb-8">SIPAREK dikembangkan berdasarkan peraturan perundang-undangan yang
+                berlaku di Indonesia, khususnya terkait Pajak Reklame sebagai salah satu jenis Pajak Daerah.</p>
+
+            <!-- UU 1/2022 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-2 border-blue-200 mb-6">
+                <div class="flex items-start gap-4 mb-4">
+                    <div
+                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-blue-900 mb-2">📜 Undang-Undang Nomor 1 Tahun 2022</h3>
+                        <p class="text-gray-600"><strong>Tentang</strong>: Hubungan Keuangan antara Pemerintah Pusat dan
+                            Pemerintahan Daerah (HKPD)</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4"><strong>Relevansi</strong>: Menggantikan UU No. 28 Tahun 2009, mengatur
+                    kewenangan daerah dalam pemungutan Pajak Reklame.</p>
+                <div class="bg-blue-50 p-6 rounded-xl">
+                    <p class="font-bold text-blue-900 mb-3">Pasal Kunci:</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 58</strong>:
+                                Objek Pajak Reklame (9 jenis reklame yang dapat dikenakan pajak)</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 59</strong>:
+                                Subjek Pajak dan Wajib Pajak Reklame</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 60</strong>:
+                                Dasar Pengenaan Pajak (Nilai Sewa Reklame/NSR)</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 61</strong>:
+                                Tarif Pajak Reklame (maksimal 25%, tambahan 25% untuk rokok/alkohol)</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 62</strong>:
+                                Wilayah Pemungutan</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 63</strong>:
+                                Masa Pajak dan Saat Terutang</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span><strong>Pasal 64</strong>:
+                                Tata Cara Pemungutan</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PP 35/2023 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-2 border-indigo-200 mb-6">
+                <div class="flex items-start gap-4 mb-4">
+                    <div
+                        class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-indigo-900 mb-2">📋 Peraturan Pemerintah Nomor 35 Tahun 2023
+                        </h3>
+                        <p class="text-gray-600"><strong>Tentang</strong>: Ketentuan Umum Pajak Daerah dan Retribusi
+                            Daerah</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4"><strong>Relevansi</strong>: Aturan pelaksanaan dari UU No. 1 Tahun 2022,
+                    mengatur teknis pemungutan Pajak Reklame.</p>
+                <div class="bg-indigo-50 p-6 rounded-xl">
+                    <p class="font-bold text-indigo-900 mb-3">Cakupan:</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-indigo-500 mt-1 mr-3"></i><span>Tata cara pendaftaran
+                                objek pajak</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-indigo-500 mt-1 mr-3"></i><span>Prosedur penetapan
+                                pajak</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-indigo-500 mt-1 mr-3"></i><span>Mekanisme pembayaran dan
+                                penagihan</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-indigo-500 mt-1 mr-3"></i><span>Sanksi administratif
+                                (bunga 2% per bulan, maksimal 24 bulan)</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-indigo-500 mt-1 mr-3"></i><span>Pengurangan, keringanan,
+                                dan pembebasan pajak</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Perda -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-2 border-slate-200">
+                <div class="flex items-start gap-4 mb-4">
+                    <div
+                        class="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">🏛️ Peraturan Daerah Kabupaten Seluma</h3>
+                        <p class="text-gray-600"><strong>Tentang</strong>: Pajak Reklame (contoh implementasi lokal)</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 mb-4"><strong>Relevansi</strong>: Mengatur spesifikasi teknis untuk wilayah
+                    Kabupaten Seluma.</p>
+                <div class="bg-slate-50 p-6 rounded-xl">
+                    <p class="font-bold text-slate-900 mb-3">Ketentuan Lokal:</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-slate-500 mt-1 mr-3"></i><span>Klasifikasi jalan: Protokol
+                                A, Protokol B, Jalan Lingkungan</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-slate-500 mt-1 mr-3"></i><span>Nilai Sewa Reklame (NSR)
+                                per m² untuk setiap jenis dan lokasi</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-slate-500 mt-1 mr-3"></i><span>Tarif pajak spesifik (≤ 25%
+                                sesuai UU)</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-slate-500 mt-1 mr-3"></i><span>Prosedur administrasi
+                                lokal</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Summary Table -->
+            <div class="mt-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Ringkasan Ketentuan Pajak Reklame</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-base divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600">Aspek</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600">Ketentuan</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600">Dasar Hukum</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Objek Pajak</td>
+                                <td class="px-6 py-4 text-gray-700">9 jenis reklame (papan, kain, melekat, selebaran,
+                                    berjalan, udara, suara, film, peragaan)</td>
+                                <td class="px-6 py-4 text-gray-600">Pasal 58 UU 1/2022</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Pengecualian</td>
+                                <td class="px-6 py-4 text-gray-700">Reklame pemerintah, partai politik (kampanye),
+                                    sosial/keagamaan</td>
+                                <td class="px-6 py-4 text-gray-600">Pasal 58 UU 1/2022</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Dasar Pengenaan</td>
+                                <td class="px-6 py-4 text-gray-700">Nilai Sewa Reklame (NSR)</td>
+                                <td class="px-6 py-4 text-gray-600">Pasal 60 UU 1/2022</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Tarif Normal</td>
+                                <td class="px-6 py-4 text-gray-700">Maksimal 25%</td>
+                                <td class="px-6 py-4 text-gray-600">Pasal 61 UU 1/2022</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Tarif Khusus</td>
+                                <td class="px-6 py-4 text-gray-700">Tambahan 25% untuk produk rokok/alkohol (total
+                                    31.25%)</td>
+                                <td class="px-6 py-4 text-gray-600">Pasal 61 UU 1/2022</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Sanksi Keterlambatan</td>
+                                <td class="px-6 py-4 text-gray-700">Bunga 2% per bulan (maksimal 24 bulan = 48%)</td>
+                                <td class="px-6 py-4 text-gray-600">PP 35/2023</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Metode Pemungutan</td>
+                                <td class="px-6 py-4 text-gray-700">Self Assessment atau Official Assessment</td>
+                                <td class="px-6 py-4 text-gray-600">Pasal 64 UU 1/2022</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. Pendahuluan -->
+        <section id="pendahuluan" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-8 border-l-8 border-indigo-600 pl-6">
+                Pendahuluan</h2>
+            <div class="prose max-w-none text-gray-600 text-lg leading-relaxed">
+                <h3 class="font-bold text-gray-900 mt-6 text-2xl">1.1 Latar Belakang</h3>
+                <p class="mb-6">
+                    Aplikasi SIPAREK dirancang untuk memodernisasi proses pemungutan pajak reklame yang selama ini
+                    manual. Sistem ini menerapkan metode <strong>Self-Assessment</strong> dimana Wajib Pajak melaporkan
+                    sendiri objek pajaknya secara digital.
+                </p>
+
+                <h3 class="font-bold text-gray-900 mt-8 text-2xl">1.2 Ruang Lingkup</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+                    <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                        <h4 class="font-bold text-indigo-900 mb-2 flex items-center"><i
+                                class="fa-solid fa-list-check mr-3"></i>Manajemen Objek</h4>
+                        <p>Mengelola 10 kategori reklame mulai dari Videotron (Digital) hingga Spanduk (Insidentil) dan
+                            Reklame Udara.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                        <h4 class="font-bold text-indigo-900 mb-2 flex items-center"><i
+                                class="fa-solid fa-calculator mr-3"></i>Kalkulasi Otomatis</h4>
+                        <p>Penghitungan Nilai Sewa Reklame (NSR) dan Pajak Terutang (25%) secara <em>real-time</em>
+                            berdasarkan variabel input.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.3 Aktor & Hak Akses (NEW) -->
+        <section id="aktor" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-8 border-l-8 border-indigo-600 pl-6">
+                Aktor & Hak Akses</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-base divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left font-bold text-gray-600">Aktor</th>
+                            <th class="px-6 py-4 text-left font-bold text-gray-600">Peran & Hak Akses</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Wajib Pajak (WP)</strong></td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <strong>Jalur Offline:</strong> Menyerahkan berkas fisik/softcopy ke Front Office.<br>
+                                <strong>Jalur Online (Self-Service):</strong> Login ke portal WP, mendaftarkan reklame
+                                baru, upload dokumen persyaratan, memantau status permohonan, melakukan pembayaran, dan
+                                melihat riwayat transaksi.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Front Office (Pelayanan)</strong>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">Menerima berkas dari Wajib Pajak (walk-in), mengelola
+                                antrian pelayanan, menerima & me-review berkas online dari WP, input data pendaftaran,
+                                mencetak SPTPD, memproses pembayaran di loket (kasir), dan mencetak laporan harian
+                                penerimaan.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Bidang Penetapan
+                                    (Verifikator)</strong></td>
+                            <td class="px-6 py-4 text-gray-700">Menerima daftar berkas masuk, memverifikasi kelengkapan
+                                data & dokumen, mengajukan survey lapangan jika data meragukan, menyetujui/menolak
+                                permohonan dengan rekomendasi ke Kabid, dan membuat Nota Perhitungan Pajak.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Surveyor</strong></td>
+                            <td class="px-6 py-4 text-gray-700">Menerima daftar tugas survey, melakukan pengukuran ulang
+                                dimensi reklame di lapangan, mengisi form survey & upload foto dokumentasi, membuat
+                                Berita Acara Survey, melaporkan reklame ilegal/tidak terdaftar, dan melihat laporan
+                                kinerja survey.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Kepala Bidang (Kabid)</strong></td>
+                            <td class="px-6 py-4 text-gray-700">Melihat dashboard ringkasan, mereview daftar permohonan
+                                yang menunggu approval, melakukan approval/reject penetapan SKPD dengan tanda tangan
+                                elektronik, dan melihat laporan pendapatan pajak reklame.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Kepala Dinas (Kadis)</strong></td>
+                            <td class="px-6 py-4 text-gray-700">Akses read-only dashboard eksekutif: melihat KPI
+                                pendapatan daerah, realisasi vs target, grafik tren bulanan, distribusi pendapatan per
+                                kategori reklame, top wajib pajak, dan analisis per kelas jalan.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Bidang Penagihan</strong></td>
+                            <td class="px-6 py-4 text-gray-700">Menerbitkan kode billing setelah SKPD disetujui Kabid,
+                                monitoring status pembayaran (lunas/belum bayar), melakukan rekonsiliasi pembayaran
+                                dengan data bank, mencetak SKPD & dokumen tagihan, dan mengexport data laporan
+                                penagihan.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900"><strong>Admin Sistem</strong></td>
+                            <td class="px-6 py-4 text-gray-700">Mengelola master tarif pajak per kategori & kelas jalan,
+                                mengelola master referensi (kategori reklame, kelas jalan), mengatur konfigurasi sistem
+                                (persentase tarif, denda), mengelola akun pengguna & role, dan melihat audit log
+                                aktivitas sistem.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. Alur Proses Bisnis (NEW) -->
+        <section id="alur-proses" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-10 border-l-8 border-indigo-600 pl-6">
+                Alur Proses Bisnis</h2>
+
+            <!-- 2.1 Alur Pendaftaran -->
+            <h3 class="font-bold text-gray-900 mt-6 text-2xl mb-4">2.1 Alur Pendaftaran & Pendataan (Front Office)</h3>
+            <p class="mb-4 text-gray-600">Proses pendaftaran dimulai dari Front Office yang menginput data berdasarkan
+                berkas Wajib Pajak.</p>
+            <div class="mermaid bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 overflow-x-auto">
+                graph TD
+                WP[Wajib Pajak] -->|1. Bawa Berkas| FO[Front Office]
+                FO -->|2. Input Data & Upload Dokumen| D[Dashboard FO]
+                D -->|3. Input Dimensi & Lokasi| C[Kalkulator Pajak]
+                C -->|4. Generate Tanda Terima| P[Cetak Tanda Terima]
+                P -->|5. Serahkan ke WP| WP
+                D -->|6. Submit ke Sistem| S[Sistem : Pending Verifikasi]
+            </div>
+
+            <!-- 2.2 Alur Verifikasi -->
+            <h3 class="font-bold text-gray-900 mt-6 text-2xl mb-4">2.2 Alur Verifikasi & Penetapan</h3>
+            <p class="mb-4 text-gray-600">Proses validasi data oleh petugas Bidang Penetapan sebelum penetapan pajak.
+            </p>
+            <div class="mermaid bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 overflow-x-auto">
+                graph TD
+                S[Sistem : List Masuk] -->|1. Cek Kelengkapan| V[Bidang Penetapan]
+                V --> DEC{Data Valid?}
+                DEC -->|Tidak/Kurang Jelas| SV[Assign Surveyor]
+                SV -->|Survey Lapangan| L[Laporan Hasil Survey]
+                L --> V
+
+                DEC -->|Data Valid & Sesuai| A[Approval Kabid]
+                DEC -->|Data Salah/Ditolak| R[Revisi ke WP]
+
+                A -->|Approve| B[Bidang Penagihan]
+                A -->|Reject| V
+
+                B -->|Release Kode Billing| SK[Terbit SKPD & Kode Bayar]
+                SK -->|Notifikasi WhatsApp| WP[Wajib Pajak]
+            </div>
+
+            <!-- 2.3 Alur Pembayaran -->
+            <h3 class="font-bold text-gray-900 mt-6 text-2xl mb-4">2.3 Alur Pembayaran & Izin Tayang</h3>
+            <p class="mb-4 text-gray-600">Penyelesaian kewajiban pajak dan penerbitan izin penyelenggaraan reklame.</p>
+            <div class="mermaid bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 overflow-x-auto">
+                graph TD
+                WP[Wajib Pajak] -->|1. Bayar via VA/QRIS| B[Bank / Payment Gateway]
+                B -->|2. Callback Lunas| S[Sistem SIPAREK]
+                S -->|3. Update Status: LUNAS| D[Database]
+                D -->|4. Generate QR Izin| PDF[Cetak Izin & Stiker]
+                PDF -->|5. Download| WP
+            </div>
+
+            <!-- 2.4 Alur Pendaftaran Online -->
+            <h3 class="font-bold text-gray-900 mt-10 text-2xl mb-4">2.4 Alur Pendaftaran Online (Wajib Pajak)</h3>
+            <p class="mb-4 text-gray-600">Wajib Pajak dapat melakukan pendaftaran reklame secara online melalui portal
+                self-service tanpa perlu datang ke kantor.</p>
+            <div class="mermaid bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 overflow-x-auto">
+                graph TD
+                A[WP Login Portal] -->|1. Pilih Daftar Reklame| B[Isi Form Data Reklame]
+                B -->|2. Input Dimensi & Lokasi| C[Upload Dokumen Persyaratan]
+                C -->|3. Review Data| D[Halaman Review & Konfirmasi]
+                D -->|4. Submit| E[Sistem: Berkas Online Masuk]
+                E -->|5. Notifikasi| FO[Front Office: Antrian Berkas Online]
+                FO -->|6. Review & Validasi| G{Berkas Lengkap?}
+                G -->|Ya| H[Teruskan ke Penetapan]
+                G -->|Tidak| I[Kembalikan ke WP]
+            </div>
+
+            <!-- 2.5 Alur Penerbitan Dokumen Resmi -->
+            <h3 class="font-bold text-gray-900 mt-10 text-2xl mb-4">2.5 Alur Penerbitan Dokumen Resmi</h3>
+            <p class="mb-4 text-gray-600">Siklus hidup dokumen resmi yang diterbitkan sistem pada setiap tahap proses
+                bisnis.</p>
+            <div class="mermaid bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 overflow-x-auto">
+                graph LR
+                A[Pendaftaran] -->|WP / FO| B[SPTPD]
+                B -->|Penetapan| V[Verifikasi Berkas]
+                V -->|Surveyor| S[Survey Lapangan]
+                S -->|Verifikator| C[Nota Perhitungan]
+                C -->|Kabid Approve| D[SKPD]
+                D -->|Pembayaran| E[SSPD]
+                E --> F[Arsip Lengkap]
+            </div>
+
+            <!-- 2.6 Alur Administrasi Sistem -->
+            <h3 class="font-bold text-gray-900 mt-10 text-2xl mb-4">2.6 Alur Administrasi Sistem</h3>
+            <p class="mb-4 text-gray-600">Pengelolaan konfigurasi dan master data oleh Admin Sistem untuk memastikan
+                operasional berjalan lancar.</p>
+            <div class="mermaid bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 overflow-x-auto">
+                graph TD
+                ADMIN[Admin Sistem] --> MT[Kelola Master Tarif]
+                ADMIN --> MR[Kelola Master Referensi]
+                ADMIN --> KF[Konfigurasi Sistem]
+                ADMIN --> UM[User Management]
+                ADMIN --> AL[Audit Log]
+                MT -->|Update Tarif| SYS[Sistem Kalkulasi]
+                MR -->|Update Kategori| SYS
+                KF -->|Set Persentase & Denda| SYS
+                UM -->|CRUD User & Role| AUTH[Otentikasi]
+                AL -->|Monitor| LOG[Log Aktivitas]
+            </div>
+        </section>
+
+        <!-- 3. Klasifikasi Objek Pajak -->
+        <section id="kategori" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-10 border-l-8 border-blue-500 pl-6">
+                Klasifikasi Objek Pajak</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Group A -->
+                <div
+                    class="border-2 border-blue-50 rounded-2xl p-8 bg-gradient-to-br from-white to-blue-50/50 hover:shadow-lg transition-shadow">
+                    <div
+                        class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">A. Reklame Tetap</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1.5 mr-3"></i><span>Billboard / Papan</span>
+                        </li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1.5 mr-3"></i><span>Videotron / LED</span>
+                        </li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-blue-500 mt-1.5 mr-3"></i><span>Reklame Melekat
+                                (Stiker)</span></li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-blue-100">
+                        <span class="text-xs font-bold text-blue-500 uppercase tracking-widest">Satuan Hitung:</span>
+                        <p class="font-bold text-gray-800">Per Masa Pajak (Bulan/Tahun)</p>
+                    </div>
+                </div>
+
+                <!-- Group B -->
+                <div
+                    class="border-2 border-amber-50 rounded-2xl p-8 bg-gradient-to-br from-white to-amber-50/50 hover:shadow-lg transition-shadow">
+                    <div
+                        class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">B. Insidentil</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-amber-500 mt-1.5 mr-3"></i><span>Kain / Spanduk</span>
+                        </li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-amber-500 mt-1.5 mr-3"></i><span>Umbul-umbul</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-amber-500 mt-1.5 mr-3"></i><span>Selebaran / Brosur</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-amber-100">
+                        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest">Satuan Hitung:</span>
+                        <p class="font-bold text-gray-800">Per Item / Hari / Lembar</p>
+                    </div>
+                </div>
+
+                <!-- Group C -->
+                <div
+                    class="border-2 border-emerald-50 rounded-2xl p-8 bg-gradient-to-br from-white to-emerald-50/50 hover:shadow-lg transition-shadow">
+                    <div
+                        class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">C. Reklame Khusus</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-emerald-500 mt-1.5 mr-3"></i><span>Branding
+                                Kendaraan</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-emerald-500 mt-1.5 mr-3"></i><span>Reklame Udara /
+                                Suara</span></li>
+                        <li class="flex items-start"><i
+                                class="fa-solid fa-check text-emerald-500 mt-1.5 mr-3"></i><span>Film / Peragaan</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-emerald-100">
+                        <span class="text-xs font-bold text-emerald-500 uppercase tracking-widest">Satuan Hitung:</span>
+                        <p class="font-bold text-gray-800">Unit / Durasi / Event</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Spesifikasi Database & Form -->
+        <section id="spesifikasi" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-lg border-2 border-slate-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <h2 class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 border-l-8 border-slate-800 pl-6">
+                    Spesifikasi Input Form</h2>
+                <span
+                    class="bg-slate-100 text-slate-700 text-sm font-bold px-4 py-2 rounded-full border border-slate-200">
+                    <i class="fa-solid fa-database mr-2"></i>Database Mapping
+                </span>
+            </div>
+
+            <!-- Table 1: Billboard & Video -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold text-indigo-700 mb-4 flex items-center">
+                    <span
+                        class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">A</span>
+                    Billboard & Videotron
+                </h3>
+                <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+                    <table class="min-w-full text-base divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Field Label</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Column Name</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Data Type</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Validasi Logic
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Masa Pajak</td>
+                                <td class="px-6 py-4 font-mono text-sm text-indigo-600">masa_pajak</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">ENUM</span></td>
+                                <td class="px-6 py-4 text-gray-600">Min. 1 Bulan.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Luas Media</td>
+                                <td class="px-6 py-4 font-mono text-sm text-indigo-600">luas_m2</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">DECIMAL</span></td>
+                                <td class="px-6 py-4 text-gray-600">Panjang x Lebar.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Jumlah Muka</td>
+                                <td class="px-6 py-4 font-mono text-sm text-indigo-600">sisi_tayang</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">INT</span></td>
+                                <td class="px-6 py-4 text-gray-600">Multiplier (x1, x2, x3).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Konten Rokok</td>
+                                <td class="px-6 py-4 font-mono text-sm text-indigo-600">is_rokok</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">BOOL</span></td>
+                                <td class="px-6 py-4 text-gray-600">+25% Surcharge.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Table 2: Spanduk -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold text-amber-700 mb-4 flex items-center">
+                    <span
+                        class="w-8 h-8 rounded bg-amber-100 text-amber-600 flex items-center justify-center mr-3 text-sm">B</span>
+                    Spanduk / Kain (Insidentil)
+                </h3>
+                <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+                    <table class="min-w-full text-base divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Field Label</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Column Name</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Data Type</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Validasi Logic
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Jumlah Unit</td>
+                                <td class="px-6 py-4 font-mono text-sm text-amber-600">qty_item</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">INT</span></td>
+                                <td class="px-6 py-4 text-gray-600">Total pcs yang disebar.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Durasi Pasang</td>
+                                <td class="px-6 py-4 font-mono text-sm text-amber-600">durasi_hari</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">INT</span></td>
+                                <td class="px-6 py-4 text-gray-600">Maksimal 30 Hari.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Jaminan Bongkar</td>
+                                <td class="px-6 py-4 font-mono text-sm text-amber-600">jabong_fee</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">DECIMAL</span></td>
+                                <td class="px-6 py-4 text-gray-600">Wajib bayar di muka.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Table 3: Kendaraan -->
+            <div>
+                <h3 class="text-xl font-bold text-emerald-700 mb-4 flex items-center">
+                    <span
+                        class="w-8 h-8 rounded bg-emerald-100 text-emerald-600 flex items-center justify-center mr-3 text-sm">C</span>
+                    Branding Kendaraan
+                </h3>
+                <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+                    <table class="min-w-full text-base divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Field Label</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Column Name</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Data Type</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-600 tracking-wider">Validasi Logic
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Nomor Polisi</td>
+                                <td class="px-6 py-4 font-mono text-sm text-emerald-600">nopol</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">STRING</span></td>
+                                <td class="px-6 py-4 text-gray-600">Unique per periode.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Jenis Armada</td>
+                                <td class="px-6 py-4 font-mono text-sm text-emerald-600">tipe_kendaraan</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-gray-100 px-2 py-1 rounded text-xs font-bold">ENUM</span></td>
+                                <td class="px-6 py-4 text-gray-600">[Motor, Mobil, Bus, Truk].</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Kalkulasi & Logic (UPDATED: Master Tarif) -->
+        <section id="kalkulasi" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-lg border-2 border-yellow-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <h2
+                    class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 border-l-8 border-yellow-500 pl-6">
+                    Logika Kalkulasi & Master Tarif</h2>
+                <span class="bg-yellow-100 text-yellow-800 text-sm font-bold px-4 py-2 rounded-full">
+                    <i class="fa-solid fa-code mr-2"></i>Core Logic
+                </span>
+            </div>
+
+            <!-- Tabel Master Tarif (New) -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-yellow-800 mb-6 border-b border-yellow-300 pb-2">A. Penentuan
+                    Rate/Bulan (Lookup Table)</h3>
+                <p class="mb-4 text-gray-700">Nilai "Rate/Bulan" diambil dari tabel master tarif berdasarkan kombinasi
+                    <strong>Kelas Jalan</strong> dan <strong>Jenis Reklame</strong>.
+                </p>
+                <div class="overflow-x-auto rounded-xl border border-yellow-200 shadow-sm">
+                    <table class="min-w-full text-base divide-y divide-gray-200 bg-white">
+                        <thead class="bg-yellow-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-bold text-gray-800">Kelas Jalan (Zone ID)</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-800">Jenis Reklame</th>
+                                <th class="px-6 py-4 text-left font-bold text-gray-800">Tarif Dasar / M² / Bulan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Protokol A (Utama)</td>
+                                <td class="px-6 py-4">Videotron / LED</td>
+                                <td class="px-6 py-4 font-mono text-indigo-600 font-bold">Rp 2.500.000</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Protokol A (Utama)</td>
+                                <td class="px-6 py-4">Billboard (Non-LED)</td>
+                                <td class="px-6 py-4 font-mono text-gray-600">Rp 1.500.000</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Protokol B (Sekunder)</td>
+                                <td class="px-6 py-4">Videotron / LED</td>
+                                <td class="px-6 py-4 font-mono text-indigo-600 font-bold">Rp 2.000.000</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Lingkungan</td>
+                                <td class="px-6 py-4">Videotron / LED</td>
+                                <td class="px-6 py-4 font-mono text-indigo-600 font-bold">Rp 1.000.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Rumus Dasar -->
+                <div class="bg-white border-2 border-yellow-100 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-6 border-b pb-2">B. Rumus NSR</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <strong class="block text-gray-700 text-lg mb-2"><i
+                                    class="fa-solid fa-cube mr-2 text-yellow-500"></i>Reklame Permanen</strong>
+                            <code
+                                class="block bg-gray-50 p-4 rounded-xl text-sm font-mono border border-gray-200 text-gray-700">
+                                (Luas x Tarif_Dasar[Lookup] x Masa_Pajak)
+                            </code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rumus Pajak -->
+                <div class="bg-yellow-50 border-2 border-yellow-200 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-6 border-b border-yellow-300 pb-2">C. Total Pajak
+                        Terutang</h3>
+                    <div
+                        class="flex items-center justify-center p-8 bg-white rounded-xl border border-yellow-300 shadow-sm mt-6">
+                        <div class="text-center">
+                            <strong class="text-4xl text-gray-900 block mb-2 tracking-tight">25% x NSR</strong>
+                            <span class="text-gray-500 font-medium">+ Surcharge (Rokok/Alkohol)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Studi Kasus (NEW) -->
+        <section id="studi-kasus" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-lg border-2 border-indigo-50">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-10 border-l-8 border-indigo-600 pl-6">
+                Studi Kasus & Contoh Perhitungan</h2>
+            <p class="mb-8 text-lg text-gray-600">Berikut adalah simulasi riil perhitungan pajak untuk memandu tim
+                pengembang dalam memverifikasi logika backend.</p>
+
+            <div class="space-y-8">
+                <!-- Kasus 1: Videotron -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 p-8 rounded-2xl">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="w-full md:w-1/3">
+                            <h3 class="text-xl font-bold text-indigo-900 mb-4 flex items-center"><i
+                                    class="fa-solid fa-video mr-2"></i>Kasus 1: Videotron</h3>
+                            <ul
+                                class="space-y-2 text-sm text-gray-600 bg-white p-4 rounded-xl border border-indigo-100">
+                                <li><strong>Lokasi:</strong> Jalan Protokol A</li>
+                                <li><strong>Ukuran:</strong> 4m x 8m (32 m²)</li>
+                                <li><strong>Durasi:</strong> 1 Bulan</li>
+                                <li><strong>Produk:</strong> Minuman Ringan (Umum)</li>
+                            </ul>
+                        </div>
+                        <div class="w-full md:w-2/3 border-l-0 md:border-l border-indigo-200 pl-0 md:pl-6">
+                            <h4 class="font-bold text-gray-700 mb-2">Step Perhitungan:</h4>
+                            <div class="space-y-3 font-mono text-sm">
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>1. Lookup Rate (Protokol A + Videotron)</span>
+                                    <span class="font-bold">Rp 2.500.000 / m²</span>
+                                </p>
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>2. Hitung NSR</span>
+                                    <span>32m² x Rp 2.500.000 x 1 Bulan = <span class="font-bold">Rp
+                                            80.000.000</span></span>
+                                </p>
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>3. Hitung Pajak (25%)</span>
+                                    <span>25% x Rp 80.000.000 = <span class="font-bold text-indigo-600">Rp
+                                            20.000.000</span></span>
+                                </p>
+                            </div>
+                            <div class="mt-4 bg-indigo-600 text-white p-3 rounded-lg text-center font-bold">
+                                Total Tagihan: Rp 20.000.000
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kasus 2: Spanduk -->
+                <div class="bg-gradient-to-br from-amber-50 to-white border border-amber-100 p-8 rounded-2xl">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="w-full md:w-1/3">
+                            <h3 class="text-xl font-bold text-amber-900 mb-4 flex items-center"><i
+                                    class="fa-solid fa-flag mr-2"></i>Kasus 2: Spanduk Event</h3>
+                            <ul class="space-y-2 text-sm text-gray-600 bg-white p-4 rounded-xl border border-amber-100">
+                                <li><strong>Jumlah:</strong> 100 Lembar</li>
+                                <li><strong>Durasi:</strong> 7 Hari</li>
+                                <li><strong>Tarif Dasar:</strong> Rp 5.000 / lembar / hari</li>
+                                <li><strong>Jaminan Bongkar:</strong> Rp 10.000 / lembar</li>
+                            </ul>
+                        </div>
+                        <div class="w-full md:w-2/3 border-l-0 md:border-l border-amber-200 pl-0 md:pl-6">
+                            <h4 class="font-bold text-gray-700 mb-2">Step Perhitungan:</h4>
+                            <div class="space-y-3 font-mono text-sm">
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>1. Hitung NSR</span>
+                                    <span>100 lbr x 7 hari x Rp 5.000 = <span class="font-bold">Rp
+                                            3.500.000</span></span>
+                                </p>
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>2. Hitung Pajak (25%)</span>
+                                    <span>25% x Rp 3.500.000 = <span class="font-bold text-amber-600">Rp
+                                            875.000</span></span>
+                                </p>
+                                <p
+                                    class="flex justify-between border-b border-dashed border-gray-300 pb-1 text-gray-500">
+                                    <span>3. Tambah Jabong (Non-Pajak)</span>
+                                    <span>100 lbr x Rp 10.000 = Rp 1.000.000</span>
+                                </p>
+                            </div>
+                            <div class="mt-4 bg-amber-600 text-white p-3 rounded-lg text-center font-bold">
+                                Total Bayar: Rp 1.875.000
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kasus 3: Billboard Rokok -->
+                <div class="bg-gradient-to-br from-red-50 to-white border border-red-100 p-8 rounded-2xl">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="w-full md:w-1/3">
+                            <h3 class="text-xl font-bold text-red-900 mb-4 flex items-center"><i
+                                    class="fa-solid fa-triangle-exclamation mr-2"></i>Kasus 3: Billboard Rokok</h3>
+                            <ul class="space-y-2 text-sm text-gray-600 bg-white p-4 rounded-xl border border-red-100">
+                                <li><strong>Ukuran:</strong> 5m x 10m (50 m²)</li>
+                                <li><strong>Lokasi:</strong> Protokol B (Skor Rendah)</li>
+                                <li><strong>Durasi:</strong> 1 Tahun</li>
+                                <li><strong>Konten:</strong> Produk Rokok (+25%)</li>
+                            </ul>
+                        </div>
+                        <div class="w-full md:w-2/3 border-l-0 md:border-l border-red-200 pl-0 md:pl-6">
+                            <h4 class="font-bold text-gray-700 mb-2">Step Perhitungan:</h4>
+                            <div class="space-y-3 font-mono text-sm">
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>1. Hitung NSR Normal</span>
+                                    <span>50m² x Rp 1.500.000 (Rate Thn) = <span class="font-bold">Rp
+                                            75.000.000</span></span>
+                                </p>
+                                <p class="flex justify-between border-b border-dashed border-gray-300 pb-1">
+                                    <span>2. Hitung Pajak Pokok (25%)</span>
+                                    <span>25% x Rp 75.000.000 = <span class="font-bold text-gray-800">Rp
+                                            18.750.000</span></span>
+                                </p>
+                                <p
+                                    class="flex justify-between border-b border-dashed border-gray-300 pb-1 text-red-600">
+                                    <span>3. Surcharge Rokok (+25% Pajak)</span>
+                                    <span>25% x Rp 18.750.000 = Rp 4.687.500</span>
+                                </p>
+                            </div>
+                            <div class="mt-4 bg-red-600 text-white p-3 rounded-lg text-center font-bold">
+                                Total Tagihan: Rp 23.437.500
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Dokumen Resmi Output (NEW) -->
+        <section id="dokumen-resmi-output"
+            class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-lg border-2 border-blue-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <h2 class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 border-l-8 border-blue-600 pl-6">
+                    Dokumen Resmi Output Sistem</h2>
+                <span class="bg-blue-100 text-blue-800 text-sm font-bold px-4 py-2 rounded-full">
+                    <i class="fa-solid fa-file-contract mr-2"></i>4 Dokumen
+                </span>
+            </div>
+            <p class="mb-8 text-lg text-gray-600">Sistem SIPAREK menghasilkan 4 dokumen resmi pada setiap tahap proses
+                bisnis. Seluruh dokumen dicetak dalam format A4 standar pemerintah daerah.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- SPTPD -->
+                <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-900">SPTPD</h3>
+                            <p class="text-sm text-blue-600">Surat Pemberitahuan Pajak Daerah</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-700 space-y-2">
+                        <p><strong>Kapan Terbit:</strong> Saat pendaftaran reklame oleh WP / Front Office.</p>
+                        <p><strong>Fungsi:</strong> Bukti pelaporan pajak daerah (Self-Assessment). Berisi data objek
+                            pajak reklame tanpa nominal.</p>
+                        <p><strong>Ditandatangani:</strong> Wajib Pajak / Penanggung Jawab.</p>
+                    </div>
+                    <div class="mt-4 bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <p class="text-xs font-bold text-blue-800 mb-2">Field Utama:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-white rounded text-xs text-blue-700 border border-blue-200">Nama
+                                WP</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-blue-700 border border-blue-200">NPWPD</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs text-blue-700 border border-blue-200">Jenis
+                                Reklame</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-blue-700 border border-blue-200">Lokasi</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-blue-700 border border-blue-200">Ukuran</span>
+                            <span class="px-2 py-1 bg-white rounded text-xs text-blue-700 border border-blue-200">Jangka
+                                Waktu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nota Perhitungan -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white border-2 border-indigo-200 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-xl">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-indigo-900">Nota Perhitungan</h3>
+                            <p class="text-sm text-indigo-600">Nota Perhitungan Pajak Daerah</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-700 space-y-2">
+                        <p><strong>Kapan Terbit:</strong> Setelah verifikasi data & survey selesai, sebelum penetapan
+                            SKPD.</p>
+                        <p><strong>Fungsi:</strong> Dokumen internal perhitungan pajak (Official Assessment). Merinci
+                            NSR, tarif, dan total pajak terutang.</p>
+                        <p><strong>Ditandatangani:</strong> Kabid Penetapan & Verifikator / Petugas Hitung.</p>
+                    </div>
+                    <div class="mt-4 bg-indigo-50 p-4 rounded-xl border border-indigo-200">
+                        <p class="text-xs font-bold text-indigo-800 mb-2">Field Utama:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-indigo-700 border border-indigo-200">Uraian
+                                Pajak</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-indigo-700 border border-indigo-200">Dasar
+                                Pengenaan (NSR)</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-indigo-700 border border-indigo-200">Tarif
+                                25%</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-indigo-700 border border-indigo-200">Total
+                                Ketetapan</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-indigo-700 border border-indigo-200">Terbilang</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SKPD -->
+                <div class="bg-gradient-to-br from-purple-50 to-white border-2 border-purple-200 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-xl">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-purple-900">SKPD</h3>
+                            <p class="text-sm text-purple-600">Surat Ketetapan Pajak Daerah</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-700 space-y-2">
+                        <p><strong>Kapan Terbit:</strong> Setelah Kabid menyetujui (approve) Nota Perhitungan.</p>
+                        <p><strong>Fungsi:</strong> Produk hukum penetapan pajak. Dasar penagihan resmi kepada WP.
+                            Mencantumkan tanggal jatuh tempo pembayaran.</p>
+                        <p><strong>Ditandatangani:</strong> Kepala Bidang Penetapan (TTE) dengan NIP resmi.</p>
+                    </div>
+                    <div class="mt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                        <p class="text-xs font-bold text-purple-800 mb-2">Field Utama:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-purple-700 border border-purple-200">No.
+                                SKPD</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-purple-700 border border-purple-200">Kode
+                                Rekening</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-purple-700 border border-purple-200">Uraian
+                                Pajak</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-purple-700 border border-purple-200">Jumlah
+                                Ketetapan</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-purple-700 border border-purple-200">Jatuh
+                                Tempo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SSPD -->
+                <div class="bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-200 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 text-xl">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-emerald-900">SSPD</h3>
+                            <p class="text-sm text-emerald-600">Surat Setoran Pajak Daerah</p>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-700 space-y-2">
+                        <p><strong>Kapan Terbit:</strong> Setelah WP melakukan pembayaran pajak (di loket atau online).
+                        </p>
+                        <p><strong>Fungsi:</strong> Bukti pembayaran pajak daerah yang sah. Divalidasi oleh petugas
+                            penerima pembayaran.</p>
+                        <p><strong>Ditandatangani:</strong> Petugas Penerima & Penyetor (WP).</p>
+                    </div>
+                    <div class="mt-4 bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                        <p class="text-xs font-bold text-emerald-800 mb-2">Field Utama:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-emerald-700 border border-emerald-200">No.
+                                SSPD</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-emerald-700 border border-emerald-200">Nama
+                                Penyetor</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-emerald-700 border border-emerald-200">Kode
+                                Rekening</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-emerald-700 border border-emerald-200">Uraian</span>
+                            <span
+                                class="px-2 py-1 bg-white rounded text-xs text-emerald-700 border border-emerald-200">Total
+                                Pembayaran</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Cetak Dokumen Resmi -->
+            <div class="mt-16 mb-10">
+                <h3 class="text-2xl font-bold text-gray-900 mb-2 flex items-center"><i
+                        class="fa-solid fa-print mr-3 text-blue-600"></i>Contoh Cetak Dokumen Resmi</h3>
+                <p class="text-gray-500 mb-8">Berikut adalah tampilan cetakan 4 dokumen resmi yang dihasilkan oleh
+                    sistem SIPAREK, ditampilkan dalam format skala kecil.</p>
+            </div>
+
+            <style>
+                .srs-paper {
+                    background: #fff;
+                    border: 1px solid #000;
+                    padding: 28px 32px;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                    font-family: 'Times New Roman', Times, serif;
+                    font-size: 9pt;
+                    color: #000;
+                    line-height: 1.4;
+                    position: relative;
+                    max-width: 640px;
+                    margin: 0 auto;
+                }
+
+                .srs-paper table {
+                    border-collapse: collapse;
+                    width: 100%;
+                    margin: 4px 0;
+                    font-size: 8.5pt;
+                }
+
+                .srs-paper th,
+                .srs-paper td {
+                    border: 1px solid #000;
+                    padding: 3px 5px;
+                    vertical-align: top;
+                }
+
+                .srs-paper th {
+                    text-align: center;
+                    font-weight: bold;
+                }
+
+                .srs-info-grid {
+                    display: grid;
+                    grid-template-columns: 120px 12px 1fr;
+                    gap: 1px;
+                    margin-bottom: 4px;
+                    font-size: 8.5pt;
+                }
+            </style>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+                <!-- SPTPD Mockup -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-lg">DOKUMEN 1</span>
+                        <span class="font-bold text-gray-800">SPTPD — Surat Pemberitahuan Pajak Daerah</span>
+                    </div>
+                    <div class="srs-paper">
+                        <table style="margin-bottom: 5px;">
+                            <tr>
+                                <td style="width: 60%; text-align: center; border: 1px solid #000;">
+                                    <div style="font-size: 10pt; font-weight: 800;">PEMERINTAH KABUPATEN SELUMA</div>
+                                    <div style="font-size: 11pt; font-weight: 800;">BADAN PENDAPATAN DAERAH</div>
+                                    <div style="font-size: 7.5pt;">Jln. Soekarno-Hatta Pematang Aur Tais Kode Pos 38576
+                                    </div>
+                                </td>
+                                <td style="width: 40%; border: 1px solid #000;">
+                                    <div
+                                        style="text-align: right; font-weight: bold; font-size: 9pt; margin-bottom: 6px;">
+                                        001/SPTPD/2026</div>
+                                    <div style="font-size: 7.5pt;">
+                                        Masa Pajak : Januari 2026<br>
+                                        Tahun : 2026
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin: 12px 0;">
+                            <div style="font-size: 13pt; font-weight: 800; text-decoration: underline;">SPTPD</div>
+                            <div style="font-size: 10pt; font-weight: 800;">(SURAT PEMBERITAHUAN PAJAK DAERAH)</div>
+                            <div style="font-size: 10pt; font-weight: 800;">PAJAK REKLAME</div>
+                        </div>
+                        <div style="margin-left: 55%; margin-bottom: 14px; font-size: 8.5pt;">
+                            Kepada Yth.<br>Kepala Badan Pendapatan Daerah<br>Kabupaten Seluma<br>di
+                            -<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tais
+                        </div>
+                        <div style="border: 1px solid #000; padding: 8px; margin-bottom: 10px;">
+                            <div class="srs-info-grid">
+                                <div>1. Nama Wajib Pajak</div>
+                                <div>:</div>
+                                <div style="font-weight: bold;">Ahmad Pratama</div>
+                                <div>2. Alamat</div>
+                                <div>:</div>
+                                <div>Jl. Sudirman No. 123, Seluma</div>
+                                <div>3. NPWPD</div>
+                                <div>:</div>
+                                <div style="font-weight: bold;">1234567890120001</div>
+                                <div>4. Nama Usaha/Merk</div>
+                                <div>:</div>
+                                <div>CV. Digital Media Nusantara</div>
+                            </div>
+                        </div>
+                        <div style="font-weight: bold; font-size: 8.5pt; margin-bottom: 4px;">A. DATA OBJEK PAJAK
+                            REKLAME</div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th width="25">No</th>
+                                    <th>Uraian Reklame</th>
+                                    <th>Lokasi</th>
+                                    <th width="65">Ukuran</th>
+                                    <th width="30">Jml</th>
+                                    <th width="85">Jangka Waktu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td align="center">1</td>
+                                    <td>
+                                        <div style="font-weight: bold;">Videotron LED</div>
+                                        <div style="font-style: italic;">Promo Minuman Ringan 2026</div>
+                                    </td>
+                                    <td>Jl. Sudirman No. 123</td>
+                                    <td align="center">4m x 8m</td>
+                                    <td align="center">1</td>
+                                    <td align="center">Jan - Des 2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="font-weight: bold; font-size: 8.5pt; margin-top: 10px; margin-bottom: 4px;">B.
+                            PERNYATAAN</div>
+                        <div style="font-size: 8pt; text-align: justify; margin-bottom: 20px;">
+                            Demikian Surat Pemberitahuan Pajak Daerah ini diisi dengan sebenar-benarnya dan apabila
+                            dikemudian hari ternyata data yang disampaikan tidak benar, saya bersedia dikenakan sanksi
+                            sesuai dengan peraturan perundang-undangan yang berlaku.
+                        </div>
+                        <table style="border: none;">
+                            <tr style="border: none;">
+                                <td style="border: none; width: 60%;"></td>
+                                <td style="border: none; width: 40%; text-align: center; font-size: 8.5pt;">
+                                    Tais, 10 Januari 2026<br>Wajib Pajak / Penanggung Jawab<br><br><br><br>
+                                    (<span style="font-weight: bold; text-decoration: underline;">AHMAD
+                                        PRATAMA</span>)<br>Jabatan : Pemilik / Direktur
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Nota Perhitungan Mockup -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-lg">DOKUMEN 2</span>
+                        <span class="font-bold text-gray-800">Nota Perhitungan Pajak Daerah</span>
+                    </div>
+                    <div class="srs-paper">
+                        <table style="margin-bottom: 8px;">
+                            <tr>
+                                <td style="text-align: center; border: none;">
+                                    <div style="font-size: 10pt; font-weight: 800;">PEMERINTAH KABUPATEN SELUMA</div>
+                                    <div style="font-size: 11pt; font-weight: 800;">BADAN PENDAPATAN DAERAH</div>
+                                    <div style="font-size: 7.5pt;">Jln. Soekarno-Hatta Pematang Aur Tais Kode Pos 38576
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-bottom: 14px;">
+                            <div style="font-size: 11pt; font-weight: 800; text-decoration: underline;">NOTA PERHITUNGAN
+                                PAJAK DAERAH</div>
+                            <div style="font-style: italic; font-size: 8.5pt;">Nomor: 001/NOTA/2026</div>
+                        </div>
+                        <div class="srs-info-grid">
+                            <div>Nama Wajib Pajak</div>
+                            <div>:</div>
+                            <div style="font-weight: bold;">Ahmad Pratama</div>
+                            <div>NPWPD</div>
+                            <div>:</div>
+                            <div style="font-weight: bold;">1234567890120001</div>
+                            <div>Objek Pajak</div>
+                            <div>:</div>
+                            <div>Videotron LED</div>
+                            <div>Lokasi</div>
+                            <div>:</div>
+                            <div>Jl. Sudirman No. 123</div>
+                        </div>
+                        <div
+                            style="margin-top: 14px; font-weight: bold; border-bottom: 1px solid #000; font-size: 9pt;">
+                            PERHITUNGAN PAJAK</div>
+                        <table style="margin-top: 8px;">
+                            <tr>
+                                <th align="left" width="38%">Uraian</th>
+                                <th align="center" width="22%">Dasar Pengenaan</th>
+                                <th align="center" width="12%">Tarif</th>
+                                <th align="right" width="28%">Jumlah Ketetapan (Rp)</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Pajak Reklame Videotron LED<br>
+                                    <span style="font-size: 7.5pt; font-style: italic;">Ukuran: 4m x 8m (32m²), Masa: 12
+                                        Bulan</span>
+                                </td>
+                                <td align="center">Rp 960.000.000</td>
+                                <td align="center">25%</td>
+                                <td align="right" style="font-weight: bold;">Rp 240.000.000</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" align="right" style="font-weight: bold;">TOTAL PAJAK TERHUTANG</td>
+                                <td align="right" style="font-weight: 800; font-size: 10pt;">Rp 240.000.000</td>
+                            </tr>
+                        </table>
+                        <div style="margin-top: 8px; font-style: italic; font-size: 8.5pt;">
+                            Terbilang: <span style="font-weight: bold; text-transform: capitalize;">Dua Ratus Empat
+                                Puluh Juta Rupiah</span>
+                        </div>
+                        <div
+                            style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; font-size: 8.5pt;">
+                            <div>
+                                Mengetahui,<br>Kepala Bidang Penetapan<br><br><br><br>
+                                <span style="font-weight: bold; text-decoration: underline;">PARLYNDUNGAN SIANTURI, SE,
+                                    MH</span><br>NIP. 197608192010011007
+                            </div>
+                            <div>
+                                Dibuat Oleh,<br>Verifikator / Petugas Hitung<br><br><br><br>
+                                <span style="font-weight: bold; text-decoration: underline;">RINA HARTATI</span><br>Staf
+                                Penetapan
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SKPD Mockup -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-lg">DOKUMEN 3</span>
+                        <span class="font-bold text-gray-800">SKPD — Surat Ketetapan Pajak Daerah</span>
+                    </div>
+                    <div class="srs-paper">
+                        <table style="margin-bottom: 2px;">
+                            <tr>
+                                <td width="60%" align="center">
+                                    <div style="font-size: 10pt; font-weight: 800;">PEMERINTAH KABUPATEN SELUMA</div>
+                                    <div style="font-size: 11pt; font-weight: 800;">BADAN PENDAPATAN DAERAH</div>
+                                    <div style="font-size: 7.5pt;">Jln. Soekarno-Hatta Pematang Aur Tais Kode Pos 38576
+                                    </div>
+                                </td>
+                                <td width="40%" align="center">
+                                    <div style="font-size: 11pt; font-weight: 800;">SKPD</div>
+                                    <div style="font-size: 8.5pt; font-weight: bold;">(SURAT KETETAPAN PAJAK DAERAH)
+                                    </div>
+                                    <div style="font-size: 8.5pt; margin-top: 3px;">Nomor: 001/SKPD/PAJ.REK/2026</div>
+                                    <div style="font-size: 7.5pt;">Tahun: 2026</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div
+                            style="display: grid; grid-template-columns: 85px 10px 1fr; gap: 1px; margin: 10px 0; font-size: 8.5pt;">
+                            <div>Nama</div>
+                            <div>:</div>
+                            <div>Ahmad Pratama</div>
+                            <div>Alamat</div>
+                            <div>:</div>
+                            <div>Jl. Sudirman No. 123, Seluma</div>
+                            <div>NPWPD</div>
+                            <div>:</div>
+                            <div style="font-weight: bold;">1234567890120001</div>
+                            <div>Jatuh Tempo</div>
+                            <div>:</div>
+                            <div style="font-weight: bold; color: #dc2626;">10 Februari 2026</div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th width="25">No</th>
+                                    <th>Kode Rekening</th>
+                                    <th>Uraian Pajak Daerah</th>
+                                    <th width="100">Jumlah (Rp)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td align="center" style="vertical-align: top;">1</td>
+                                    <td style="vertical-align: top;">4.1.1.04.01</td>
+                                    <td style="vertical-align: top;">
+                                        <div style="font-weight: bold;">Pajak Reklame</div>
+                                        <div>Videotron LED - Jl. Sudirman No. 123</div>
+                                        <div style="margin-top: 4px; font-style: italic; font-size: 7.5pt;">
+                                            Lokasi: Jl. Sudirman No. 123<br>Masa Pajak: Januari - Desember 2026
+                                        </div>
+                                    </td>
+                                    <td align="right" style="vertical-align: top;">Rp 240.000.000</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" align="right" style="font-weight: bold;">Jumlah Ketetapan Pokok</td>
+                                    <td align="right" style="font-weight: bold;">Rp 240.000.000</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div style="margin-top: 4px; font-style: italic; font-weight: bold; font-size: 8.5pt;">
+                            Terbilang: <span style="text-transform: capitalize;">Dua Ratus Empat Puluh Juta
+                                Rupiah</span>
+                        </div>
+                        <div style="margin-top: 12px; font-size: 7.5pt; border: 1px solid #000; padding: 4px;">
+                            <strong>PERHATIAN :</strong><br>
+                            1. Harap penyetoran dilakukan melalui Kas Daerah / Bank Bengkulu Cabang Tais.<br>
+                            2. Apabila SKPD ini tidak dibayar setelah tanggal jatuh tempo, dikenakan sanksi administrasi
+                            berupa bunga 2% per bulan.
+                        </div>
+                        <div style="margin-top: 16px; text-align: right;">
+                            <div style="display: inline-block; text-align: center; width: 220px; font-size: 8.5pt;">
+                                Tais, 10 Januari 2026<br>KEPALA BIDANG PENETAPAN<br><br><br><br>
+                                <span style="font-weight: bold; text-decoration: underline;">PARLYNDUNGAN SIANTURI, SE,
+                                    MH</span><br>NIP. 197608192010011007
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SSPD Mockup -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-lg">DOKUMEN 4</span>
+                        <span class="font-bold text-gray-800">SSPD — Surat Setoran Pajak Daerah</span>
+                    </div>
+                    <div class="srs-paper">
+                        <table style="margin-bottom: 2px;">
+                            <tr>
+                                <td style="width: 60%; text-align: center;">
+                                    <div style="font-size: 10pt; font-weight: 800;">PEMERINTAH KABUPATEN SELUMA</div>
+                                    <div style="font-size: 11pt; font-weight: 800;">BADAN PENDAPATAN DAERAH</div>
+                                    <div style="font-size: 7.5pt;">Jln. Soekarno-Hatta Pematang Aur Tais Kode Pos 38576
+                                    </div>
+                                </td>
+                                <td style="width: 40%; text-align: center;">
+                                    <div style="font-size: 13pt; font-weight: 800;">SSPD</div>
+                                    <div style="font-size: 7.5pt; font-weight: bold;">(SURAT SETORAN PAJAK DAERAH)</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="text-align: right; font-size: 8.5pt; margin: 4px 0;">
+                            Nomor: 001/SSPD/2026 / Tanggal: 15 Januari 2026
+                        </div>
+                        <div class="srs-info-grid">
+                            <div>Nama Penyetor</div>
+                            <div>:</div>
+                            <div>Ahmad Pratama</div>
+                            <div>Alamat</div>
+                            <div>:</div>
+                            <div>Jl. Sudirman No. 123, Seluma</div>
+                            <div>NPWPD</div>
+                            <div>:</div>
+                            <div style="font-weight: bold;">1234567890120001</div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th width="25">No</th>
+                                    <th>Kode Rekening</th>
+                                    <th>Uraian</th>
+                                    <th width="100">Jumlah (Rp)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td align="center">1</td>
+                                    <td>4.1.1.04.01</td>
+                                    <td>
+                                        <div style="font-weight: bold;">Pajak Reklame</div>
+                                        <div>Pembayaran Pajak Reklame Videotron LED - Jl. Sudirman</div>
+                                    </td>
+                                    <td align="right">Rp 240.000.000</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" align="center" style="font-weight: bold;">TOTAL PEMBAYARAN</td>
+                                    <td align="right" style="font-weight: bold;">Rp 240.000.000</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div style="margin-top: 4px; font-style: italic; font-size: 8.5pt;">
+                            Terbilang: <span style="font-weight: bold; text-transform: capitalize;">Dua Ratus Empat
+                                Puluh Juta Rupiah</span>
+                        </div>
+                        <table style="margin-top: 24px;">
+                            <tr>
+                                <td width="50%" align="center" style="padding: 14px 4px;">
+                                    Petugas Penerima,<br><br><br><br>
+                                    (<span style="text-decoration: underline; font-weight: bold;">ANDI
+                                        FRONTOFFICE</span>)
+                                </td>
+                                <td width="50%" align="center" style="padding: 14px 4px;">
+                                    Penyetor,<br><br><br><br>
+                                    (<span style="text-decoration: underline; font-weight: bold;">AHMAD PRATAMA</span>)
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Alur Dokumen Mermaid -->
+            <div class="mt-10 bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center"><i
+                        class="fa-solid fa-diagram-project mr-3 text-blue-600"></i>Alur Penerbitan Dokumen</h3>
+                <div class="mermaid overflow-x-auto">
+                    graph LR
+                    A[Pendaftaran] -->|WP / FO| B(SPTPD)
+                    B -->|Penetapan| V[Verifikasi Berkas]
+                    V -->|Surveyor| S[Survey Lapangan]
+                    S -->|Verifikator| C(Nota Perhitungan)
+                    C -->|Kabid Approve| D(SKPD)
+                    D -->|Pembayaran| E(SSPD)
+                    E --> F[Arsip Lengkap]
+                </div>
+                <p class="text-sm text-gray-500 mt-4 italic">Setiap dokumen otomatis di-generate oleh sistem SIPAREK dan
+                    dapat dicetak dalam format A4.</p>
+            </div>
+        </section>
+
+        <!-- 8. Peta Fitur per Role (NEW) -->
+        <section id="peta-fitur" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-lg border-2 border-green-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <h2 class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 border-l-8 border-green-600 pl-6">
+                    Peta Fitur per Role</h2>
+                <span class="bg-green-100 text-green-800 text-sm font-bold px-4 py-2 rounded-full">
+                    <i class="fa-solid fa-sitemap mr-2"></i>8 Role
+                </span>
+            </div>
+            <p class="mb-8 text-lg text-gray-600">Ringkasan halaman dan fitur yang tersedia untuk setiap peran dalam
+                sistem SIPAREK.</p>
+
+            <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+                <table class="min-w-full text-base divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left font-bold text-gray-600 w-48">Role / Aktor</th>
+                            <th class="px-6 py-4 text-left font-bold text-gray-600">Halaman & Fitur</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-indigo-500"></span><strong>Wajib Pajak</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Daftar
+                                        Reklame Baru</span>
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Upload
+                                        Dokumen</span>
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Review
+                                        & Submit</span>
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Objek
+                                        Reklame Saya</span>
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Pembayaran
+                                        Online</span>
+                                    <span
+                                        class="px-3 py-1 bg-indigo-50 rounded-lg text-sm text-indigo-700 border border-indigo-200">Riwayat
+                                        Transaksi</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-emerald-500"></span><strong>Front Office</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-emerald-50 rounded-lg text-sm text-emerald-700 border border-emerald-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-emerald-50 rounded-lg text-sm text-emerald-700 border border-emerald-200">Penerimaan
+                                        Berkas</span>
+                                    <span
+                                        class="px-3 py-1 bg-emerald-50 rounded-lg text-sm text-emerald-700 border border-emerald-200">Antrian
+                                        & Panggilan</span>
+                                    <span
+                                        class="px-3 py-1 bg-emerald-50 rounded-lg text-sm text-emerald-700 border border-emerald-200">Berkas
+                                        Online</span>
+                                    <span
+                                        class="px-3 py-1 bg-emerald-50 rounded-lg text-sm text-emerald-700 border border-emerald-200">Pembayaran
+                                        Loket</span>
+                                    <span
+                                        class="px-3 py-1 bg-emerald-50 rounded-lg text-sm text-emerald-700 border border-emerald-200">Laporan
+                                        Harian</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-orange-500"></span><strong>Penetapan</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-orange-50 rounded-lg text-sm text-orange-700 border border-orange-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-orange-50 rounded-lg text-sm text-orange-700 border border-orange-200">Daftar
+                                        Berkas Masuk</span>
+                                    <span
+                                        class="px-3 py-1 bg-orange-50 rounded-lg text-sm text-orange-700 border border-orange-200">Verifikasi
+                                        Detail</span>
+                                    <span
+                                        class="px-3 py-1 bg-orange-50 rounded-lg text-sm text-orange-700 border border-orange-200">Laporan
+                                        Verifikasi</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-cyan-500"></span><strong>Surveyor</strong></div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-cyan-50 rounded-lg text-sm text-cyan-700 border border-cyan-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-cyan-50 rounded-lg text-sm text-cyan-700 border border-cyan-200">Daftar
+                                        Tugas Survey</span>
+                                    <span
+                                        class="px-3 py-1 bg-cyan-50 rounded-lg text-sm text-cyan-700 border border-cyan-200">Form
+                                        Survey Lapangan</span>
+                                    <span
+                                        class="px-3 py-1 bg-cyan-50 rounded-lg text-sm text-cyan-700 border border-cyan-200">Berita
+                                        Acara Survey</span>
+                                    <span
+                                        class="px-3 py-1 bg-cyan-50 rounded-lg text-sm text-cyan-700 border border-cyan-200">Laporan
+                                        Reklame Ilegal</span>
+                                    <span
+                                        class="px-3 py-1 bg-cyan-50 rounded-lg text-sm text-cyan-700 border border-cyan-200">Laporan
+                                        Kinerja</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-violet-500"></span><strong>Kepala Bidang</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-violet-50 rounded-lg text-sm text-violet-700 border border-violet-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-violet-50 rounded-lg text-sm text-violet-700 border border-violet-200">Daftar
+                                        Approval</span>
+                                    <span
+                                        class="px-3 py-1 bg-violet-50 rounded-lg text-sm text-violet-700 border border-violet-200">Detail
+                                        Approval SKPD</span>
+                                    <span
+                                        class="px-3 py-1 bg-violet-50 rounded-lg text-sm text-violet-700 border border-violet-200">Laporan
+                                        Pendapatan</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-rose-500"></span><strong>Kepala Dinas</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-rose-50 rounded-lg text-sm text-rose-700 border border-rose-200">Dashboard
+                                        Eksekutif</span>
+                                    <span
+                                        class="px-3 py-1 bg-rose-50 rounded-lg text-sm text-rose-700 border border-rose-200">KPI
+                                        Pendapatan</span>
+                                    <span
+                                        class="px-3 py-1 bg-rose-50 rounded-lg text-sm text-rose-700 border border-rose-200">Grafik
+                                        Tren Bulanan</span>
+                                    <span
+                                        class="px-3 py-1 bg-rose-50 rounded-lg text-sm text-rose-700 border border-rose-200">Analisis
+                                        per Kategori</span>
+                                    <span
+                                        class="px-3 py-1 bg-rose-50 rounded-lg text-sm text-rose-700 border border-rose-200">Top
+                                        Wajib Pajak</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-amber-500"></span><strong>Penagihan</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-amber-50 rounded-lg text-sm text-amber-700 border border-amber-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-amber-50 rounded-lg text-sm text-amber-700 border border-amber-200">Daftar
+                                        Billing</span>
+                                    <span
+                                        class="px-3 py-1 bg-amber-50 rounded-lg text-sm text-amber-700 border border-amber-200">Monitoring
+                                        Tagihan</span>
+                                    <span
+                                        class="px-3 py-1 bg-amber-50 rounded-lg text-sm text-amber-700 border border-amber-200">Rekonsiliasi</span>
+                                    <span
+                                        class="px-3 py-1 bg-amber-50 rounded-lg text-sm text-amber-700 border border-amber-200">Laporan</span>
+                                    <span
+                                        class="px-3 py-1 bg-amber-50 rounded-lg text-sm text-amber-700 border border-amber-200">Export
+                                        Data</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 align-top">
+                                <div class="flex items-center gap-2"><span
+                                        class="w-3 h-3 rounded-full bg-slate-500"></span><strong>Admin Sistem</strong>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-gray-700">
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="px-3 py-1 bg-slate-100 rounded-lg text-sm text-slate-700 border border-slate-200">Dashboard</span>
+                                    <span
+                                        class="px-3 py-1 bg-slate-100 rounded-lg text-sm text-slate-700 border border-slate-200">Master
+                                        Data Tarif</span>
+                                    <span
+                                        class="px-3 py-1 bg-slate-100 rounded-lg text-sm text-slate-700 border border-slate-200">Master
+                                        Referensi</span>
+                                    <span
+                                        class="px-3 py-1 bg-slate-100 rounded-lg text-sm text-slate-700 border border-slate-200">Konfigurasi
+                                        Sistem</span>
+                                    <span
+                                        class="px-3 py-1 bg-slate-100 rounded-lg text-sm text-slate-700 border border-slate-200">User
+                                        Management</span>
+                                    <span
+                                        class="px-3 py-1 bg-slate-100 rounded-lg text-sm text-slate-700 border border-slate-200">Audit
+                                        Log</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 9. Mockup Antarmuka (NEW) -->
+        <section id="mockup" class="mb-16 bg-white p-10 md:p-12 rounded-3xl shadow-lg border-2 border-gray-200">
+            <h2
+                class="chapter-title text-3xl md:text-4xl font-bold text-gray-900 mb-10 border-l-8 border-gray-800 pl-6">
+                Mockup Antarmuka</h2>
+            <p class="mb-8 text-lg text-gray-600">Representasi visual antarmuka pengguna untuk setiap peran utama dalam
+                sistem SIPAREK.</p>
+
+            <div class="space-y-32">
+                <!-- 1. Front Office (Pendaftaran) -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">1</span>
+                        Dashboard Front Office (Pendaftaran)
+                    </h3>
+                    <p class="text-gray-600 mb-4">Antarmuka pelayanan untuk input data wajib pajak baru dan pendaftaran
+                        reklame.</p>
+                    <div
+                        class="mockup-screen bg-gray-100 rounded-xl border border-gray-300 p-4 aspect-video flex items-center justify-center relative overflow-hidden group mb-6">
+                        <!-- Placeholder for Request: mockup_fo_pendaftaran.png -->
+                        <div class="text-center">
+                            <i class="fa-solid fa-image text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-400 font-medium">Screenshot Pendaftaran FO</p>
+                            <p class="text-xs text-gray-400 mt-1">Gunakan: `Front Office/penerimaan-berkas.html`</p>
+                        </div>
+                        <img src="mockups/mockup_fo_pendaftaran.png" alt="Pendaftaran Front Office"
+                            class="absolute inset-0 w-full h-full object-cover transition-opacity"
+                            onerror="this.style.opacity=0">
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700 border-l-4 border-indigo-200 pl-4">
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Input Data WP:</strong>
+                            Validasi NPWPD/NIK otomatis.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Upload Dokumen:</strong> Scan
+                            berkas persyaratan langsung ke sistem.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Cetak SPTPD:</strong> Bukti
+                            pelaporan pajak daerah (Self-Assessment) yang sah.</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Penetapan -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">2</span>
+                        Verifikasi Berkas (Penetapan)
+                    </h3>
+                    <p class="text-gray-600 mb-4">Halaman detail verifikasi untuk memeriksa kelengkapan dokumen dan
+                        fisik reklame.</p>
+                    <div
+                        class="mockup-screen bg-gray-100 rounded-xl border border-gray-300 p-4 aspect-video flex items-center justify-center relative overflow-hidden mb-6">
+                        <div class="text-center">
+                            <i class="fa-solid fa-image text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-400 font-medium">Screenshot Verifikasi Penetapan</p>
+                            <p class="text-xs text-gray-400 mt-1">Gunakan: `Penetapan/verifikasi-detail.html`</p>
+                        </div>
+                        <img src="mockups/mockup_penetapan_verifikasi.png" alt="Verifikasi Penetapan"
+                            class="absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700 border-l-4 border-indigo-200 pl-4">
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Validasi Berkas:</strong>
+                            Checklist kelengkapan persyaratan administratif.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Review Lokasi:</strong>
+                            Integrasi peta untuk cek titik reklame.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Penugasan Surveyor:</strong>
+                            Disposisi survey jika data meragukan.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Approval Berjenjang:</strong>
+                            Rekomendasi terima/tolak ke Kabid.</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Surveyor -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">3</span>
+                        Dashboard Surveyor
+                    </h3>
+                    <p class="text-gray-600 mb-4">Antarmuka untuk menerima tugas survey dan melaporkan temuan lapangan.
+                    </p>
+                    <div
+                        class="mockup-screen bg-gray-100 rounded-xl border border-gray-300 p-4 aspect-video flex items-center justify-center relative overflow-hidden mb-6">
+                        <div class="text-center">
+                            <i class="fa-solid fa-image text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-400 font-medium">Screenshot Dashboard Surveyor</p>
+                            <p class="text-xs text-gray-400 mt-1">Gunakan: `Surveyor/dashboard.html`</p>
+                        </div>
+                        <img src="mockups/surveyor.png" alt="Dashboard Surveyor"
+                            class="absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700 border-l-4 border-indigo-200 pl-4">
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Daftar Tugas:</strong>
+                            Notifikasi real-time permintaan survey baru.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Input Hasil Ukur:</strong>
+                            Form input dimensi riil (P x L) di lokasi.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Upload Foto:</strong>
+                            Dokumentasi visual kondisi reklame terbaru.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Pelaporan Reklame
+                                Liar:</strong> Fitur lapor reklame tidak terdaftar.</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Kepala Bidang -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">4</span>
+                        Persetujuan SKPD (Kabid)
+                    </h3>
+                    <p class="text-gray-600 mb-4">Antarmuka pimpinan untuk meninjau dan menandatangani SKPD secara
+                        elektronik.</p>
+                    <div
+                        class="mockup-screen bg-gray-100 rounded-xl border border-gray-300 p-4 aspect-video flex items-center justify-center relative overflow-hidden mb-6">
+                        <div class="text-center">
+                            <i class="fa-solid fa-image text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-400 font-medium">Screenshot Approval Kabid</p>
+                            <p class="text-xs text-gray-400 mt-1">Gunakan: `Kepala Bidang/approval-detail.html`</p>
+                        </div>
+                        <img src="mockups/persetujuan%20skpd.png" alt="Approval Kabid"
+                            class="absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700 border-l-4 border-indigo-200 pl-4">
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Review Final:</strong> Cek
+                            ringkasan perhitungan dan rekomendasi staf.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>E-Approval:</strong> Tanda
+                            tangan elektronik untuk penerbitan SKPD.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Dashboard Pendapatan:</strong>
+                            Grafik real-time target vs realisasi.</li>
+                    </ul>
+                </div>
+
+                <!-- 5. Penagihan -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">5</span>
+                        Monitoring Tagihan (Penagihan)
+                    </h3>
+                    <p class="text-gray-600 mb-4">Dashboard monitoring status pembayaran dan penerbitan kode billing.
+                    </p>
+                    <div
+                        class="mockup-screen bg-gray-100 rounded-xl border border-gray-300 p-4 aspect-video flex items-center justify-center relative overflow-hidden mb-6">
+                        <div class="text-center">
+                            <i class="fa-solid fa-image text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-400 font-medium">Screenshot Monitoring Penagihan</p>
+                            <p class="text-xs text-gray-400 mt-1">Gunakan: `Penagihan/monitoring-tagihan.html`</p>
+                        </div>
+                        <img src="mockups/Penagihan.png" alt="Monitoring Penagihan"
+                            class="absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700 border-l-4 border-indigo-200 pl-4">
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Terbit Billing:</strong>
+                            Generate kode bayar (VA/QRIS) otomatis.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Status Pembayaran:</strong>
+                            Tracking status Lunas/Belum Bayar via API Bank.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Rekonsiliasi:</strong>
+                            Pencocokan data transaksi harian dengan bank.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Cetak SKPD:</strong> Print
+                            dokumen resmi SKPD yang sudah valid.</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Front Office -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span
+                            class="w-8 h-8 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3 text-sm">6</span>
+                        Layanan Pembayaran (Front Office)
+                    </h3>
+                    <p class="text-gray-600 mb-4">Antarmuka loket pembayaran untuk memproses transaksi wajib pajak
+                        walk-in.</p>
+                    <div
+                        class="mockup-screen bg-gray-100 rounded-xl border border-gray-300 p-4 aspect-video flex items-center justify-center relative overflow-hidden mb-6">
+                        <div class="text-center">
+                            <i class="fa-solid fa-image text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-400 font-medium">Screenshot Pembayaran FO</p>
+                            <p class="text-xs text-gray-400 mt-1">Gunakan: `Front Office/pembayaran.html`</p>
+                        </div>
+                        <img src="mockups/pembayaran.png" alt="Pembayaran FO"
+                            class="absolute inset-0 w-full h-full object-cover" onerror="this.style.opacity=0">
+                    </div>
+                    <ul class="space-y-2 text-sm text-gray-700 border-l-4 border-indigo-200 pl-4">
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Cari Tagihan:</strong> Search
+                            by No. SKPD atau NPWPD.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Proses Pembayaran:</strong>
+                            Input pembayaran tunai/non-tunai di loket.</li>
+                        <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i><strong>Cetak SSPD:</strong> Bukti
+                            setor pajak daerah yang sah.</li>
+                    </ul>
+                </div>
+            </div>
+    </div>
+    </section>
+
+    <!-- 8. Mockup Interactive -->
+
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+
+</html>

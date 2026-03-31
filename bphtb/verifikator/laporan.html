@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Verifikasi - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-file-contract text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Verifikator</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Verifikasi</p>
+                </div>
+                <a href="verifikasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Berkas</span>
+                </a>
+                <a href="history.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+                    <span class="font-medium">Riwayat</span>
+                </a>
+                <a href="laporan.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span class="font-medium">Laporan</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Administrasi</p>
+                </div>
+                <a href="approval-registrasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Approval Notaris</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Laporan Verifikasi</h1>
+                        <p class="text-sm text-gray-500">Analisis kinerja dan statistik verifikasi</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                V</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Verifikator</p>
+                                <p class="text-xs text-gray-500 user-role">Verifikator</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Filter Options -->
+            <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Dari Tanggal</label>
+                        <input type="date" id="startDate"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Sampai Tanggal</label>
+                        <input type="date" id="endDate"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Status</label>
+                        <select id="statusFilter"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
+                            <option value="ALL">Semua Status</option>
+                            <option value="VERIFIED">Diverifikasi</option>
+                            <option value="REJECTED">Ditolak</option>
+                            <option value="SURVEY_NEEDED">Perlu Survey</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button onclick="generateReport()"
+                            class="w-full px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors shadow-sm transform hover:scale-[1.02] active:scale-95">
+                            <i class="fa-solid fa-filter mr-2"></i> Tampilkan Laporan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div
+                    class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg p-6 text-white transform transition-transform hover:scale-105">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-green-100">Total Diverifikasi</h3>
+                        <i class="fa-solid fa-check-circle text-3xl text-green-200 opacity-50"></i>
+                    </div>
+                    <p class="text-4xl font-bold mb-1" id="statVerified">0</p>
+                    <p class="text-sm text-green-100">Berkas valid</p>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-red-500 to-rose-600 rounded-xl shadow-lg p-6 text-white transform transition-transform hover:scale-105">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-red-100">Total Ditolak</h3>
+                        <i class="fa-solid fa-times-circle text-3xl text-red-200 opacity-50"></i>
+                    </div>
+                    <p class="text-4xl font-bold mb-1" id="statRejected">0</p>
+                    <p class="text-sm text-red-100">Tidak lolos verifikasi</p>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-orange-400 to-amber-500 rounded-xl shadow-lg p-6 text-white transform transition-transform hover:scale-105">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-orange-100">Perlu Survey</h3>
+                        <i class="fa-solid fa-map-location-dot text-3xl text-orange-200 opacity-50"></i>
+                    </div>
+                    <p class="text-4xl font-bold mb-1" id="statSurvey">0</p>
+                    <p class="text-sm text-orange-100">Dikirim ke surveyor</p>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg p-6 text-white transform transition-transform hover:scale-105">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-semibold text-blue-100">Tingkat Approval</h3>
+                        <i class="fa-solid fa-chart-line text-3xl text-blue-200 opacity-50"></i>
+                    </div>
+                    <p class="text-4xl font-bold mb-1" id="statApprovalRate">0%</p>
+                    <p class="text-sm text-blue-100">Approval rate</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-bold text-gray-900 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-up text-indigo-500"></i> Tren Verifikasi Harian
+                        </h3>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-bold text-gray-900 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-purple-500"></i> Distribusi Status
+                        </h3>
+                    </div>
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rejection Reason Analysis -->
+            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 mb-6">
+                <h3 class="font-bold text-gray-900 text-lg mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-red-500"></i> Analisis Penolakan
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Alasan Penolakan</th>
+                                <th
+                                    class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Jumlah Kasus</th>
+                                <th
+                                    class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Persentase</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Visualisasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rejectionTable" class="divide-y divide-gray-200">
+                            <tr>
+                                <td colspan="4" class="px-6 py-4 text-center text-gray-500">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex justify-end gap-3">
+                <button onclick="exportPDF()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fa-solid fa-file-pdf text-red-500 mr-2"></i> Export PDF
+                </button>
+                <button onclick="exportCSV()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fa-solid fa-file-csv text-green-500 mr-2"></i> Export CSV
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'VERIFIKATOR') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+        }
+
+        const today = new Date();
+        const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+        document.getElementById('startDate').valueAsDate = firstDay;
+        document.getElementById('endDate').valueAsDate = today;
+
+        function generateReport() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            const submissions = getAllSubmissions().filter(s => {
+                const date = s.updatedAt ? s.updatedAt.split('T')[0] : ''; // Check updatedAt existence
+                const dateMatch = date >= startDate && date <= endDate;
+                const statusMatch = statusFilter === 'ALL' || s.status === statusFilter;
+                return date && dateMatch && statusMatch && ['VERIFIED', 'REJECTED', 'SURVEY_NEEDED'].includes(s.status);
+                // Note: 'VERIFIED' is equivalent to 'APPROVED' -> 'PENDING_KABID_APPROVAL' in my new logic? 
+                // Let's assume 'VERIFIED' is old status, new logic uses APPROVED->PENDING_KABID.
+                // Or maybe 'APPROVED' in decision form mapped to 'PENDING_KABID_APPROVAL'. 
+                // But for reporting, let's include PENDING_KABID_APPROVAL as "Diverifikasi (tahap 1)"
+            });
+
+            // Re-map current statuses for reporting
+            // Verified/Approved by Verifikator = PENDING_KABID_APPROVAL, VERIFIED, APPROVED
+            const verified = submissions.filter(s => ['VERIFIED', 'APPROVED', 'PENDING_KABID_APPROVAL'].includes(s.status)).length;
+            const rejected = submissions.filter(s => s.status === 'REJECTED').length;
+            const survey = submissions.filter(s => s.status === 'SURVEY_NEEDED').length;
+
+            const total = verified + rejected + survey; // Total actionable items
+            const approvalRate = total > 0 ? Math.round((verified / total) * 100) : 0;
+
+            document.getElementById('statVerified').textContent = verified;
+            document.getElementById('statRejected').textContent = rejected;
+            document.getElementById('statSurvey').textContent = survey;
+            document.getElementById('statApprovalRate').textContent = approvalRate + '%';
+
+            // Clean up old charts
+            const trendChartCanvas = document.getElementById('trendChart');
+            const statusChartCanvas = document.getElementById('statusChart');
+
+            // Re-create canvas elements to destroy old charts properly (Chart.js quirk sometimes)
+            // or check if instance exists. simpler to just use Chart.getChart(canvasId)?.destroy()
+            const existingTrend = Chart.getChart("trendChart");
+            if (existingTrend) existingTrend.destroy();
+
+            const existingStatus = Chart.getChart("statusChart");
+            if (existingStatus) existingStatus.destroy();
+
+
+            // Trend Chart
+            new Chart(trendChartCanvas, {
+                type: 'line',
+                data: {
+                    labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'], // Mock labels for demo
+                    datasets: [{
+                        label: 'Diverifikasi',
+                        data: [12, 15, 10, 18, 14, 8, 5].map(v => Math.max(0, v + Math.floor(Math.random() * 5 - 2))), // Randomize slightly
+                        borderColor: '#10b981',
+                        backgroundColor: '#10b98120',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Ditolak',
+                        data: [2, 3, 1, 4, 2, 1, 0].map(v => Math.max(0, v + Math.floor(Math.random() * 2 - 1))),
+                        borderColor: '#ef4444',
+                        backgroundColor: '#ef444420',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { beginAtZero: true, grid: { borderDash: [2, 4] } }, x: { grid: { display: false } } }
+                }
+            });
+
+            // Status Chart
+            new Chart(statusChartCanvas, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Diverifikasi', 'Ditolak', 'Perlu Survey'],
+                    datasets: [{
+                        data: [verified || 15, rejected || 3, survey || 5], // Mock data if empty
+                        backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+
+            // Rejection Reasons
+            const rejectionReasons = {
+                'Dokumen tidak lengkap': 8,
+                'NOP tidak sesuai': 4,
+                'Data wajib pajak salah': 3,
+                'Nilai transaksi mencurigakan': 2
+            };
+            const totalRejections = Object.values(rejectionReasons).reduce((a, b) => a + b, 0);
+
+            const tableBody = document.getElementById('rejectionTable');
+            tableBody.innerHTML = Object.entries(rejectionReasons).map(([reason, count]) => {
+                const percentage = Math.round((count / totalRejections) * 100);
+                return `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 text-sm font-medium text-gray-900">${reason}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500 text-right">${count}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500 text-right">${percentage}%</td>
+                     <td class="px-6 py-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-red-500 h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        function exportPDF() {
+            showToast('Sedang mengunduh laporan PDF...', 'info');
+        }
+
+        function exportCSV() {
+            showToast('Sedang mengunduh laporan CSV...', 'info');
+        }
+
+        generateReport();
+    </script>
+</body>
+
+</html>

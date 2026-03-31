@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran BPHTB - Payment Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full">
+        <!-- Header -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 mb-6 flex justify-between items-center border border-gray-100">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white text-xl">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Pembayaran BPHTB</h2>
+                    <p class="text-sm text-gray-500">Bappenda Kabupaten Seluma</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <div class="text-xs text-gray-500 uppercase tracking-wide">Total Tagihan</div>
+                <div class="text-2xl font-bold text-blue-600" id="totalAmount">Rp 0</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Left Column: Details -->
+            <div class="md:col-span-2 space-y-6">
+                <!-- Payment Info -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-gray-400"></i> Detail Pembayaran
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <span class="text-gray-500">Kode Billing</span>
+                            <span class="font-mono font-bold text-gray-900 bg-gray-100 px-2 py-1 rounded"
+                                id="billingCode">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <span class="text-gray-500">Wajib Pajak</span>
+                            <span class="font-semibold text-gray-900" id="taxpayerName">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                            <span class="text-gray-500">NOP</span>
+                            <span class="font-mono text-gray-900" id="nop">-</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-500">Batas Waktu</span>
+                            <span class="font-semibold text-red-500" id="deadline">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4">Pilih Metode Pembayaran</h3>
+
+                    <div class="space-y-3">
+                        <!-- VA -->
+                        <label class="block relative cursor-pointer group">
+                            <input type="radio" name="payment_method" value="va" class="peer sr-only"
+                                onchange="selectMethod('va')">
+                            <div
+                                class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all hover:bg-gray-50">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-white rounded-full border border-gray-200 flex items-center justify-center text-blue-600 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-colors">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Virtual Account</div>
+                                        <div class="text-xs text-gray-500">BCA, BNI, Mandiri, BRI</div>
+                                    </div>
+                                    <div class="hidden peer-checked:block text-blue-600">
+                                        <i class="fa-solid fa-circle-check text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- QRIS -->
+                        <label class="block relative cursor-pointer group">
+                            <input type="radio" name="payment_method" value="qris" class="peer sr-only"
+                                onchange="selectMethod('qris')">
+                            <div
+                                class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all hover:bg-gray-50">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-white rounded-full border border-gray-200 flex items-center justify-center text-purple-600 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-colors">
+                                        <i class="fa-solid fa-qrcode"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">QRIS</div>
+                                        <div class="text-xs text-gray-500">Scan & bayar dengan e-wallet</div>
+                                    </div>
+                                    <div class="hidden peer-checked:block text-blue-600">
+                                        <i class="fa-solid fa-circle-check text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Credit Card -->
+                        <label class="block relative cursor-pointer group">
+                            <input type="radio" name="payment_method" value="card" class="peer sr-only"
+                                onchange="selectMethod('card')">
+                            <div
+                                class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition-all hover:bg-gray-50">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-white rounded-full border border-gray-200 flex items-center justify-center text-orange-600 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-colors">
+                                        <i class="fa-solid fa-credit-card"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Kartu Kredit/Debit</div>
+                                        <div class="text-xs text-gray-500">Visa, Mastercard, JCB</div>
+                                    </div>
+                                    <div class="hidden peer-checked:block text-blue-600">
+                                        <i class="fa-solid fa-circle-check text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Payment Content -->
+                    <div id="paymentDetails" class="mt-6"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Timer & Actions -->
+            <div class="space-y-6">
+                <!-- Timer -->
+                <div
+                    class="bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl p-6 text-white text-center shadow-lg transform transition hover:scale-105">
+                    <div class="text-sm font-medium opacity-90 mb-1">Sisa Waktu Pembayaran</div>
+                    <div class="text-4xl font-mono font-bold" id="countdown">23:59:45</div>
+                </div>
+
+                <!-- Actions -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+                    <button
+                        class="w-full py-3 bg-blue-600 text-white rounded-xl font-bold shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed mb-3"
+                        id="payBtn" onclick="processPayment()" disabled>
+                        Bayar Sekarang
+                    </button>
+                    <button
+                        class="w-full py-3 border border-gray-300 text-gray-600 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                        onclick="cancelPayment()">
+                        Batal
+                    </button>
+                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+                        <i class="fa-solid fa-lock"></i> Pembayaran Aman & Terenkripsi
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal"
+        class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl transform scale-90 transition-all opacity-0"
+            id="successModalContent">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-check text-4xl text-green-500"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Pembayaran Berhasil!</h3>
+            <p class="text-gray-500 mb-6">Terima kasih, pembayaran BPHTB Anda telah terverifikasi sistem.</p>
+            <button onclick="finishPayment()"
+                class="w-full py-3 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 transition-colors">
+                Lanjut ke Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const submissionId = urlParams.get('id');
+
+        if (!submissionId) {
+            alert('ID invalid');
+            window.location.href = 'list-sspd.html';
+        }
+
+        const submission = getSubmissionById(submissionId);
+        if (!submission) {
+            alert('Data not found');
+            window.location.href = 'list-sspd.html';
+        }
+
+        let selectedMethod = null;
+
+        document.getElementById('totalAmount').textContent = formatCurrency(submission.bphtbAmount);
+        document.getElementById('billingCode').textContent = submission.paymentCode || `BILL-${submission.id.substring(4).toUpperCase()}`;
+        document.getElementById('taxpayerName').textContent = submission.taxpayerName;
+        document.getElementById('nop').textContent = submission.nop;
+
+        // Timer
+        let timeLeft = 24 * 60 * 60 - 15;
+        const countdownEl = document.getElementById('countdown');
+        setInterval(() => {
+            const h = Math.floor(timeLeft / 3600).toString().padStart(2, '0');
+            const m = Math.floor((timeLeft % 3600) / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            countdownEl.textContent = `${h}:${m}:${s}`;
+            if (timeLeft > 0) timeLeft--;
+        }, 1000);
+
+        // Date
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        document.getElementById('deadline').textContent = formatDate(d.toISOString());
+
+        function selectMethod(method) {
+            selectedMethod = method;
+            document.getElementById('payBtn').disabled = false;
+
+            const details = document.getElementById('paymentDetails');
+            let content = '';
+
+            if (method === 'va') {
+                content = `
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-200 animate-fade-in">
+                        <h4 class="font-bold text-gray-900 mb-3">Pilih Bank Penerbit</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${['BCA', 'BNI', 'Mandiri', 'BRI'].map(bank => `
+                                <div onclick="selectBank('${bank}')" class="bg-white p-3 rounded-lg border border-gray-200 text-center cursor-pointer hover:border-blue-500 hover:shadow-sm transition-all">
+                                    <div class="font-bold text-gray-800">${bank}</div>
+                                    <div class="text-[10px] text-gray-500">Virtual Account</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (method === 'qris') {
+                content = `
+                    <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 text-center animate-fade-in">
+                        <div class="bg-white p-4 rounded-xl inline-block shadow-sm">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/QR_code_for_mobile_English_Wikipedia.svg/1200px-QR_code_for_mobile_English_Wikipedia.svg.png" class="w-48 h-48 opacity-80" alt="QRIS">
+                        </div>
+                        <p class="text-sm text-gray-500 mt-4">Scan QRIS di atas dengan aplikasi e-wallet Anda (Gopay, OVO, Dana, LinkAja, dll)</p>
+                    </div>
+                `;
+            } else if (method === 'card') {
+                content = `
+                    <div class="bg-gray-50 rounded-xl p-4 border border-gray-200 animate-fade-in space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">PROMO CODE</label>
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="Promo..." class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
+                                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-bold">Apply</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">CARD NUMBER</label>
+                            <input type="text" placeholder="0000 0000 0000 0000" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-mono">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1">EXPIRY</label>
+                                <input type="text" placeholder="MM/YY" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1">CVC</label>
+                                <input type="password" placeholder="123" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white font-mono">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            details.innerHTML = content;
+        }
+
+        function selectBank(bank) {
+            // Highlight bank selection logic
+            document.querySelectorAll('.bank-option').forEach(el => el.classList.remove('border-blue-500', 'bg-blue-50'));
+            // Visual feedback only
+        }
+
+        function processPayment() {
+            if (!selectedMethod) return;
+
+            const btn = document.getElementById('payBtn');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                submission.status = 'COMPLETED';
+                submission.paidAt = new Date().toISOString();
+                submission.paymentMethod = selectedMethod;
+
+                if (!submission.activities) submission.activities = [];
+                submission.activities.push({
+                    timestamp: new Date().toISOString(),
+                    status: 'COMPLETED',
+                    notes: `Pembayaran berhasil via ${selectedMethod.toUpperCase()}`,
+                    user: 'Payment Gateway'
+                });
+
+                saveSubmission(submission);
+
+                // Show modal
+                const modal = document.getElementById('successModal');
+                const content = document.getElementById('successModalContent');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('scale-90', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }, 2000);
+        }
+
+        function finishPayment() {
+            window.location.href = `detail-sspd.html?id=${submissionId}`;
+        }
+
+        function cancelPayment() {
+            if (confirm('Batalkan pembayaran?')) {
+                window.location.href = `detail-sspd.html?id=${submissionId}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

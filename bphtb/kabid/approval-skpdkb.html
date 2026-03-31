@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval SKPDKB - e-BPHTB</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div class="navbar-content">
+                <a href="dashboard.html" class="navbar-brand">e-BPHTB</a>
+                <ul class="navbar-menu">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="approval-skpdkb.html" style="color: var(--primary-color);">Approval SKPDKB</a></li>
+                    <li><a href="approval-registrasi.html">Approval Notaris</a></li>
+                    <li><a href="master-tarif.html">Master Tarif</a></li>
+                    <li><a href="#" onclick="logout()" style="color: var(--danger-color);">Keluar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+        <div class="page-header">
+            <h1 class="page-title">Approval SKPDKB</h1>
+            <p class="page-description">Persetujuan Surat Ketetapan Pajak Daerah Kurang Bayar</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body" style="padding: 0; overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Wajib Pajak</th>
+                            <th>NOP</th>
+                            <th>Nilai Transaksi</th>
+                            <th>Nilai Pasar</th>
+                            <th>Selisih</th>
+                            <th>SKPDKB</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="8" class="text-center" style="padding: 3rem;">
+                                <div class="spinner"></div>
+                                <p class="text-muted">Memuat data...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'KABID') {
+            window.location.href = '../index.html';
+        }
+
+        function loadData() {
+            const submissions = getAllSubmissions().filter(s => {
+                const survey = s.surveyData;
+                // Only show if Survey is done AND there is an underpayment (Market Value > Transaction Value)
+                return s.needsApproval &&
+                    s.status === 'SURVEY_DONE' &&
+                    survey &&
+                    (survey.marketValue > s.transactionValue);
+            });
+            const tbody = document.getElementById('tableBody');
+
+            if (submissions.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center" style="padding: 3rem;">
+                            <p class="text-muted">Tidak ada SKPDKB yang perlu di-approve</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = submissions.map((s, idx) => {
+                const surveyData = s.surveyData || {};
+                const difference = surveyData.marketValue - s.transactionValue;
+
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>
+                            <strong>${s.taxpayerName}</strong><br>
+                            <small class="text-muted">${s.taxpayerNIK}</small>
+                        </td>
+                        <td style="font-family: monospace; font-size: 0.8125rem;">${s.nop}</td>
+                        <td>${formatCurrency(s.transactionValue)}</td>
+                        <td>${formatCurrency(surveyData.marketValue || 0)}</td>
+                        <td style="color: var(--danger-color); font-weight: 600;">${formatCurrency(difference)}</td>
+                        <td style="font-weight: 700;">${formatCurrency(s.skpdkbAmount || 0)}</td>
+                        <td style="white-space: nowrap;">
+                            <button class="btn btn-sm btn-outline text-primary" onclick="viewDraft('${s.id}')" style="margin-right: 0.25rem;">📄 Lihat Draft</button>
+                            <button class="btn btn-sm btn-success" onclick="approve('${s.id}')">✓ Setujui</button>
+                            <button class="btn btn-sm btn-danger" onclick="reject('${s.id}')">✗ Tolak</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function viewDraft(id) {
+            // Open doc preview in new window
+            const width = 800;
+            const height = 900;
+            const left = (screen.width - width) / 2;
+            const top = (screen.height - height) / 2;
+
+            window.open(
+                `doc-preview.html?type=skpdkb&id=${id}`,
+                'Preview SKPDKB',
+                `width=${width},height=${height},top=${top},left=${left},scrollbars=yes`
+            );
+        }
+
+        function approve(id) {
+            if (!confirm('Apakah Anda yakin menyetujui penerbitan SKPDKB untuk berkas ini?')) {
+                return;
+            }
+
+            const submission = getSubmissionById(id);
+            submission.status = 'SKPDKB_ISSUED';
+            submission.needsApproval = false;
+            submission.approvedBy = user.name;
+            submission.approvedAt = new Date().toISOString();
+            submission.updatedAt = new Date().toISOString();
+
+            submission.activities.push({
+                timestamp: new Date().toISOString(),
+                status: 'SKPDKB_ISSUED',
+                notes: 'SKPDKB disetujui dan diterbitkan',
+                user: user.name
+            });
+
+            saveSubmission(submission);
+            showNotification('SKPDKB telah disetujui dan diterbitkan');
+            loadData();
+        }
+
+        function reject(id) {
+            const notes = prompt('Masukkan alasan penolakan:');
+            if (!notes) return;
+
+            const submission = getSubmissionById(id);
+            submission.status = 'VERIFIED';
+            submission.needsApproval = false;
+            submission.paymentCode = generatePaymentCode();
+            submission.paymentDueDate = calculateDueDate(new Date(), 7);
+            submission.updatedAt = new Date().toISOString();
+
+            submission.activities.push({
+                timestamp: new Date().toISOString(),
+                status: 'VERIFIED',
+                notes: `SKPDKB ditolak. Alasan: ${notes}. Kode bayar diterbitkan berdasarkan nilai transaksi awal.`,
+                user: user.name
+            });
+
+            saveSubmission(submission);
+            showNotification('SKPDKB ditolak. Kode bayar diterbitkan berdasarkan nilai transaksi awal.');
+            loadData();
+        }
+
+        loadData();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Aktivitas - e-BPHTB</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div class="navbar-content">
+                <a href="#" onclick="goToDashboard()" class="navbar-brand">e-BPHTB</a>
+                <ul class="navbar-menu">
+                    <li><a href="#" onclick="goToDashboard()">Dashboard</a></li>
+                    <li><a href="activity-log.html" style="color: var(--primary-color);">Log Aktivitas</a></li>
+                    <li><a href="profile.html">Profil</a></li>
+                    <li><a href="help.html">Bantuan</a></li>
+                    <li><a href="#" onclick="logout()" style="color: var(--danger-color);">Keluar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+        <div class="page-header">
+            <h1 class="page-title">📜 Log Aktivitas</h1>
+            <p class="page-description">Riwayat aktivitas Anda di sistem</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="grid grid-3">
+                    <div class="form-group mb-0">
+                        <label class="form-label">Jenis Aktivitas</label>
+                        <select id="activityFilter" class="form-control">
+                            <option value="ALL">Semua Aktivitas</option>
+                            <option value="LOGIN">Login</option>
+                            <option value="SUBMIT">Submit SSPD</option>
+                            <option value="VERIFY">Verifikasi</option>
+                            <option value="SURVEY">Survey</option>
+                            <option value="APPROVE">Approval</option>
+                            <option value="REJECT">Penolakan</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label">Dari Tanggal</label>
+                        <input type="date" id="startDate" class="form-control">
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="form-label">Sampai Tanggal</label>
+                        <input type="date" id="endDate" class="form-control">
+                    </div>
+                </div>
+                <div class="text-right mt-3">
+                    <button class="btn btn-outline" onclick="resetFilter()">Reset</button>
+                    <button class="btn btn-primary" onclick="applyFilter()">Terapkan</button>
+                    <button class="btn btn-outline" onclick="exportLog()">⬇️ Export</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">🕒 Timeline Aktivitas</h3>
+            </div>
+            <div class="card-body" id="activityTimeline">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = 'index.html';
+        }
+
+        // Set default dates (last 7 days)
+        const today = new Date();
+        const lastWeek = new Date(today);
+        lastWeek.setDate(today.getDate() - 7);
+        document.getElementById('startDate').valueAsDate = lastWeek;
+        document.getElementById('endDate').valueAsDate = today;
+
+        function getActivityIcon(type) {
+            const icons = {
+                'LOGIN': '🔓',
+                'SUBMIT': '📤',
+                'VERIFY': '✅',
+                'SURVEY': '📋',
+                'APPROVE': '👍',
+                'REJECT': '❌',
+                'UPDATE': '✏️',
+                'VIEW': '👁️'
+            };
+            return icons[type] || '📌';
+        }
+
+        function getActivityColor(type) {
+            const colors = {
+                'LOGIN': '#3b82f6',
+                'SUBMIT': '#10b981',
+                'VERIFY': '#059669',
+                'SURVEY': '#f59e0b',
+                'APPROVE': '#10b981',
+                'REJECT': '#ef4444',
+                'UPDATE': '#6366f1',
+                'VIEW': '#94a3b8'
+            };
+            return colors[type] || '#64748b';
+        }
+
+        function generateActivities() {
+            // Generate mock activity log based on user role
+            const activities = [];
+            const submissions = getAllSubmissions();
+
+            // Add submission-related activities
+            submissions.forEach(sub => {
+                if (sub.activities && sub.activities.length > 0) {
+                    sub.activities.forEach(act => {
+                        let actType = 'UPDATE';
+                        if (act.status === 'DRAFT') actType = 'SUBMIT';
+                        else if (act.status === 'VERIFIED') actType = 'VERIFY';
+                        else if (act.status === 'REJECTED') actType = 'REJECT';
+                        else if (act.status === 'SURVEY_NEEDED') actType = 'SURVEY';
+
+                        activities.push({
+                            type: actType,
+                            timestamp: act.timestamp,
+                            description: `${act.notes} - ${sub.taxpayerName} (${sub.nop})`,
+                            relatedDoc: sub.id
+                        });
+                    });
+                }
+            });
+
+            // Add login activities (mock)
+            activities.push({
+                type: 'LOGIN',
+                timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+                description: 'Login ke sistem e-BPHTB'
+            });
+
+            activities.push({
+                type: 'LOGIN',
+                timestamp: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString(),
+                description: 'Login ke sistem e-BPHTB'
+            });
+
+            return activities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        }
+
+        function applyFilter() {
+            const activityType = document.getElementById('activityFilter').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            let activities = generateActivities();
+
+            // Filter by type
+            if (activityType !== 'ALL') {
+                activities = activities.filter(a => a.type === activityType);
+            }
+
+            // Filter by date
+            activities = activities.filter(a => {
+                const date = a.timestamp.split('T')[0];
+                return (!startDate || date >= startDate) && (!endDate || date <= endDate);
+            });
+
+            renderTimeline(activities);
+        }
+
+        function renderTimeline(activities) {
+            const container = document.getElementById('activityTimeline');
+
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center" style="padding: 2rem;">Tidak ada aktivitas dalam periode ini</p>';
+                return;
+            }
+
+            container.innerHTML = activities.map((act, idx) => `
+                <div style="display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border-color);">
+                    <div style="flex-shrink: 0;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: ${getActivityColor(act.type)}20; border: 2px solid ${getActivityColor(act.type)}; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            ${getActivityIcon(act.type)}
+                        </div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 0.25rem;">${act.description}</div>
+                        <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                            ${formatDate(act.timestamp)} • ${new Date(act.timestamp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                        </div>
+                        ${act.relatedDoc ? `<div style="margin-top: 0.5rem;"><a href="#" class="text-primary" onclick="viewDoc('${act.relatedDoc}')">Lihat Dokumen →</a></div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetFilter() {
+            document.getElementById('activityFilter').value = 'ALL';
+            const today = new Date();
+            const lastWeek = new Date(today);
+            lastWeek.setDate(today.getDate() - 7);
+            document.getElementById('startDate').valueAsDate = lastWeek;
+            document.getElementById('endDate').valueAsDate = today;
+            applyFilter();
+        }
+
+        function exportLog() {
+            alert('Export Log Aktivitas (Simulasi - CSV)');
+        }
+
+        function viewDoc(id) {
+            alert(`Lihat dokumen: ${id} (mock)`);
+        }
+
+        function goToDashboard() {
+            const roleMap = {
+                'NOTARIS': 'notaris',
+                'VERIFIKATOR': 'verifikator',
+                'SURVEYOR': 'surveyor',
+                'KABID': 'kabid'
+            };
+            window.location.href = `${roleMap[user.role]}/dashboard.html`;
+        }
+
+        // Init
+        applyFilter();
+    </script>
+</body>
+
+</html>

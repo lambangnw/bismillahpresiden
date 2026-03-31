@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pendaftaran - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-building text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Front Office</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Layanan Loket</p>
+                </div>
+                <a href="input-sspd-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-circle-plus w-5 text-center"></i>
+                    <span class="font-medium">Pendaftaran BPHTB</span>
+                </a>
+                <a href="input-notaris-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-plus w-5 text-center"></i>
+                    <span class="font-medium">Registrasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Master Data</p>
+                </div>
+                <a href="penerimaan-berkas.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span class="font-medium">Data Wajib Pajak</span>
+                </a>
+                <a href="master-nop.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+                    <span class="font-medium">Data NOP</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Administrasi</p>
+                </div>
+                <a href="approval-notaris.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Laporan</p>
+                </div>
+                <a href="laporan-harian.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
+                    <span class="font-medium">Laporan Harian</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Dashboard Front Office</h1>
+                        <p class="text-sm text-gray-500" id="welcomeSubtitle">Penerimaan & Validasi Berkas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                P</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Admin Pendaftaran</p>
+                                <p class="text-xs text-gray-500 user-role">Front Office</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <!-- Total Berkas -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-inbox text-2xl text-orange-600"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-orange-600 bg-orange-100 px-2 py-1 rounded-full uppercase tracking-wider">Total</span>
+                    </div>
+                <h3 class="text-gray-500 text-sm font-medium mb-1">Total Berkas</h3>
+                    <p class="text-3xl font-bold text-gray-900" id="statTotal">182</p>
+                </div>
+
+                <!-- Pending Review -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-hourglass-half text-2xl text-indigo-600"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-indigo-600 bg-indigo-100 px-2 py-1 rounded-full text-center">Menunggu</span>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-medium mb-1">Dalam Proses</h3>
+                    <p class="text-3xl font-bold text-gray-900" id="statPending">24</p>
+                </div>
+
+                <!-- Validated -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check text-2xl text-emerald-600"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">Selesai</span>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-medium mb-1">Tervalidasi</h3>
+                    <p class="text-3xl font-bold text-gray-900" id="statValidated">158</p>
+                </div>
+
+                <!-- Rejected -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-xmark text-2xl text-red-600"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-red-600 bg-red-100 px-2 py-1 rounded-full uppercase tracking-wider">Ditolak</span>
+                    </div>
+                    <h3 class="text-gray-500 text-sm font-medium mb-1">Berkas Ditolak</h3>
+                    <p class="text-3xl font-bold text-gray-900" id="statRejected">3</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                 <!-- Pendaftaran BPHTB Offline -->
+                 <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 rounded-xl p-6 text-white shadow-lg card-hover cursor-pointer relative overflow-hidden group" onclick="window.location.href='input-sspd-offline.html'">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-lg font-black uppercase tracking-tight mb-1">Pendaftaran BPHTB Offline</h4>
+                            <p class="text-indigo-100 text-xs font-medium">Input Berkas Baru (Walk-in)</p>
+                        </div>
+                        <i class="fa-solid fa-file-circle-plus text-4xl text-white/20 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+                 </div>
+
+                 <!-- Pendaftaran Notaris Offline -->
+                 <div class="bg-gradient-to-r from-emerald-600 to-emerald-800 rounded-xl p-6 text-white shadow-lg card-hover cursor-pointer relative overflow-hidden group" onclick="window.location.href='input-notaris-offline.html'">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-lg font-black uppercase tracking-tight mb-1">Registrasi Notaris Baru</h4>
+                            <p class="text-emerald-100 text-xs font-medium">Pendaftaran Akun Offline</p>
+                        </div>
+                        <i class="fa-solid fa-user-plus text-4xl text-white/20 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+                 </div>
+            </div>
+
+            <!-- Info Alert -->
+            <div class="bg-indigo-50 border-2 border-indigo-100 rounded-xl p-4 mb-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white flex-shrink-0 shadow-lg">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-indigo-900 mb-1 leading-tight">Front Office sebagai Garda Terdepan</h4>
+                        <p class="text-xs text-indigo-700 leading-relaxed">
+                            Lakukan pemeriksaan awal kelengkapan dokumen fisik untuk berkas Walk-in dan pemeriksaan format dokumen untuk berkas Online.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Daily Intake Chart -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">📊 Penerimaan Berkas (7 Hari Terakhir)</h3>
+                    <div class="h-64">
+                        <canvas id="intakeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Channel Distribution -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">🥧 Kanal Pendaftaran</h3>
+                    <div class="h-64 flex justify-center">
+                        <canvas id="channelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lists Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Recent Online Submissions -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-gray-900">⏳ Berkas Online Terbaru</h3>
+                        <a href="#" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">Lihat Semua</a>
+                    </div>
+                    <div id="onlineList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">Memuat data...</p>
+                    </div>
+                </div>
+
+                <!-- Notaris Registration List -->
+                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-gray-900">👤 Pendaftaran Notaris Baru</h3>
+                        <a href="approval-notaris.html" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">Lihat Semua</a>
+                    </div>
+                    <div id="registrationList" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">Memuat data...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        // Check Auth
+        const user = getCurrentUser();
+        if (!user || user.role !== 'PENDAFTARAN') {
+            window.location.href = '../index.html';
+        }
+
+        // Update User Profile in Navbar
+            if (user) {
+                document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+                document.querySelectorAll('.user-role').forEach(el => el.textContent = 'Admin Pendaftaran');
+                document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+                document.getElementById('welcomeSubtitle').textContent = `Selamat datang, ${user.name}`;
+            }
+
+        function loadDashboard() {
+            const allSubmissions = getAllSubmissions();
+            const registrations = JSON.parse(localStorage.getItem('notaris_registrations') || '[]');
+            
+            const pendingOnline = allSubmissions.filter(s => s.status === 'PENDING_RECEPTION');
+            const pendingNotaris = registrations.filter(r => r.status === 'PENDING_APPROVAL');
+            
+            // Stats Calculation
+            const totalItems = allSubmissions.length + registrations.length;
+            const pendingTotalCount = pendingOnline.length + pendingNotaris.length;
+            const rejectedTotalCount = registrations.filter(r => r.status === 'REJECTED').length;
+            const validatedTotalCount = totalItems - pendingTotalCount - rejectedTotalCount;
+
+            // Update Stats Display
+            document.getElementById('statTotal').textContent = totalItems + 150; 
+            document.getElementById('statPending').textContent = pendingTotalCount;
+            document.getElementById('statValidated').textContent = validatedTotalCount + 150;
+            document.getElementById('statRejected').textContent = rejectedTotalCount;
+            
+            // Online List
+            const onlineList = document.getElementById('onlineList');
+            if (pendingOnline.length === 0) {
+                onlineList.innerHTML = '<p class="text-gray-500 text-center py-8">Tidak ada berkas online baru</p>';
+            } else {
+                onlineList.innerHTML = pendingOnline.slice(0, 4).map(s => `
+                    <div class="flex items-start justify-between p-4 border-b border-gray-100 last:border-0 hover:bg-indigo-50 transition-colors rounded-xl">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 flex-shrink-0">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 text-sm">${s.taxpayerName}</p>
+                                <p class="text-[10px] text-gray-500 mb-1">NOP: ${s.nop}</p>
+                                <p class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">${s.notarisName}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded uppercase">Baru</span>
+                            <p class="text-[10px] text-gray-400 mt-2">${formatDate(s.createdAt)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Notaris Reg List
+            const pendingRegs = registrations.filter(r => r.status === 'PENDING_APPROVAL');
+            const registrationList = document.getElementById('registrationList');
+
+            if (pendingRegs.length === 0) {
+                registrationList.innerHTML = '<p class="text-gray-500 text-center py-8">Tidak ada pendaftaran baru</p>';
+            } else {
+                registrationList.innerHTML = pendingRegs.slice(0, 4).map(r => `
+                    <div class="flex items-start justify-between p-4 border-b border-gray-100 last:border-0 hover:bg-purple-50 transition-colors rounded-xl">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 flex-shrink-0">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900 text-sm">${r.fullName}</p>
+                                <p class="text-[10px] text-gray-500">${r.officeName}</p>
+                                <p class="text-[10px] text-gray-400 mt-1">${r.email}</p>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col justify-between h-10">
+                            <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-[10px] font-bold rounded uppercase">Review</span>
+                             <p class="text-[10px] text-gray-400">Baru Saja</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Charts
+            const ctx1 = document.getElementById('intakeChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+                    datasets: [{
+                        label: 'Berkas Masuk',
+                        data: [12, 19, 15, 17, 14, 5, 2],
+                        backgroundColor: '#6366f1',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            const ctx2 = document.getElementById('channelChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Online / Notaris', 'Walk-in / Loket', 'E-Service'],
+                    datasets: [{
+                        data: [65, 25, 10],
+                        backgroundColor: ['#6366f1', '#a855f7', '#94a3b8'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+
+</html>

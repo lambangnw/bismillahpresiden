@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval SSPD - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-building-columns text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Kabid Pajak</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Persetujuan</p>
+                </div>
+                <a href="approval-sspd.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-signature w-5 text-center"></i>
+                    <span class="font-medium">Approval SSPD</span>
+                </a>
+                <a href="approval-registrasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Approval Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Laporan & Data</p>
+                </div>
+                <a href="laporan.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                    <span class="font-medium">Laporan Penerimaan</span>
+                </a>
+                <a href="master-tarif.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-percent w-5 text-center"></i>
+                    <span class="font-medium">Master Tarif</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Approval SSPD</h1>
+                        <p class="text-sm text-gray-500">Persetujuan akhir Berkas BPHTB</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                K</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Kepala Bidang</p>
+                                <p class="text-xs text-gray-500 user-role">Administrator</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- Menunggu Approval -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-yellow-50 flex items-center justify-center text-yellow-600">
+                        <i class="fa-solid fa-hourglass-half text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Menunggu Approval</p>
+                        <h4 class="text-2xl font-bold text-gray-900" id="statPending">0</h4>
+                    </div>
+                </div>
+
+                <!-- Disetujui Hari Ini -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                        <i class="fa-solid fa-check-double text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Disetujui Hari Ini</p>
+                        <h4 class="text-2xl font-bold text-gray-900" id="statApprovedToday">0</h4>
+                    </div>
+                </div>
+
+                <!-- Ditolak -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Ditolak</p>
+                        <h4 class="text-2xl font-bold text-gray-900" id="statRejected">0</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200">
+                    <button id="tabPending" onclick="switchTab('PENDING')"
+                        class="px-6 py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 hover:bg-gray-50 transition-colors">
+                        <i class="fa-solid fa-inbox mr-2"></i> Permohonan Masuk
+                    </button>
+                    <button id="tabHistory" onclick="switchTab('HISTORY')"
+                        class="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors">
+                        <i class="fa-solid fa-clock-rotate-left mr-2"></i> Riwayat Approval
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="p-4 border-b border-gray-100 bg-gray-50 flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400"></i>
+                            <input type="text" id="searchInput" oninput="filterSubmissions()"
+                                placeholder="Cari by Nama, NOP, ID..."
+                                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <select id="sourceFilter" onchange="filterSubmissions()"
+                            class="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="ALL">Semua Sumber</option>
+                            <option value="VERIFIKATOR">Dari Verifikator</option>
+                            <option value="SURVEYOR">Dari Surveyor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <select id="sortBy" onchange="filterSubmissions()"
+                            class="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="newest">Terbaru</option>
+                            <option value="oldest">Terlama</option>
+                            <option value="amount_high">Nilai Tertinggi</option>
+                            <option value="amount_low">Nilai Terendah</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Wajib Pajak</th>
+                                <th scope="col" class="px-6 py-3">NOP</th>
+                                <th scope="col" class="px-6 py-3">Jenis Transaksi</th>
+                                <th scope="col" class="px-6 py-3">Nilai BPHTB</th>
+                                <th scope="col" class="px-6 py-3">Sumber Data</th>
+                                <th scope="col" class="px-6 py-3 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submissionsList" class="divide-y divide-gray-100">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal"
+        class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4 overflow-y-auto backdrop-blur-sm">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl my-8 relative animate-fade-in-up">
+            <button onclick="closeDetailModal()"
+                class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors bg-gray-100 w-8 h-8 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <div class="p-6 border-b border-gray-100">
+                <h3 class="text-xl font-bold text-gray-900">Detail Permohonan BPHTB</h3>
+                <p class="text-sm text-gray-500">Tinjau detail berkas sebelum menyetujui</p>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[75vh]" id="detailContent">
+                <!-- JS Content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'KABID') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+        }
+
+        let allSubmissions = [];
+        let currentSubmission = null;
+        let activeTab = 'PENDING';
+
+        function switchTab(tab) {
+            activeTab = tab;
+
+            const tabPending = document.getElementById('tabPending');
+            const tabHistory = document.getElementById('tabHistory');
+
+            if (tab === 'PENDING') {
+                tabPending.className = "px-6 py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 bg-blue-50/50 transition-colors";
+                tabHistory.className = "px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors";
+            } else {
+                tabHistory.className = "px-6 py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 bg-blue-50/50 transition-colors";
+                tabPending.className = "px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors";
+            }
+
+            loadSubmissions();
+        }
+
+        function loadSubmissions() {
+            const rawSubmissions = getAllSubmissions();
+            if (activeTab === 'PENDING') {
+                allSubmissions = rawSubmissions.filter(s => s.status === 'PENDING_KABID_APPROVAL');
+            } else {
+                allSubmissions = rawSubmissions.filter(s => ['APPROVED', 'REJECTED'].includes(s.status));
+            }
+            updateStats();
+            filterSubmissions();
+        }
+
+        function updateStats() {
+            const today = new Date().toISOString().split('T')[0];
+            const allSubs = getAllSubmissions();
+
+            document.getElementById('statPending').textContent = allSubs.filter(s => s.status === 'PENDING_KABID_APPROVAL').length;
+            document.getElementById('statApprovedToday').textContent = allSubs.filter(s =>
+                s.status === 'APPROVED' && s.updatedAt?.startsWith(today)
+            ).length;
+            document.getElementById('statRejected').textContent = allSubs.filter(s => s.status === 'REJECTED').length;
+        }
+
+        function filterSubmissions() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const sourceFilter = document.getElementById('sourceFilter').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let filtered = [...allSubmissions];
+
+            if (search) {
+                filtered = filtered.filter(s =>
+                    s.taxpayerName.toLowerCase().includes(search) ||
+                    s.id.toLowerCase().includes(search) ||
+                    s.nop.includes(search)
+                );
+            }
+
+            if (sourceFilter !== 'ALL') {
+                filtered = filtered.filter(s => {
+                    if (sourceFilter === 'SURVEYOR') return s.surveyData != null;
+                    return s.surveyData == null;
+                });
+            }
+
+            filtered.sort((a, b) => {
+                const dateA = new Date(a.updatedAt || 0);
+                const dateB = new Date(b.updatedAt || 0);
+                if (sortBy === 'newest') return dateB - dateA;
+                if (sortBy === 'oldest') return dateA - dateB;
+                if (sortBy === 'amount_high') return b.bphtbAmount - a.bphtbAmount;
+                if (sortBy === 'amount_low') return a.bphtbAmount - b.bphtbAmount;
+            });
+
+            displaySubmissions(filtered);
+        }
+
+        function displaySubmissions(submissions) {
+            const container = document.getElementById('submissionsList');
+
+            if (submissions.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-gray-500 bg-white">
+                            <div class="flex flex-col items-center justify-center">
+                                <i class="fa-solid fa-inbox text-4xl mb-3 text-gray-300"></i>
+                                <p>Tidak ada permohonan</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            container.innerHTML = submissions.map(sub => {
+                const bphtbVal = sub.surveyData?.bphtbAmount || sub.bphtbAmount;
+                const isSurveyed = !!sub.surveyData;
+
+                // Styling logic
+                const bgClass = isSurveyed ? 'bg-amber-50 hover:bg-amber-100' : 'bg-white hover:bg-gray-50';
+
+                return `
+                    <tr class="${bgClass} border-b border-gray-100 transition-colors">
+                        <td class="px-6 py-4 font-medium text-gray-900">
+                             <div class="font-bold">${sub.taxpayerName}</div>
+                             <div class="text-xs text-gray-500">${sub.taxpayerNIK}</div>
+                        </td>
+                        <td class="px-6 py-4 font-mono text-xs text-gray-600 bg-gray-50 rounded mx-2 inline-block">
+                            ${sub.nop}
+                        </td>
+                        <td class="px-6 py-4">
+                            ${getTransactionTypeLabel(sub.transactionType)}
+                        </td>
+                        <td class="px-6 py-4 text-indigo-600 font-bold">
+                            ${formatCurrency(bphtbVal)}
+                        </td>
+                        <td class="px-6 py-4">
+                             ${isSurveyed
+                        ? '<span class="px-2 py-1 text-xs font-semibold leading-tight text-amber-700 bg-amber-100 rounded-full">📋 Hasil Survey</span>'
+                        : '<span class="px-2 py-1 text-xs font-semibold leading-tight text-blue-700 bg-blue-100 rounded-full">✓ Self-Assessment</span>'}
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button onclick="viewDetail('${sub.id}')" class="px-3 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-300 transition-colors shadow-sm">
+                                👁 Detail
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function getTransactionTypeLabel(type) {
+            const labels = {
+                'JUAL_BELI': 'Jual Beli', 'HIBAH': 'Hibah', 'WARIS': 'Waris', 'TUKAR_MENUKAR': 'Tukar Menukar',
+                'LELANG': 'Lelang', 'HIBAH_WASIAT': 'Hibah Wasiat', 'PEMASUKAN_PERSEROAN': 'Pemasukan Perseroan',
+                'PEMISAHAN_HAK': 'Pemisahan Hak', 'PUTUSAN_HAKIM': 'Putusan Hakim', 'PEMBERIAN_HGB': 'Pemberian HGB'
+            };
+            return labels[type] || type;
+        }
+
+        function viewDetail(submissionId) {
+            currentSubmission = getSubmissionById(submissionId);
+            if (!currentSubmission) return;
+
+            const pbb = getPBBObjectByNOP(currentSubmission.nop);
+            const finalValue = currentSubmission.surveyData?.marketValue || currentSubmission.transactionValue;
+            const npoptkp = currentSubmission.npoptkp || 60000000;
+            let calculatedAmount = idr(Math.max(0, (finalValue - npoptkp) * 0.05));
+            // Actual calculation in JS for display
+            let rawAmount = (finalValue - npoptkp) * 0.05;
+            if (rawAmount < 0) rawAmount = 0;
+
+            const survey = currentSubmission.surveyData;
+
+            const getDiffHTML = (diff, unit = '') => {
+                if (diff === 0) return '<span class="text-gray-400">Sama</span>';
+                const color = diff > 0 ? 'text-green-600' : 'text-red-500';
+                const icon = diff > 0 ? '↑' : '↓';
+                return `<span class="${color} font-bold">${Math.abs(diff).toLocaleString('id-ID')}${unit} ${icon}</span>`;
+            };
+
+            const content = `
+                  ${survey ? `
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 flex items-center gap-3 animate-fade-in">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-amber-900">Berkas Hasil Survey</h4>
+                            <p class="text-sm text-amber-800">Berkas ini telah disurvey lapangan oleh Surveyor.</p>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Data Berkas -->
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">Data Berkas</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">Wajib Pajak</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${currentSubmission.taxpayerName}</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">NIK/NPWP</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${currentSubmission.taxpayerNIK}</span>
+                            </div>
+                             <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">NOP</span>
+                                <span class="col-span-2 font-medium text-gray-900 font-mono">: ${currentSubmission.nop}</span>
+                            </div>
+                             <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">Transaksi</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${getTransactionTypeLabel(currentSubmission.transactionType)}</span>
+                            </div>
+                             <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">Nilai</span>
+                                <span class="col-span-2 font-bold text-blue-600">: ${formatCurrency(currentSubmission.transactionValue)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Data PBB -->
+                      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <h4 class="font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">Data Objek PBB</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">Lokasi</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${pbb ? pbb.address : '-'}</span>
+                            </div>
+                             ${pbb && pbb.coordinates ? `
+                                <div class="grid grid-cols-3 gap-2">
+                                    <span class="text-gray-500">GPS</span>
+                                    <div class="col-span-2 font-medium text-gray-900 flex items-center gap-2">
+                                        : ${pbb.coordinates.lat}, ${pbb.coordinates.lng} 
+                                        <a href="https://maps.google.com/?q=${pbb.coordinates.lat},${pbb.coordinates.lng}" target="_blank" class="text-blue-600 hover:text-blue-800"><i class="fa-solid fa-map-location-dot"></i></a>
+                                    </div>
+                                </div>
+                             ` : ''}
+                             <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">Luas Tanah</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${pbb ? pbb.landArea : '-'} m²</span>
+                            </div>
+                             <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">Luas Bangunan</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${pbb ? pbb.buildingArea : '-'} m²</span>
+                            </div>
+                             <div class="grid grid-cols-3 gap-2">
+                                <span class="text-gray-500">NJOP Total</span>
+                                <span class="col-span-2 font-medium text-gray-900">: ${pbb ? formatCurrency(pbb.njop) : '-'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 ${survey ? `
+                    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-6">
+                        <div class="bg-amber-50 px-6 py-3 border-b border-amber-100 font-bold text-amber-900">Perbandingan Data Survey</div>
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3">Aspek</th>
+                                    <th class="px-6 py-3">Data Awal</th>
+                                    <th class="px-6 py-3 bg-amber-50">Hasil Survey</th>
+                                    <th class="px-6 py-3">Selisih</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr>
+                                    <td class="px-6 py-3 font-medium">Luas Tanah</td>
+                                    <td class="px-6 py-3">${pbb ? pbb.landArea : currentSubmission.landArea || 0} m²</td>
+                                    <td class="px-6 py-3 bg-amber-50 font-bold">${survey.landArea || 0} m²</td>
+                                    <td class="px-6 py-3">${getDiffHTML((survey.landArea || 0) - (pbb ? pbb.landArea : 0), ' m²')}</td>
+                                </tr>
+                                 <tr>
+                                    <td class="px-6 py-3 font-medium">Luas Bangunan</td>
+                                    <td class="px-6 py-3">${pbb ? pbb.buildingArea : currentSubmission.buildingArea || 0} m²</td>
+                                    <td class="px-6 py-3 bg-amber-50 font-bold">${survey.buildingArea || 0} m²</td>
+                                    <td class="px-6 py-3">${getDiffHTML((survey.buildingArea || 0) - (pbb ? pbb.buildingArea : 0), ' m²')}</td>
+                                </tr>
+                                 <tr>
+                                    <td class="px-6 py-3 font-medium">Nilai Pasar</td>
+                                    <td class="px-6 py-3">${formatCurrency(currentSubmission.transactionValue)}</td>
+                                    <td class="px-6 py-3 bg-amber-50 font-bold">${formatCurrency(survey.marketValue)}</td>
+                                    <td class="px-6 py-3">${getDiffHTML(survey.marketValue - currentSubmission.transactionValue)}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                         ${survey.notes ? `
+                             <div class="p-4 bg-amber-50/50 text-sm text-amber-900 italic border-t border-amber-100">
+                                <span class="font-bold not-italic">📝 Catatan:</span> ${survey.notes}
+                            </div>
+                        ` : ''}
+                    </div>
+                ` : ''}
+
+                <!-- Calculation -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
+                     <h4 class="font-bold text-blue-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-calculator"></i> Perhitungan BPHTB Final</h4>
+                     <div class="space-y-2 text-sm text-blue-900">
+                         <div class="flex justify-between">
+                             <span>Nilai Transaksi (Dasar Pengenaan)</span>
+                             <span class="font-bold">${formatCurrency(finalValue)}</span>
+                         </div>
+                         <div class="flex justify-between">
+                             <span>NPOPTKP</span>
+                             <span class="font-mono text-red-500">- ${formatCurrency(npoptkp)}</span>
+                         </div>
+                         <div class="border-t border-blue-200 pt-2 mt-2 flex justify-between items-center">
+                             <span class="font-bold text-lg">Total BPHTB Terutang</span>
+                             <span class="font-bold text-xl text-blue-700">${formatCurrency(rawAmount)}</span>
+                         </div>
+                     </div>
+                </div>
+
+                <!-- Keringanan Output / Final Discount -->
+                ${currentSubmission.isKeringanan && !currentSubmission.batalAccVerifikator && currentSubmission.status === 'PENDING_KABID_APPROVAL' ? `
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 mb-6">
+                        <h4 class="font-bold text-indigo-900 mb-4"><i class="fa-solid fa-percent"></i> Persetujuan Keringanan Pajak</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Rekomendasi Verifikator</label>
+                                <div class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-500 font-bold">${currentSubmission.recommendedDiscount || 0}%</div>
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Diskon Final yang Disetujui (%)</label>
+                                <input type="number" id="finalDiscount" min="0" max="100" value="${currentSubmission.recommendedDiscount || 0}" class="w-full px-4 py-2 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold text-indigo-700">
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Pembatalan Banner -->
+                ${currentSubmission.batalAccVerifikator && currentSubmission.status === 'PENDING_KABID_APPROVAL' ? `
+                    <div class="bg-red-50 border border-red-200 rounded-xl p-6 mb-6">
+                        <h4 class="font-bold text-red-900 mb-2"><i class="fa-solid fa-ban"></i> Permohonan Pembatalan SSPD</h4>
+                        <p class="text-sm text-red-700">Alasan: <b>${currentSubmission.pembatalanReason}</b></p>
+                        <p class="text-xs text-red-600 mt-2">Verifikator telah menyetujui pembatalan ini dan menunggu pengesahan Kepala Bidang.</p>
+                    </div>
+                ` : ''}
+
+                <!-- Approval Actions -->
+                <div class="space-y-4">
+                     <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Catatan Kepala Bidang (Opsional)</label>
+                        <textarea id="approvalNotes" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Tambahkan catatan..."></textarea>
+                    </div>
+                    
+                    ${currentSubmission.batalAccVerifikator && currentSubmission.status === 'PENDING_KABID_APPROVAL' ? `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <button onclick="rejectPembatalan()" class="px-4 py-3 border border-red-300 text-red-700 font-bold rounded-xl hover:bg-red-50 transition-colors">
+                                ✕ Tolak Pembatalan (Lanjut Berkas)
+                            </button>
+                            <button onclick="approvePembatalan()" class="px-4 py-3 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 shadow-lg transition-all transform hover:scale-[1.02]">
+                                ✓ Sahkan Pembatalan SSPD
+                            </button>
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button onclick="viewSSPD('${currentSubmission.id}')" class="px-4 py-3 border border-gray-300 text-gray-700 font-bold rounded-xl hover:bg-gray-50 transition-colors">
+                                📄 Lihat Draft SSPD
+                            </button>
+                            <button onclick="rejectSubmission()" class="px-4 py-3 bg-red-100 text-red-700 font-bold rounded-xl hover:bg-red-200 transition-colors">
+                                ✕ Tolak Permohonan
+                            </button>
+                            <button onclick="approveSubmission()" class="px-4 py-3 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 shadow-lg hover:shadow-green-500/30 transition-all transform hover:scale-[1.02]">
+                                ✓ Setujui & Terbitkan Kode Bayar
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `;
+
+            document.getElementById('detailContent').innerHTML = content;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function viewSSPD(id) {
+            window.open(`doc-preview.html?type=sspd&id=${id}`, 'Preview SSPD', 'width=800,height=1000,scrollbars=yes');
+        }
+
+        // Just mocking the IDR helper since it was used in calculation logic but not defined in context
+        function idr(val) { return formatCurrency(val); }
+
+        function approveSubmission() {
+            if (!currentSubmission) return;
+            if (!confirm('Setujui permohonan ini?')) return;
+
+            const notes = document.getElementById('approvalNotes').value || 'Disetujui oleh Kabid';
+            let finalAmount = currentSubmission.surveyData?.bphtbAmount || currentSubmission.bphtbAmount;
+
+            // Handle Keringanan
+            if (currentSubmission.isKeringanan) {
+                const discount = parseInt(document.getElementById('finalDiscount').value) || 0;
+                if (discount > 0) {
+                    finalAmount = Math.max(0, finalAmount - (finalAmount * (discount / 100)));
+                    currentSubmission.finalDiscount = discount;
+                }
+            }
+
+            currentSubmission.status = 'APPROVED';
+            currentSubmission.paymentCode = generatePaymentCode();
+            currentSubmission.paymentDueDate = calculateDueDate().toISOString();
+            currentSubmission.updatedAt = new Date().toISOString();
+            currentSubmission.bphtbAmount = finalAmount;
+
+            if (!currentSubmission.activities) currentSubmission.activities = [];
+            currentSubmission.activities.push({
+                timestamp: new Date().toISOString(), status: 'APPROVED', notes: notes, user: user.name
+            });
+
+            saveSubmission(currentSubmission);
+            closeDetailModal();
+
+            // Toast/Notification mock
+            setTimeout(() => {
+                alert('✅ Permohonan disetujui! Kode bayar diterbitkan.');
+                loadSubmissions();
+            }, 300);
+        }
+
+        function rejectSubmission() {
+            if (!currentSubmission) return;
+            const notes = prompt('Alasan penolakan:');
+            if (!notes) return;
+
+            currentSubmission.status = 'REJECTED';
+            currentSubmission.updatedAt = new Date().toISOString();
+            if (!currentSubmission.activities) currentSubmission.activities = [];
+            currentSubmission.activities.push({
+                timestamp: new Date().toISOString(), status: 'REJECTED', notes: notes, user: user.name
+            });
+
+            saveSubmission(currentSubmission);
+            closeDetailModal();
+            loadSubmissions();
+        }
+
+        function approvePembatalan() {
+            if (!currentSubmission) return;
+            if (!confirm('Yakin mensahkan pembatalan SSPD ini?')) return;
+
+            const notes = document.getElementById('approvalNotes').value || 'Pembatalan disahkan oleh Kabid';
+
+            currentSubmission.status = 'BATAL';
+            currentSubmission.updatedAt = new Date().toISOString();
+
+            if (!currentSubmission.activities) currentSubmission.activities = [];
+            currentSubmission.activities.push({
+                timestamp: new Date().toISOString(), status: 'BATAL', notes: notes, user: user.name
+            });
+
+            saveSubmission(currentSubmission);
+            closeDetailModal();
+            setTimeout(() => {
+                alert('✅ Pembatalan berhasil disahkan.');
+                loadSubmissions();
+            }, 300);
+        }
+
+        function rejectPembatalan() {
+            if (!currentSubmission) return;
+            if (!confirm('Tolak pengajuan pembatalan dan lanjutkan proses berkas?')) return;
+
+            const notes = document.getElementById('approvalNotes').value || 'Pembatalan ditolak oleh Kabid, berkas dialihkan kembali untuk diproses.';
+
+            currentSubmission.status = 'VERIFIED';
+            currentSubmission.batalAccVerifikator = false;
+            currentSubmission.updatedAt = new Date().toISOString();
+
+            if (!currentSubmission.activities) currentSubmission.activities = [];
+            currentSubmission.activities.push({
+                timestamp: new Date().toISOString(), status: 'VERIFIED', notes: notes, user: user.name
+            });
+
+            saveSubmission(currentSubmission);
+            closeDetailModal();
+            setTimeout(() => {
+                alert('✅ Penolakan pembatalan dikonfirmasi, berkas aktif kembali.');
+                loadSubmissions();
+            }, 300);
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            currentSubmission = null;
+        }
+
+        // Init
+        loadSubmissions();
+
+        // click outside modal
+        window.onclick = function (e) {
+            const m = document.getElementById('detailModal');
+            if (e.target === m) closeDetailModal();
+        }
+    </script>
+</body>
+
+</html>

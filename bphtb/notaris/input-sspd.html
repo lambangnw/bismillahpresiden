@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input SSPD - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-stamp text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Notaris / PPAT</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Layanan</p>
+                </div>
+                <a href="input-sspd.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-pen w-5 text-center"></i>
+                    <span class="font-medium">Input SSPD</span>
+                </a>
+                <a href="list-sspd.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-list w-5 text-center"></i>
+                    <span class="font-medium">Daftar Berkas</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Akun</p>
+                </div>
+                <a href="../profile.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user w-5 text-center"></i>
+                    <span class="font-medium">Profil Saya</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Input SSPD</h1>
+                        <p class="text-sm text-gray-500">Formulir pendaftaran Bea Perolehan Hak atas Tanah dan Bangunan
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                N</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Notaris</p>
+                                <p class="text-xs text-gray-500 user-role">PPAT</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Help Button -->
+            <button onclick="toggleHelp()"
+                class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-full shadow-xl hover:shadow-2xl hover:scale-110 transition-all z-50 flex items-center justify-center">
+                <i class="fa-solid fa-lightbulb text-2xl"></i>
+            </button>
+
+            <!-- Help Panel -->
+            <div id="helpPanel"
+                class="hidden fixed bottom-24 right-8 w-96 bg-white rounded-xl shadow-2xl z-40 border border-blue-100 transform transition-all p-5">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-2">
+                    <h3 class="font-bold text-gray-900 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-indigo-500"></i> Bantuan Demo
+                    </h3>
+                    <button onclick="toggleHelp()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                        <p class="text-xs font-bold text-blue-800 mb-1">📋 Data PBB Tersedia:</p>
+                        <code
+                            class="text-xs bg-white px-2 py-1 rounded border border-blue-200 block mb-1">32.01.123.456.001-0</code>
+                        <p class="text-xs text-blue-600">Jl. Raya Pajajaran No. 123</p>
+                    </div>
+
+                    <div class="p-3 bg-indigo-50 rounded-lg border border-indigo-100">
+                        <p class="text-xs font-bold text-indigo-800 mb-1">👤 Data WP (Dukcapil):</p>
+                        <div class="space-y-2">
+                            <div>
+                                <code
+                                    class="text-xs bg-white px-2 py-1 rounded border border-indigo-200 block mb-1">3201123456780001</code>
+                                <p class="text-xs text-indigo-600">RAHMAN HAKIM</p>
+                            </div>
+                            <div>
+                                <code
+                                    class="text-xs bg-white px-2 py-1 rounded border border-indigo-200 block mb-1">3201234567890012</code>
+                                <p class="text-xs text-indigo-600">SITI NURHALIZA</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="fillDemoData('normal')"
+                            class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">
+                            ⚡ Isi NOP Lunas
+                        </button>
+                        <button onclick="fillDemoData('arrears')"
+                            class="w-full py-2 bg-red-600 text-white rounded-lg text-sm font-semibold hover:bg-red-700 transition-colors">
+                            ⚡ Isi NOP Nunggak
+                        </button>
+                        <button onclick="clearForm()"
+                            class="col-span-2 w-full py-2 border border-gray-300 text-gray-600 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors">
+                            🗑️ Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice text-blue-600"></i> Form SSPD
+                        </h2>
+                        <div class="text-sm text-gray-500" id="saveStatus">Autosave active</div>
+                    </div>
+
+                    <form id="sspdForm" class="p-6 space-y-8">
+                        <!-- Step 1: Objek Pajak -->
+                        <section class="space-y-4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                                    1</div>
+                                <h3 class="font-bold text-gray-900 border-b border-gray-200 pb-1 flex-1">Cek Objek Pajak
+                                    (PBB)</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                                <div class="md:col-span-10">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nomor Objek Pajak
+                                        (NOP)</label>
+                                    <input type="text" id="nop"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                        placeholder="32.01.123.456.001-0">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <button type="button" onclick="checkNOP()"
+                                        class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition-colors h-[42px]">
+                                        Cek
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="nopWarning" class="hidden p-4 bg-red-50 rounded-lg border border-red-200 mt-4">
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-triangle-exclamation text-red-600 mt-1 text-lg"></i>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-red-800 text-sm">Peringatan: Tunggakan PBB Ditemukan
+                                        </h4>
+                                        <p class="mt-1 text-sm text-red-700">Objek pajak dengan NOP tersebut masih
+                                            memiliki tunggakan PBB yang belum dilunasi. Proses pengajuan e-BPHTB
+                                            <b>tidak dapat dilanjutkan</b> sebelum PBB dilunasi secara penuh.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="nopResult" class="hidden p-4 bg-green-50 rounded-lg border border-green-200 mt-4">
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-green-600 mt-1"></i>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-green-800 text-sm">Data SPPT PBB Ditemukan & Lunas
+                                        </h4>
+                                        <div id="nopInfo"
+                                            class="mt-2 text-sm text-green-700 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                            <!-- Injected by JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Step 2: Wajib Pajak & Transaksi -->
+                        <section id="step2" class="space-y-6 hidden pt-6 border-t border-gray-100">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                                    2</div>
+                                <h3 class="font-bold text-gray-900 border-b border-gray-200 pb-1 flex-1">Data Wajib
+                                    Pajak & Transaksi</h3>
+                            </div>
+
+                            <!-- NIK Check -->
+                            <div class="space-y-4">
+                                <label class="block text-sm font-medium text-gray-700">NIK Wajib Pajak (Pembeli/Penerima
+                                    Hak)</label>
+                                <div class="flex gap-4">
+                                    <input type="text" id="taxpayerNIK"
+                                        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                        placeholder="3201123456780001" maxlength="16">
+                                    <button type="button" onclick="checkNIK()"
+                                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition-colors">
+                                        Cek Dukcapil
+                                    </button>
+                                </div>
+
+                                <div id="nikResult" class="hidden p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-id-card text-blue-600 mt-1"></i>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-blue-800 text-sm mb-2">Data Kependudukan
+                                                (Dukcapil)</h4>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-2 text-sm text-blue-900">
+                                                <div><span class="text-blue-500 w-24 inline-block">NIK</span>: <span
+                                                        id="displayNIK" class="font-mono font-bold"></span></div>
+                                                <div><span class="text-blue-500 w-24 inline-block">Nama</span>: <span
+                                                        id="displayName" class="font-bold"></span></div>
+                                                <div><span class="text-blue-500 w-24 inline-block">Tgl Lahir</span>:
+                                                    <span id="displayBirthDate"></span>
+                                                </div>
+                                                <div><span class="text-blue-500 w-24 inline-block">Pekerjaan</span>:
+                                                    <span id="displayOccupation"></span>
+                                                </div>
+                                                <div class="col-span-2"><span
+                                                        class="text-blue-500 w-24 inline-block">Alamat</span>: <span
+                                                        id="displayAddress"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Transaction Data -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Jenis Perolehan
+                                        Hak</label>
+                                    <select id="transactionType"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                        <option value="">Pilih Jenis</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nilai Transaksi
+                                        (Rp)</label>
+                                    <input type="number" id="transactionValue"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                        placeholder="Contoh: 500000000" min="0">
+                                </div>
+                            </div>
+
+                            <!-- Opsi Keringanan -->
+                            <div
+                                class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 flex items-start gap-3 transition-all">
+                                <input type="checkbox" id="isKeringanan"
+                                    class="mt-1 w-5 h-5 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 cursor-pointer"
+                                    onchange="toggleKeringanan()">
+                                <div class="flex-1">
+                                    <label for="isKeringanan"
+                                        class="font-bold text-indigo-900 text-sm cursor-pointer block">
+                                        Ajukan Permohonan Pengurangan / Keringanan BPHTB
+                                    </label>
+                                    <p class="text-xs text-indigo-700 mt-1">
+                                        Centang opsi ini jika Wajib Pajak mengajukan keringanan khusus (Misal: Waris,
+                                        Hibah, Fakir Miskin, dsb). Anda akan diminta mengunggah Surat Permohonan pada
+                                        tahap akhir.
+                                    </p>
+                                    <div id="keringananDetails" class="hidden mt-3">
+                                        <label class="block text-sm font-medium text-indigo-800 mb-1">Alasan Pengajuan
+                                            Keringanan</label>
+                                        <textarea id="keringananNotes"
+                                            class="w-full px-4 py-2 border border-indigo-200 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500 bg-white"
+                                            rows="2"
+                                            placeholder="Tuliskan alasan pengajuan keringanan secara singkat..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="calculateBPHTB()"
+                                class="w-full py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-bold shadow-sm transition-all transform active:scale-95">
+                                <i class="fa-solid fa-calculator mr-2"></i> Hitung BPHTB
+                            </button>
+                        </section>
+
+                        <!-- Step 3: Calculation Result -->
+                        <section id="step3" class="space-y-6 hidden pt-6 border-t border-gray-100">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                                    3</div>
+                                <h3 class="font-bold text-gray-900 border-b border-gray-200 pb-1 flex-1">Rincian
+                                    Perhitungan</h3>
+                            </div>
+
+                            <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Nilai Perolehan Objek Pajak (NPOP)</span>
+                                        <span class="font-mono font-medium" id="calcNPOP">Rp 0</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Nilai Perolehan Objek Pajak Tidak Kena Pajak
+                                            (NPOPTKP)</span>
+                                        <span class="font-mono font-medium text-red-600" id="calcNPOPTKP">- Rp
+                                            60.000.000</span>
+                                    </div>
+                                    <div class="border-t border-gray-300 my-2"></div>
+                                    <div class="flex justify-between font-bold">
+                                        <span class="text-gray-800">Dasar Pengenaan Pajak (NPOP - NPOPTKP)</span>
+                                        <span class="font-mono" id="calcDPP">Rp 0</span>
+                                    </div>
+                                    <div
+                                        class="mt-4 p-4 bg-blue-600 text-white rounded-lg flex justify-between items-center transform scale-105 shadow-lg">
+                                        <span class="font-bold">BPHTB Terutang (5%)</span>
+                                        <span class="text-2xl font-bold font-mono" id="calcBPHTB">Rp 0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="button" onclick="showUploadStep()"
+                                    class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold transition-colors">
+                                    Lanjut Upload Dokumen <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- Step 4: Upload Documents -->
+                        <section id="step4" class="space-y-6 hidden pt-6 border-t border-gray-100">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                                    4</div>
+                                <h3 class="font-bold text-gray-900 border-b border-gray-200 pb-1 flex-1">Upload Dokumen
+                                    Pendukung</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- File Inputs -->
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                                        <span class="text-red-500">*</span> KTP Wajib Pajak (Pembeli)
+                                    </label>
+                                    <input type="file" id="fileKTP"
+                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        accept=".pdf,.jpg,.png" onchange="handleSingleFileSelect(event, 'KTP')">
+                                    <div id="previewKTP" class="hidden mt-2"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                                        <span class="text-red-500">*</span> Akta Jual Beli / Hibah
+                                    </label>
+                                    <input type="file" id="fileAkta"
+                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        accept=".pdf,.jpg,.png" onchange="handleSingleFileSelect(event, 'Akta')">
+                                    <div id="previewAkta" class="hidden mt-2"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                                        <span class="text-red-500">*</span> Sertifikat Tanah
+                                    </label>
+                                    <input type="file" id="fileSertifikat"
+                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        accept=".pdf,.jpg,.png" onchange="handleSingleFileSelect(event, 'Sertifikat')">
+                                    <div id="previewSertifikat" class="hidden mt-2"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                                        <span class="text-red-500">*</span> SPPT PBB Tahun Berjalan
+                                    </label>
+                                    <input type="file" id="fileSPPT"
+                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        accept=".pdf,.jpg,.png" onchange="handleSingleFileSelect(event, 'SPPT')">
+                                    <div id="previewSPPT" class="hidden mt-2"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Bukti Pelunasan PBB
+                                        (Opsional)</label>
+                                    <input type="file" id="filePelunasan"
+                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        accept=".pdf,.jpg,.png" onchange="handleSingleFileSelect(event, 'Pelunasan')">
+                                    <div id="previewPelunasan" class="hidden mt-2"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">IMB (Opsional)</label>
+                                    <input type="file" id="fileIMB"
+                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        accept=".pdf,.jpg,.png" onchange="handleSingleFileSelect(event, 'IMB')">
+                                    <div id="previewIMB" class="hidden mt-2"></div>
+                                </div>
+
+                                <div class="form-group hidden" id="keringananDocGroup">
+                                    <label class="block text-sm font-medium text-indigo-700 mb-1">
+                                        <span class="text-red-500">*</span> Surat Permohonan Keringanan
+                                    </label>
+                                    <div class="p-4 rounded-lg border-2 border-dashed border-indigo-300 bg-indigo-50">
+                                        <input type="file" id="fileKeringanan"
+                                            class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200"
+                                            accept=".pdf,.jpg,.png"
+                                            onchange="handleSingleFileSelect(event, 'Keringanan')">
+                                        <div id="previewKeringanan" class="hidden mt-2"></div>
+                                    </div>
+                                    <p class="text-xs text-indigo-600 mt-1"><i class="fa-solid fa-info-circle"></i>
+                                        Diperlukan karena Anda mencentang opsi Pengajuan Keringanan.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 pt-4 border-t border-gray-100">
+                                <button type="button"
+                                    onclick="document.getElementById('step4').style.display='none'; document.getElementById('step3').style.display='block'; document.getElementById('step3').scrollIntoView({behavior:'smooth'});"
+                                    class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors w-1/3">
+                                    Kembali
+                                </button>
+                                <button type="submit"
+                                    class="px-6 py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 shadow-lg transition-all w-2/3 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Ajukan Verifikasi
+                                </button>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'NOTARIS') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+        }
+
+        let selectedPBB = null;
+        let selectedTaxpayer = null;
+        let submissionId = null;
+        let calculatedAmount = 0;
+        let uploadedFiles = { KTP: null, Akta: null, Sertifikat: null, SPPT: null, Pelunasan: null, IMB: null, Keringanan: null };
+
+        // Load Dynamic Master Data
+        function loadTransactionTypes() {
+            const select = document.getElementById('transactionType');
+            const types = getJenisPerolehan().filter(t => t.isActive);
+            types.forEach(type => {
+                const opt = document.createElement('option');
+                opt.value = type.name;
+                opt.textContent = type.name;
+                select.appendChild(opt);
+            });
+        }
+        loadTransactionTypes();
+
+        // Help Panel
+        function toggleHelp() {
+            const panel = document.getElementById('helpPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function fillDemoData(type = 'normal') {
+            if (type === 'arrears') {
+                document.getElementById('nop').value = '32.01.999.888.777-0'; // The one marked as UNPAID in seed-data
+            } else {
+                document.getElementById('nop').value = '32.01.123.456.001-0';
+            }
+            checkNOP();
+
+            setTimeout(() => {
+                document.getElementById('taxpayerNIK').value = '3201123456780001';
+                checkNIK();
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('transactionType').value = 'JUAL_BELI';
+                document.getElementById('transactionValue').value = '650000000';
+                calculateBPHTB();
+                showToast('✅ Data demo berhasil diisi!', 'success');
+                toggleHelp();
+            }, 1000);
+        }
+
+        function clearForm() {
+            if (confirm('Reset semua form?')) {
+                document.getElementById('sspdForm').reset();
+                ['step2', 'step3', 'step4', 'nopResult', 'nopWarning'].forEach(id => document.getElementById(id).style.display = 'none');
+                selectedPBB = null;
+                selectedTaxpayer = null;
+                calculatedAmount = 0;
+                uploadedFiles = { KTP: null, Akta: null, Sertifikat: null, SPPT: null, Pelunasan: null, IMB: null, Keringanan: null };
+                document.querySelectorAll('[id^=preview]').forEach(el => el.style.display = 'none');
+                toggleKeringanan(); // reset UI state
+                toggleHelp();
+                showToast('Form direset', 'info');
+            }
+        }
+
+        function toggleKeringanan() {
+            const isChecked = document.getElementById('isKeringanan').checked;
+            const details = document.getElementById('keringananDetails');
+            const docGroup = document.getElementById('keringananDocGroup');
+
+            if (isChecked) {
+                details.classList.remove('hidden');
+                docGroup.classList.remove('hidden');
+            } else {
+                details.classList.add('hidden');
+                docGroup.classList.add('hidden');
+            }
+        }
+
+        // Logic
+        function checkNOP() {
+            const nop = document.getElementById('nop').value;
+
+            // Reset state
+            document.getElementById('nopWarning').classList.add('hidden');
+            document.getElementById('nopResult').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+
+            if (!validateNOP(nop)) {
+                alert('Format NOP salah! Contoh: 32.01.123.456.001-0');
+                return;
+            }
+
+            const pbb = getPBBObjectByNOP(nop);
+            if (!pbb) {
+                if (submissionId) { // Edit mode allows draft NOP
+                    selectedPBB = { nop: nop, address: 'Draft Address', njop: 0 }; // Mock
+                } else {
+                    alert('NOP tidak ditemukan!');
+                    return;
+                }
+            } else {
+                if (pbb.pbbStatus !== 'LUNAS') {
+                    document.getElementById('nopWarning').classList.remove('hidden');
+                    return; // Block progress
+                }
+                selectedPBB = pbb;
+            }
+
+            const info = selectedPBB ? `
+                <div class="flex flex-col">
+                    <span class="text-xs text-gray-500">Alamat Objek</span>
+                    <span class="font-semibold">${selectedPBB.address}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-gray-500">NJOP Tahun Ini</span>
+                    <span class="font-semibold text-green-700">${formatCurrency(selectedPBB.njop)}</span>
+                </div>
+                 <div class="flex flex-col">
+                    <span class="text-xs text-gray-500">Luas Tanah / Bangunan</span>
+                    <span class="font-semibold">${selectedPBB.landArea} m² / ${selectedPBB.buildingArea} m²</span>
+                </div>
+            ` : '';
+
+            document.getElementById('nopInfo').innerHTML = info;
+            document.getElementById('nopResult').classList.remove('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }
+
+        function checkNIK() {
+            const nik = document.getElementById('taxpayerNIK').value;
+            if (!nik) return alert('Masukkan NIK');
+
+            const taxpayer = getTaxpayerByNIK(nik);
+            if (!taxpayer) return alert('NIK tidak ditemukan, gunakan data demo!');
+
+            selectedTaxpayer = taxpayer;
+            document.getElementById('displayNIK').textContent = taxpayer.nik;
+            document.getElementById('displayName').textContent = taxpayer.name;
+            document.getElementById('displayBirthDate').textContent = taxpayer.birthDate;
+            document.getElementById('displayOccupation').textContent = taxpayer.occupation;
+            document.getElementById('displayAddress').textContent = taxpayer.address;
+
+            document.getElementById('nikResult').classList.remove('hidden');
+        }
+
+        function calculateBPHTB() {
+            const val = parseInt(document.getElementById('transactionValue').value);
+            if (!val || val <= 0) return alert('Masukkan nilai transaksi');
+
+            const type = document.getElementById('transactionType').value;
+            const npoptkp = 60000000;
+            const tarif = getTarifRate(type);
+
+            const dpp = Math.max(0, val - npoptkp);
+            calculatedAmount = Math.round(dpp * tarif);
+
+            document.getElementById('calcNPOP').textContent = formatCurrency(val);
+            document.getElementById('calcDPP').textContent = formatCurrency(dpp);
+            document.getElementById('calcBPHTB').textContent = formatCurrency(calculatedAmount);
+
+            document.getElementById('step3').classList.remove('hidden');
+            document.getElementById('step3').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showUploadStep() {
+            document.getElementById('step4').classList.remove('hidden');
+            document.getElementById('step4').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSingleFileSelect(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            uploadedFiles[type] = {
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                lastModified: file.lastModified
+            };
+
+            const preview = document.getElementById(`preview${type}`);
+            preview.classList.remove('hidden');
+            preview.innerHTML = `<div class="text-xs text-green-600 flex items-center gap-1"><i class="fa-solid fa-check"></i> ${file.name}</div>`;
+        }
+
+        // Submission
+        document.getElementById('sspdForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!selectedPBB || !selectedTaxpayer || calculatedAmount === 0) return alert('Lengkapi data terlebih dahulu');
+
+            if (confirm('Ajukan SSPD ini?')) {
+                const isKeringanan = document.getElementById('isKeringanan').checked;
+                const notes = document.getElementById('keringananNotes').value;
+
+                if (isKeringanan && !uploadedFiles.Keringanan) {
+                    alert("Harap unggah Surat Permohonan Keringanan.");
+                    return;
+                }
+
+                const draft = {
+                    id: submissionId || generateId(),
+                    notarisId: user.id,
+                    notarisName: user.name,
+                    nop: document.getElementById('nop').value,
+                    taxpayerNIK: selectedTaxpayer.nik,
+                    taxpayerName: selectedTaxpayer.name,
+                    transactionType: document.getElementById('transactionType').value,
+                    transactionValue: parseInt(document.getElementById('transactionValue').value),
+                    bphtbAmount: calculatedAmount,
+                    status: 'PENDING',
+                    isKeringanan: isKeringanan,
+                    keringananDocUrl: isKeringanan ? '#' : null, // mock url
+                    notes: isKeringanan ? `(PENGURANGAN) - ${notes}` : 'Diajukan oleh Notaris',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    uploadedDocuments: uploadedFiles,
+                    activities: [{
+                        timestamp: new Date().toISOString(),
+                        status: 'PENDING_RECEPTION',
+                        notes: isKeringanan ? `Pengajuan dengan permohonan keringanan BPHTB` : 'Diajukan oleh Notaris'
+                    }]
+                };
+
+                saveSubmission(draft);
+                showToast('✅ Berhasil diajukan!', 'success');
+                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+            }
+        });
+
+        // Autosave logic
+        const DRAFT_KEY = 'bphtb_draft_' + user.id;
+
+        function saveDraft() {
+            if (submissionId) return; // Don't autosave if editing
+            const nop = document.getElementById('nop').value;
+            if (!nop) return;
+
+            const draft = {
+                nop: nop,
+                nik: document.getElementById('taxpayerNIK').value,
+                type: document.getElementById('transactionType').value,
+                value: document.getElementById('transactionValue').value,
+                files: uploadedFiles,
+                date: new Date().toISOString()
+            };
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+
+            const status = document.getElementById('saveStatus');
+            status.textContent = 'Saved ' + new Date().toLocaleTimeString();
+            status.classList.add('text-green-600');
+            setTimeout(() => status.classList.remove('text-green-600'), 1000);
+        }
+
+        // On load
+        const editId = getQueryParam('id');
+        if (editId) {
+            const sub = getSubmissionById(editId);
+            if (sub) {
+                submissionId = sub.id;
+                document.getElementById('nop').value = sub.nop;
+                checkNOP();
+                setTimeout(() => {
+                    document.getElementById('taxpayerNIK').value = sub.taxpayerNIK;
+                    checkNIK();
+                    document.getElementById('transactionType').value = sub.transactionType;
+                    document.getElementById('transactionValue').value = sub.transactionValue;
+                    calculateBPHTB();
+                    // Restore files display
+                    uploadedFiles = sub.uploadedDocuments || {};
+                    Object.keys(uploadedFiles).forEach(k => {
+                        if (uploadedFiles[k]) {
+                            const p = document.getElementById(`preview${k}`);
+                            if (p) {
+                                p.classList.remove('hidden');
+                                p.innerHTML = `<div class="text-xs text-green-600"><i class="fa-solid fa-check"></i> ${uploadedFiles[k].name} (Existing)</div>`;
+                            }
+                        }
+                    });
+                }, 500);
+            }
+        } else {
+            // Check draft
+            const draft = localStorage.getItem(DRAFT_KEY);
+            if (draft) {
+                try {
+                    const d = JSON.parse(draft);
+                    if (confirm('Lanjutkan draft sebelumnya?')) {
+                        document.getElementById('nop').value = d.nop;
+                        checkNOP();
+                        setTimeout(() => {
+                            if (d.nik) { document.getElementById('taxpayerNIK').value = d.nik; checkNIK(); }
+                            if (d.type) document.getElementById('transactionType').value = d.type;
+                            if (d.value) document.getElementById('transactionValue').value = d.value;
+                            if (d.files) uploadedFiles = d.files;
+                        }, 500);
+                    } else {
+                        localStorage.removeItem(DRAFT_KEY);
+                    }
+                } catch (e) { }
+            }
+        }
+
+        setInterval(saveDraft, 5000);
+    </script>
+</body>
+
+</html>

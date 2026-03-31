@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Sistem - Kepala Bidang</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div class="navbar-content">
+                <a href="dashboard.html" class="navbar-brand">e-BPHTB</a>
+                <ul class="navbar-menu">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="approval-sspd.html">Approval SSPD</a></li>
+                    <li><a href="approval-registrasi.html">Approval Notaris</a></li>
+                    <li><a href="laporan.html">Laporan</a></li>
+                    <li><a href="arsip.html">Arsip</a></li>
+                    <li><a href="master-tarif.html">Master Tarif</a></li>
+                    <li><a href="pengaturan.html" style="color: var(--primary-color);">Pengaturan</a></li>
+                    <li><a href="../profile.html">Profil</a></li>
+                    <li><a href="#" onclick="logout()" style="color: var(--danger-color);">Keluar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+        <div class="page-header">
+            <h1 class="page-title">⚙️ Pengaturan Sistem</h1>
+            <p class="page-description">Konfigurasi parameter BPHTB dan workflow</p>
+        </div>
+
+        <!-- NPOPTKP Settings -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">💰 Nilai Perolehan Objek Pajak Tidak Kena Pajak (NPOPTKP)</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">NPOPTKP Saat Ini</label>
+                        <input type="text" id="npoptkp" class="form-control" value="60000000" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">NPOPTKP Baru (Rp)</label>
+                        <input type="number" id="newNpoptkp" class="form-control" placeholder="Masukkan nilai baru">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Catatan Perubahan</label>
+                    <textarea class="form-control" id="npoptkpNotes" rows="2"
+                        placeholder="Alasan perubahan NPOPTKP"></textarea>
+                </div>
+                <div class="text-right">
+                    <button class="btn btn-primary" onclick="updateNPOPTKP()">Update NPOPTKP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflow Rules -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">🔄 Aturan Workflow</h3>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="form-label">Threshold Survey (Rp)</label>
+                    <input type="number" id="surveyThreshold" class="form-control" value="1000000000">
+                    <small class="text-muted">Transaksi di atas nilai ini akan otomatis dikirim ke surveyor</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Batas Waktu Pembayaran (Hari)</label>
+                    <input type="number" id="paymentDeadline" class="form-control" value="30">
+                    <small class="text-muted">Tenggat waktu pembayaran setelah SSPD diverifikasi</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Auto Approval Threshold (Rp)</label>
+                    <input type="number" id="autoApprovalLimit" class="form-control" value="100000000">
+                    <small class="text-muted">Transaksi di bawah nilai ini dapat di-approve otomatis oleh verifikator
+                        (tanpa approval Kabid)</small>
+                </div>
+                <div class="text-right">
+                    <button class="btn btn-primary" onclick="updateWorkflow()">Simpan Workflow</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">🔔 Pengaturan Notifikasi</h3>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="emailNotif" checked>
+                        <span>Kirim notifikasi email untuk dokumen baru</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="highValueNotif" checked>
+                        <span>Alert untuk transaksi nilai tinggi (> 1 Milyar)</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="dailySummary" checked>
+                        <span>Ringkasan harian ke email Kabid</span>
+                    </label>
+                </div>
+                <div class="text-right">
+                    <button class="btn btn-primary" onclick="updateNotifications()">Simpan Notifikasi</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">👥 Manajemen Pengguna</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Nama</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTable">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'KABID') {
+            window.location.href = '../index.html';
+        }
+
+        function loadUsers() {
+            const users = getAllUsers();
+            const tbody = document.getElementById('userTable');
+            tbody.innerHTML = users.map(u => `
+                <tr>
+                    <td>${u.username}</td>
+                    <td>${u.name}</td>
+                    <td><span class="badge badge-info">${u.role}</span></td>
+                    <td><span class="badge badge-success">Aktif</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline" onclick="viewUserDetail('${u.id}')">Detail</button>
+                        ${u.role === 'NOTARIS' ? '<button class="btn btn-sm btn-danger" onclick="suspendUser(\'' + u.id + '\')">Suspend</button>' : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateNPOPTKP() {
+            const newValue = document.getElementById('newNpoptkp').value;
+            const notes = document.getElementById('npoptkpNotes').value;
+
+            if (!newValue || newValue <= 0) {
+                alert('Masukkan nilai NPOPTKP yang valid!');
+                return;
+            }
+
+            if (!notes) {
+                if (!confirm('Anda yakin ingin mengubah NPOPTKP tanpa catatan?')) return;
+            }
+
+            // Update localStorage setting (mock)
+            localStorage.setItem('npoptkp_value', newValue);
+            localStorage.setItem('npoptkp_updated_at', new Date().toISOString());
+            localStorage.setItem('npoptkp_notes', notes);
+
+            alert(`NPOPTKP berhasil diupdate menjadi ${formatCurrency(parseInt(newValue))}`);
+            document.getElementById('npoptkp').value = newValue;
+            document.getElementById('newNpoptkp').value = '';
+            document.getElementById('npoptkpNotes').value = '';
+        }
+
+        function updateWorkflow() {
+            const surveyThreshold = document.getElementById('surveyThreshold').value;
+            const paymentDeadline = document.getElementById('paymentDeadline').value;
+            const autoApprovalLimit = document.getElementById('autoApprovalLimit').value;
+
+            localStorage.setItem('workflow_survey_threshold', surveyThreshold);
+            localStorage.setItem('workflow_payment_deadline', paymentDeadline);
+            localStorage.setItem('workflow_auto_approval_limit', autoApprovalLimit);
+
+            alert('Pengaturan workflow berhasil disimpan!');
+        }
+
+        function updateNotifications() {
+            const emailNotif = document.getElementById('emailNotif').checked;
+            const highValueNotif = document.getElementById('highValueNotif').checked;
+            const dailySummary = document.getElementById('dailySummary').checked;
+
+            localStorage.setItem('notif_email', emailNotif);
+            localStorage.setItem('notif_high_value', highValueNotif);
+            localStorage.setItem('notif_daily_summary', dailySummary);
+
+            alert('Pengaturan notifikasi berhasil disimpan!');
+        }
+
+        function viewUserDetail(userId) {
+            alert(`View detail user: ${userId} (mock)`);
+        }
+
+        function suspendUser(userId) {
+            if (confirm('Yakin ingin menangguhkan user ini?')) {
+                alert(`User ${userId} ditangguhkan (mock)`);
+            }
+        }
+
+        // Init
+        loadUsers();
+
+        // Load saved settings
+        const savedNpoptkp = localStorage.getItem('npoptkp_value');
+        if (savedNpoptkp) {
+            document.getElementById('npoptkp').value = savedNpoptkp;
+        }
+    </script>
+</body>
+
+</html>

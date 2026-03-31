@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekapitulasi Bulanan - Admin Penetapan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50 flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-mountain text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">MBLB</h2>
+                        <p class="text-xs text-indigo-200">Admin Penetapan</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <!-- Dynamic sidebar populated by shared.js renderDynamicSidebar() -->
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="flex-1 flex flex-col min-w-0 overflow-hidden lg:ml-64 transition-smooth h-screen">
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Rekapitulasi Bulanan</h1>
+                        <p class="text-sm text-gray-500">Monitoring & Validasi Laporan WP</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="generateMonthlyRecap()"
+                        class="hidden md:flex bg-indigo-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 gap-2 items-center text-sm transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-sync-alt animate-spin-slow"></i>
+                        <span>Generate Rekap</span>
+                    </button>
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')" class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center text-white font-semibold">AD</div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <main class="flex-1 overflow-y-auto p-6">
+            <!-- Filter -->
+            <div
+                class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 mb-6 flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="searchInput" placeholder="Cari WP, Mineral, atau ID..."
+                        class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow"
+                        onkeyup="filterTable('searchInput', 'rekapTable')">
+                    <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <label class="text-sm font-semibold text-gray-600 whitespace-nowrap"><i
+                            class="fa-regular fa-calendar mr-1"></i> Bulan:</label>
+                    <select id="bulanFilter"
+                        class="px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50 text-sm font-medium focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                        onchange="loadRekap()">
+                        <option value="01">Januari</option>
+                        <option value="02">Februari</option>
+                        <option value="03">Maret</option>
+                        <option value="04">April</option>
+                        <option value="05">Mei</option>
+                        <option value="06">Juni</option>
+                        <option value="07">Juli</option>
+                        <option value="08">Agustus</option>
+                        <option value="09">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                    <label class="text-sm font-semibold text-gray-600 whitespace-nowrap">Tahun:</label>
+                    <select id="tahunFilter"
+                        class="px-4 py-2.5 border border-gray-200 rounded-xl bg-gray-50 text-sm font-medium focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                        onchange="loadRekap()">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left" id="rekapTable">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Periode</th>
+                                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Wajib Pajak</th>
+                                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Jenis Mineral</th>
+                                <th class="px-4 py-3 text-right text-xs font-semibold text-gray-600 uppercase">Volume</th>
+                                <th class="px-4 py-3 text-right text-xs font-semibold text-gray-600 uppercase">Nilai Jual</th>
+                                <th class="px-4 py-3 text-right text-xs font-semibold text-gray-600 uppercase">Nilai Pajak</th>
+                                <th class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekapTableBody" class="divide-y divide-gray-200 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="hidden p-8 text-center text-gray-400">
+                    <i class="fa-regular fa-folder-open text-4xl mb-3"></i>
+                    <p>Tidak ada data rekapitulasi untuk periode ini.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Generate SPTPD Modal -->
+    <div id="generateModal"
+        class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-opacity modal">
+        <div
+            class="bg-white rounded-2xl w-11/12 max-w-7xl h-[85vh] shadow-2xl transform scale-100 transition-transform flex flex-col overflow-hidden modalSlideUp">
+            <!-- Header -->
+            <div class="flex justify-between items-center px-8 py-6 border-b border-gray-100 bg-white shrink-0">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900">Rincian & Verifikasi Draft SPTPD</h3>
+                    <p class="text-sm text-gray-500 mt-1">Review data harian sebelum menerbitkan Draft SPTPD untuk disetujui Kabid</p>
+                </div>
+                <button onclick="closeModal('generateModal')"
+                    class="text-gray-400 hover:text-gray-600 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Content Area (Scrollable) -->
+            <div class="flex-1 overflow-hidden">
+                <div class="h-full grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Info Section (Left - 3 Cols) -->
+                    <div class="lg:col-span-3 bg-gray-50/50 p-8 border-r border-gray-100 overflow-y-auto">
+                        <div class="space-y-6">
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">Dokumen</label>
+                                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                                    <label class="block text-xs font-bold text-gray-500 mb-1">Nomor SPTPD</label>
+                                    <div class="font-mono text-sm font-bold text-gray-800 break-all" id="textNomorSptpd">
+                                        -</div>
+                                    <input type="hidden" id="modalNomorSptpd">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">Periode
+                                    Pajak</label>
+                                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-gray-400 mb-0.5">Masa</label>
+                                        <div class="font-medium text-sm text-gray-800" id="textMasaPajak">-</div>
+                                        <input type="hidden" id="modalMasaPajak">
+                                    </div>
+                                    <div class="pt-2 border-t border-gray-100">
+                                        <label class="block text-[10px] font-bold text-gray-400 mb-0.5">Tahun</label>
+                                        <div class="font-medium text-sm text-gray-800" id="textTahun">-</div>
+                                        <input type="hidden" id="modalTahun">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-600 text-white p-5 rounded-2xl shadow-lg shadow-indigo-200 mt-4">
+                                <label
+                                    class="block text-xs font-bold text-indigo-200 uppercase tracking-wide mb-1">Total
+                                    Pajak Terutang</label>
+                                <div class="text-3xl font-black tracking-tight" id="textTotalPajak">Rp 0</div>
+                                <input type="hidden" id="modalTotalPajak">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table Section (Right - 9 Cols) -->
+                    <div class="lg:col-span-9 flex flex-col h-full bg-white relative">
+                        <div class="px-8 py-5 border-b border-gray-100 flex justify-between items-center bg-white z-10">
+                            <h4 class="font-bold text-gray-800 flex items-center gap-2">
+                                <span
+                                    class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-lg flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-list-ul"></i>
+                                </span>
+                                Rincian Pelaporan Harian
+                            </h4>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-medium text-gray-500">Total Volume:</span>
+                                <span class="text-sm font-bold text-gray-900 bg-gray-100 px-3 py-1 rounded-full"
+                                    id="summaryTotalVolume">0 m³</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 overflow-auto custom-scrollbar p-0">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-gray-50/80 backdrop-blur sticky top-0 z-20 shadow-sm">
+                                    <tr>
+                                        <th class="px-8 py-4 font-semibold text-gray-500 w-16 text-center">No</th>
+                                        <th class="px-4 py-4 font-semibold text-gray-500">Tanggal</th>
+                                        <th class="px-4 py-4 font-semibold text-gray-500">Jenis Mineral</th>
+                                        <th class="px-4 py-4 font-semibold text-gray-500">Lokasi Pengambilan</th>
+                                        <th class="px-4 py-4 font-semibold text-gray-500 text-right">Volume (m³)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dailyReportRows" class="divide-y divide-gray-50">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="p-6 border-t border-gray-100 flex justify-end gap-3 bg-white">
+                            <button onclick="closeModal('generateModal')"
+                                class="px-6 py-3 text-gray-600 font-bold hover:bg-gray-50 rounded-xl border border-gray-200 transition-colors">
+                                Tutup
+                            </button>
+                            <button onclick="confirmGenerateSptpd()" id="btnGenerateSptpd"
+                                class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                                <i class="fa-solid fa-file-invoice"></i>
+                                Buat Draft SPTPD
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../seed-data.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const currentUser = JSON.parse(localStorage.getItem('mblb_current_user') || '{}');
+        if (!currentUser.role || currentUser.role !== 'Admin Penetapan') {
+            window.location.href = '../index.html';
+        }
+
+        let selectedRekapId = null;
+
+        // Initialize Filters to Current Month/Year
+        const today = new Date();
+        document.getElementById('bulanFilter').value = String(today.getMonth() + 1).padStart(2, '0');
+        document.getElementById('tahunFilter').value = today.getFullYear();
+
+        function loadRekap() {
+            const bulan = document.getElementById('bulanFilter').value;
+            const tahun = document.getElementById('tahunFilter').value;
+            const periode = `${tahun}-${bulan}`;
+            
+            const rekap = JSON.parse(localStorage.getItem('mblb_rekap_bulanan') || '[]');
+            const tbody = document.getElementById('rekapTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            // Filter by periode
+            const filtered = rekap.filter(r => r.periode === periode);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                tbody.innerHTML = filtered.map(r => {
+                    const wp = getWajibPajakById(r.wpId);
+                    const mineral = getJenisMineralById(r.jenisMineral);
+
+                    // Check if Draft SPTPD already exists
+                    const sptpds = JSON.parse(localStorage.getItem('mblb_draft_sptpd') || '[]');
+                    const hasSptpd = sptpds.some(n => n.rekapId === r.id);
+
+                    let actionBtn = '';
+                    if (hasSptpd) {
+                        actionBtn = `
+                            <div class="flex items-center gap-2 justify-center">
+                                <span class="badge badge-success">
+                                    <i class="fa-solid fa-check mr-1"></i> Selesai
+                                </span>
+                                <button onclick="openGenerateModal('${r.id}')" 
+                                    class="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors border border-gray-200">
+                                    <i class="fa-solid fa-eye mr-1"></i> Detail
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        actionBtn = `
+                            <div class="flex items-center gap-2 justify-center">
+                                <button onclick="openGenerateModal('${r.id}')" 
+                                    class="px-3 py-1 bg-white text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors border border-gray-200">
+                                    <i class="fa-solid fa-eye mr-1 text-gray-400"></i> Detail
+                                </button>
+                                <button onclick="openGenerateModal('${r.id}')" 
+                                    class="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 shadow-sm border border-indigo-700">
+                                    <i class="fa-solid fa-file-signature mr-1"></i> Buat SPTPD
+                                </button>
+                            </div>`;
+                    }
+
+                    return `
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-4 py-3 text-gray-600 font-medium">
+                                <span class="badge badge-secondary">${r.periode}</span>
+                            </td>
+                            <td class="px-4 py-3 font-medium text-gray-900">
+                                <div class="font-bold">${wp?.namaUsaha || 'Wajib Pajak'}</div>
+                                <div class="text-xs text-gray-500 mt-0.5"><i class="fa-solid fa-user text-[10px] mr-1"></i>${wp?.nama || 'Unknown'}</div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <span class="badge ${r.jenisMineral === 'multi' ? 'badge-primary' : 'badge-info'}">
+                                    ${r.jenisMineral === 'multi' ? 'Beragam (Multi)' : (mineral?.nama || r.jenisMineral)}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-right font-mono font-medium text-gray-700">${r.totalVolume} m³</td>
+                            <td class="px-4 py-3 text-right text-gray-600">${formatCurrency(r.nilaiJual)}</td>
+                            <td class="px-4 py-3 text-right font-bold text-indigo-700">${formatCurrency(r.pajak)}</td>
+                            <td class="px-4 py-3 text-center">${actionBtn}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function generateMonthlyRecap() {
+            showLoading();
+            setTimeout(() => {
+                // Here we would perform aggregation in a real app
+                loadRekap();
+                hideLoading();
+                showToast('Rekapitulasi data berhasil diperbarui', 'success');
+            }, 800);
+        }
+
+        function openGenerateModal(rekapId) {
+            selectedRekapId = rekapId;
+            const rekap = JSON.parse(localStorage.getItem('mblb_rekap_bulanan') || '[]').find(r => r.id === rekapId);
+            if (!rekap) return;
+
+            // Check if Draft SPTPD exists
+            const sptpds = JSON.parse(localStorage.getItem('mblb_draft_sptpd') || '[]');
+            const existingSptpd = sptpds.find(n => n.rekapId === rekapId);
+            const btnGenerate = document.getElementById('btnGenerateSptpd');
+
+            if (existingSptpd) {
+                document.getElementById('textNomorSptpd').textContent = existingSptpd.nomor;
+                document.getElementById('modalNomorSptpd').value = existingSptpd.nomor;
+                if (btnGenerate) btnGenerate.classList.add('hidden');
+            } else {
+                const newNomor = generateDocNumber('SPTPD', '04');
+                document.getElementById('textNomorSptpd').textContent = newNomor;
+                document.getElementById('modalNomorSptpd').value = newNomor;
+                if (btnGenerate) btnGenerate.classList.remove('hidden');
+            }
+
+            const now = new Date();
+            const masaPajakStr = `${rekap.periode}-01 s.d. ${rekap.periode}-30`;
+
+            document.getElementById('textMasaPajak').textContent = masaPajakStr;
+            document.getElementById('modalMasaPajak').value = masaPajakStr;
+
+            document.getElementById('textTahun').textContent = now.getFullYear();
+            document.getElementById('modalTahun').value = now.getFullYear();
+
+            // Fetch ALL reports for this WP and Period (No Mineral Filter)
+            const dailyReports = getDailyReportsForPeriod(rekap.wpId, rekap.periode);
+            const tbody = document.getElementById('dailyReportRows');
+
+            // Calculate Totals from ALL reports
+            const totalVol = dailyReports.reduce((sum, r) => sum + r.volume, 0);
+
+            document.getElementById('textTotalPajak').textContent = formatCurrency(rekap.pajak);
+            document.getElementById('modalTotalPajak').value = rekap.pajak;
+
+            document.getElementById('summaryTotalVolume').innerHTML = `
+                <span class="text-gray-500 font-normal mr-1">Total Volume:</span> 
+                ${totalVol} m³
+            `;
+
+            if (dailyReports.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-gray-400 text-sm italic">Tidak ada data harian detail</td></tr>`;
+            } else {
+                tbody.innerHTML = dailyReports.flatMap((report, index) => {
+                    const items = report.items || [];
+                    return items.map((item, itemIdx) => `
+                    <tr class="hover:bg-indigo-50/50 transition-colors border-b border-gray-50 last:border-0 group bg-white">
+                        <td class="px-8 py-4 text-center font-mono text-xs text-gray-400 group-hover:text-indigo-500">${itemIdx === 0 ? index + 1 : ''}</td>
+                        <td class="px-4 py-4 text-gray-700 font-medium">${itemIdx === 0 ? report.tanggal : ''}</td>
+                        <td class="px-4 py-4">
+                            <span class="badge badge-info">${item.nama || item.id}</span>
+                        </td>
+                        <td class="px-4 py-4 truncate max-w-[200px] text-gray-600" title="${report.lokasi}">
+                            ${itemIdx === 0 ? `<i class="fa-solid fa-location-dot text-gray-300 mr-1.5"></i>${report.lokasi}` : ''}
+                        </td>
+                        <td class="px-4 py-4 text-right font-mono font-bold text-gray-800">${item.volume} ${item.satuan || 'm³'}</td>
+                    </tr>
+                    `);
+                }).join('');
+            }
+
+            openModal('generateModal');
+        }
+
+        function getDailyReportsForPeriod(wpId, periode) {
+            const allReports = JSON.parse(localStorage.getItem('mblb_laporan_harian') || '[]');
+            return allReports.filter(r =>
+                r.wpId === wpId &&
+                r.tanggal.startsWith(periode)
+            ).sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+        }
+
+        function confirmGenerateSptpd() {
+            if (!selectedRekapId) return;
+
+            const rekap = JSON.parse(localStorage.getItem('mblb_rekap_bulanan') || '[]').find(r => r.id === selectedRekapId);
+            const draftList = JSON.parse(localStorage.getItem('mblb_draft_sptpd') || '[]');
+
+            const newDraft = {
+                id: 'SPTPD' + Date.now(),
+                nomor: document.getElementById('modalNomorSptpd').value,
+                tanggal: new Date().toISOString().split('T')[0],
+                masaPajak: document.getElementById('modalMasaPajak').value,
+                tahunPajak: document.getElementById('modalTahun').value,
+                wpId: rekap.wpId,
+                rekapId: rekap.id,
+                nilaiJual: rekap.nilaiJual,
+                pajak: rekap.pajak,
+                denda: 0,
+                total: rekap.pajak,
+                status: 'pending', // Pending Kabid Approval
+                approvedBy: null,
+                approvedDate: null
+            };
+
+            draftList.push(newDraft);
+            localStorage.setItem('mblb_draft_sptpd', JSON.stringify(draftList));
+
+            closeModal('generateModal');
+            showToast('Draft SPTPD berhasil dibuat dan telah diajukan ke Atasan (Kabid) untuk verifikasi.', 'success');
+            loadRekap();
+        }
+
+        function printSptpd(rekapId) {
+            // In a real app, this would generate a PDF or open a print template
+            // For prototype, we show a toast and simulate the process
+            const rekap = JSON.parse(localStorage.getItem('mblb_rekap_bulanan') || '[]').find(r => r.id === rekapId);
+            const wp = getWajibPajakById(rekap.wpId);
+
+            showToast(`Mencetak SPTPD untuk ${wp?.namaUsaha}...`, 'info');
+
+            // Optionally open the document preview if we have it
+            if (typeof openDocumentPreview === 'function') {
+                openDocumentPreview('SPTPD');
+            } else {
+                window.open('../dokumen-resmi.html#sptpd', '_blank');
+            }
+        }
+
+        loadRekap();
+    </script>
+</body>
+
+</html>

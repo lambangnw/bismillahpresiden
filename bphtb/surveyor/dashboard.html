@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Surveyor - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-map-location-dot text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Surveyor Lapangan</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Tugas</p>
+                </div>
+                <a href="survey-list.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-emerald-700 transition-smooth">
+                    <i class="fa-solid fa-clipboard-list w-5 text-center"></i>
+                    <span class="font-medium">Daftar Survey</span>
+                </a>
+                <a href="history.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-emerald-700 transition-smooth">
+                    <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+                    <span class="font-medium">Riwayat</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Dashboard</h1>
+                        <p class="text-sm text-gray-500">Monitoring Survey & Penilaian Lapangan</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                S</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Surveyor</p>
+                                <p class="text-xs text-gray-500 user-role">Petugas Lapangan</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Welcome Banner -->
+            <div
+                class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-6 text-white shadow-lg mb-8 relative overflow-hidden">
+                <div class="relative z-10 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-1" id="welcomeText">Selamat datang, Surveyor</h2>
+                        <p class="text-indigo-100">Siap untuk melakukan survey lapangan hari ini?</p>
+                    </div>
+                    <div class="hidden md:block">
+                        <span
+                            class="bg-white/20 px-4 py-2 rounded-lg text-sm font-semibold backdrop-blur-sm border border-white/10">
+                            <i class="fa-solid fa-calendar-day mr-2"></i> <span id="currentDate"></span>
+                        </span>
+                    </div>
+                </div>
+                <div
+                    class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-1/3 translate-x-1/4">
+                    <i class="fa-solid fa-map-location-dot text-9xl"></i>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Survey -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                        <i class="fa-solid fa-clipboard-check text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Total Selesai</p>
+                        <h4 class="text-2xl font-bold text-gray-900" id="statTotal">0</h4>
+                        <p class="text-xs text-green-500 flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-up"></i> Sepanjang waktu
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Perlu Survey -->
+                <div
+                    class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 flex items-center gap-4 border-l-4 border-l-yellow-400">
+                    <div class="w-12 h-12 rounded-full bg-yellow-50 flex items-center justify-center text-yellow-600">
+                        <i class="fa-solid fa-hourglass-half text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Perlu Survey</p>
+                        <h4 class="text-2xl font-bold text-gray-900" id="statPending">0</h4>
+                        <p class="text-xs text-yellow-600 font-medium">Menunggu tindakan</p>
+                    </div>
+                </div>
+
+                <!-- Survey Hari Ini -->
+                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600">
+                        <i class="fa-solid fa-calendar-check text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Survey Hari Ini</p>
+                        <h4 class="text-2xl font-bold text-gray-900" id="statToday">0</h4>
+                        <p class="text-xs text-indigo-500 font-medium">Jadwal hari ini</p>
+                    </div>
+                </div>
+
+                <!-- Avg Value -->
+                <div
+                    class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-xl shadow-md p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-chart-line text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-indigo-100 uppercase font-semibold">Rata-rata Nilai/m²</p>
+                        <h4 class="text-xl font-bold" id="statAvg">0</h4>
+                        <p class="text-xs text-indigo-200">Estimasi pasar</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div
+                    class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 flex flex-col items-center text-center">
+                    <div class="p-3 bg-blue-50 rounded-full text-blue-600 mb-3">
+                        <i class="fa-solid fa-stopwatch text-2xl"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm font-medium">SLA Performance</p>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-1" id="slaPerformance">98%</h3>
+                    <p class="text-xs text-gray-400 mt-1">Selesai tepat waktu</p>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 flex flex-col items-center text-center">
+                    <div class="p-3 bg-indigo-50 rounded-full text-indigo-600 mb-3">
+                        <i class="fa-solid fa-bullseye text-2xl"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm font-medium">Target vs Realisasi</p>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-1" id="targetRealization">15/20</h3>
+                    <p class="text-xs text-gray-400 mt-1">Bulan ini</p>
+                </div>
+
+                <div
+                    class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 flex flex-col items-center text-center">
+                    <div class="p-3 bg-red-50 rounded-full text-red-600 mb-3">
+                        <i class="fa-solid fa-ban text-2xl"></i>
+                    </div>
+                    <p class="text-gray-500 text-sm font-medium">Tingkat Penolakan</p>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-1" id="rejectionRate">2%</h3>
+                    <p class="text-xs text-gray-400 mt-1">Berkas ditolak/revisi</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Chart Area -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-bar text-gray-400"></i> Workload Mingguan
+                    </h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="workloadChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Doughnut -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-pie-chart text-gray-400"></i> Status Berkas
+                    </h3>
+                    <div class="relative h-48 w-full flex justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="p-2 rounded bg-indigo-50 text-indigo-700 font-semibold">Selesai</div>
+                        <div class="p-2 rounded bg-yellow-50 text-yellow-700 font-semibold">Pending</div>
+                        <div class="p-2 rounded bg-red-50 text-red-700 font-semibold">Ditolak</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg">Daftar Perlu Survey Lapangan</h3>
+                        <p class="text-sm text-gray-500">Berkas yang membutuhkan peninjauan lokasi</p>
+                    </div>
+                    <a href="survey-list.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-700">Lihat
+                        Semua <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                </div>
+                <div class="p-0">
+                    <div id="surveyList" class="divide-y divide-gray-100">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'SURVEYOR') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+            document.getElementById('welcomeText').textContent = `Selamat datang, ${user.name}`;
+        }
+
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        function loadDashboard() {
+            const allSubmissions = getAllSubmissions();
+            const surveyNeeded = getSubmissionsByStatus('SURVEY_NEEDED');
+            const surveyDone = allSubmissions.filter(s => s.surveyData);
+            const today = new Date().toISOString().split('T')[0];
+            const todaySurvey = surveyDone.filter(s => s.surveyData.date.startsWith(today));
+
+            document.getElementById('statTotal').textContent = surveyDone.length;
+            document.getElementById('statPending').textContent = surveyNeeded.length;
+            document.getElementById('statToday').textContent = todaySurvey.length;
+
+            // Mock Avg
+            document.getElementById('statAvg').textContent = 'Rp 2.5jt';
+
+            // Workload Chart
+            const ctx1 = document.getElementById('workloadChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+                    datasets: [{
+                        label: 'Jumlah Survey',
+                        data: [4, 6, 3, 5, 2, 1],
+                        backgroundColor: '#10b981',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f3f4f6' },
+                            ticks: { font: { size: 10 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            // Status Chart
+            const ctx2 = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Selesai', 'Pending', 'Ditolak'],
+                    datasets: [{
+                        data: [surveyDone.length || 5, surveyNeeded.length || 3, 1],
+                        backgroundColor: ['#4f46e5', '#f59e0b', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            const surveyList = document.getElementById('surveyList');
+            if (surveyNeeded.length === 0) {
+                surveyList.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-gray-400 bg-white">
+                        <i class="fa-solid fa-clipboard-check text-4xl mb-3 text-emerald-100"></i>
+                        <p class="text-sm">Tidak ada berkas perlu survey</p>
+                    </div>
+                `;
+            } else {
+                surveyList.innerHTML = surveyNeeded.slice(0, 5).map(s => `
+                    <div class="p-4 hover:bg-gray-50 transition-colors flex flex-col md:flex-row justify-between md:items-center gap-4 group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 font-bold shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">${s.taxpayerName}</h4>
+                                <div class="text-sm text-gray-500 font-mono mt-0.5"><i class="fa-solid fa-barcode w-4 text-center"></i> ${s.nop}</div>
+                                <div class="text-sm text-gray-500 mt-0.5"><i class="fa-solid fa-money-bill w-4 text-center"></i> TX: ${formatCurrency(s.transactionValue)}</div>
+                            </div>
+                        </div>
+                        <a href="survey.html?id=${s.id}" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm font-bold shadow-sm flex items-center justify-center gap-2">
+                            <span>Proses Survey</span> <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `).join('');
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+
+</html>

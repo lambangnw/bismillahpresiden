@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kepala Bidang - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-building-columns text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Kabid Pajak</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Persetujuan</p>
+                </div>
+                <a href="approval-sspd.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-signature w-5 text-center"></i>
+                    <span class="font-medium">Approval SSPD</span>
+                </a>
+                <a href="approval-registrasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Approval Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Audit & Temuan</p>
+                </div>
+                <a href="input-temuan-audit.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
+                    <span class="font-medium">Pemeriksaan Jabatan</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Laporan & Data</p>
+                </div>
+                <a href="laporan.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-chart-line w-5 text-center"></i>
+                    <span class="font-medium">Laporan Penerimaan</span>
+                </a>
+                <a href="master-tarif.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-percent w-5 text-center"></i>
+                    <span class="font-medium">Master Tarif</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Dashboard Kabid</h1>
+                        <p class="text-sm text-gray-500" id="welcomeText">Monitoring BPHTB Kabupaten Seluma</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                K</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Kepala Bidang</p>
+                                <p class="text-xs text-gray-500 user-role">Administrator</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Total Pengajuan -->
+                <div
+                    class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div
+                        class="absolute right-0 top-0 opacity-10 transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-contract text-6xl text-blue-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Total Pengajuan</p>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2" id="statTotal">0</h3>
+                        <div class="flex items-center text-xs">
+                            <span
+                                class="text-green-500 font-medium flex items-center gap-1 bg-green-50 px-1.5 py-0.5 rounded">
+                                <i class="fa-solid fa-arrow-trend-up"></i> 12%
+                            </span>
+                            <span class="text-gray-400 ml-2">vs bulan lalu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Berkas Selesai -->
+                <div
+                    class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div
+                        class="absolute right-0 top-0 opacity-10 transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-circle-check text-6xl text-green-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Berkas Selesai</p>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2" id="statCompleted">0</h3>
+                        <div class="flex items-center text-xs">
+                            <span
+                                class="text-green-500 font-medium flex items-center gap-1 bg-green-50 px-1.5 py-0.5 rounded">
+                                <i class="fa-solid fa-arrow-trend-up"></i> 8%
+                            </span>
+                            <span class="text-gray-400 ml-2">efisiensi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Realisasi Penerimaan -->
+                <div
+                    class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-xl shadow-lg p-6 relative overflow-hidden group">
+                    <div
+                        class="absolute right-0 top-0 opacity-20 transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wallet text-6xl"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <p class="text-sm font-medium text-indigo-100 mb-1">Realisasi Penerimaan</p>
+                        <h3 class="text-2xl font-bold mb-2" id="statRevenue">Rp 0</h3>
+                        <div class="flex items-center text-xs text-indigo-100">
+                            <i class="fa-solid fa-circle-check text-green-300 mr-1"></i> 15% diatas target
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Potensi Piutang -->
+                <div
+                    class="bg-white rounded-xl shadow-sm p-6 border border-gray-100 relative overflow-hidden group hover:shadow-md transition-shadow">
+                    <div
+                        class="absolute right-0 top-0 opacity-10 transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hand-holding-dollar text-6xl text-red-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Potensi Piutang</p>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2" id="statDebt">Rp 0</h3>
+                        <div class="flex items-center text-xs">
+                            <span
+                                class="text-green-500 font-medium flex items-center gap-1 bg-green-50 px-1.5 py-0.5 rounded">
+                                <i class="fa-solid fa-arrow-trend-down"></i> 5%
+                            </span>
+                            <span class="text-gray-400 ml-2">penurunan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- SLA Performance -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                        <i class="fa-solid fa-stopwatch text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">SLA Performance</p>
+                        <h4 class="text-xl font-bold text-gray-900" id="slaPerformance">92%</h4>
+                        <p class="text-xs text-gray-400">Tepat waktu</p>
+                    </div>
+                </div>
+
+                <!-- Target vs Realisasi -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                        <i class="fa-solid fa-chart-pie text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Target vs Realisasi</p>
+                        <h4 class="text-xl font-bold text-gray-900" id="targetRealization">0%</h4>
+                        <p class="text-xs text-gray-400">Bulan ini</p>
+                    </div>
+                </div>
+
+                <!-- Tingkat Penolakan -->
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-600">
+                        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-semibold">Tingkat Penolakan</p>
+                        <h4 class="text-xl font-bold text-gray-900" id="rejectionRate">0%</h4>
+                        <p class="text-xs text-gray-400">Perlu revisi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <!-- Workload Chart -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-900">📈 Tren Workload Bulanan</h3>
+                        <div class="flex gap-2">
+                            <span class="text-xs flex items-center gap-1 text-gray-500"><span
+                                    class="w-2 h-2 rounded-full bg-blue-500"></span>Masuk</span>
+                            <span class="text-xs flex items-center gap-1 text-gray-500"><span
+                                    class="w-2 h-2 rounded-full bg-green-500"></span>Selesai</span>
+                        </div>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="workloadChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Status Chart -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4">🍰 Distribusi Status</h3>
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- High Value Transactions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                        <h3 class="font-bold text-gray-900">💎 Transaksi Prioritas (> 1M)</h3>
+                        <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded-full font-semibold">High
+                            Value</span>
+                    </div>
+                    <div class="divide-y divide-gray-100" id="pendingList">
+                        <div class="p-6 text-center text-gray-500">Memuat data...</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
+                        <h3 class="font-bold text-gray-900">⚡ Agenda Approval</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <!-- SSPD Approval -->
+                        <div class="flex items-center gap-4 p-4 border border-blue-100 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors cursor-pointer"
+                            onclick="location.href='approval-sspd.html'">
+                            <div
+                                class="w-10 h-10 bg-blue-200 rounded-lg flex items-center justify-center text-blue-700 font-bold">
+                                SS
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900">Approval SSPD</h4>
+                                <p class="text-xs text-gray-600">Verifikasi berkas dan tanda tangan basah/digital</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-blue-300"></i>
+                        </div>
+
+                        <!-- Notaris Approval -->
+                        <div class="flex items-center gap-4 p-4 border border-orange-100 bg-orange-50 rounded-xl hover:bg-orange-100 transition-colors cursor-pointer"
+                            onclick="location.href='approval-registrasi.html'">
+                            <div
+                                class="w-10 h-10 bg-orange-200 rounded-lg flex items-center justify-center text-orange-700 font-bold">
+                                AN
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900">Approval Notaris</h4>
+                                <p class="text-xs text-gray-600">Validasi pendaftaran akun notaris baru</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-orange-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'KABID') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+            document.getElementById('welcomeText').textContent = `Selamat datang, ${user.name}`;
+        }
+
+        function loadDashboard() {
+            const stats = getBapendaStats();
+            const allSubmissions = getAllSubmissions();
+
+            // Stats
+            document.getElementById('statTotal').textContent = stats.totalSubmissions;
+            document.getElementById('statCompleted').textContent = stats.completedSubmissions;
+            document.getElementById('statRevenue').textContent = formatCurrency(stats.totalRevenue);
+            document.getElementById('statDebt').textContent = formatCurrency(stats.pendingDebt);
+
+            // Metrics
+            const completed = allSubmissions.filter(s => s.status === 'COMPLETED');
+            document.getElementById('slaPerformance').textContent = '92%'; // Mock
+
+            const target = 10000000000;
+            const realization = stats.totalRevenue;
+            const pct = Math.round((realization / target) * 100);
+            const targetEl = document.getElementById('targetRealization');
+            targetEl.textContent = `${pct}%`;
+            targetEl.className = `text-xl font-bold ${pct >= 80 ? 'text-green-600' : 'text-orange-500'}`;
+
+            const rejectedCount = allSubmissions.filter(s => s.status === 'REJECTED').length;
+            const rejRate = allSubmissions.length > 0 ? Math.round((rejectedCount / allSubmissions.length) * 100) : 0;
+            document.getElementById('rejectionRate').textContent = `${rejRate}%`;
+
+            // Charts
+            new Chart(document.getElementById('workloadChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                    datasets: [{
+                        label: 'Masuk',
+                        data: [65, 59, 80, 81, 56, allSubmissions.length],
+                        borderColor: '#3b82f6',
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.05)'
+                    }, {
+                        label: 'Selesai',
+                        data: [45, 49, 60, 71, 46, stats.completedSubmissions],
+                        borderColor: '#10b981',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, grid: { borderDash: [2, 2] } }, x: { grid: { display: false } } }
+                }
+            });
+
+            new Chart(document.getElementById('statusChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Selesai', 'Proses', 'Ditolak'],
+                    datasets: [{
+                        data: [
+                            stats.completedSubmissions,
+                            allSubmissions.filter(s => ['PENDING', 'SURVEY_NEEDED', 'VERIFIED', 'PAYMENT_PENDING'].includes(s.status)).length,
+                            rejectedCount
+                        ],
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } } },
+                    cutout: '70%'
+                }
+            });
+
+            // High Value List
+            const highValue = allSubmissions
+                .filter(s => s.transactionValue > 1000000000 && s.status !== 'COMPLETED')
+                .slice(0, 5);
+
+            const pendingList = document.getElementById('pendingList');
+            if (highValue.length === 0) {
+                pendingList.innerHTML = `
+                    <div class="flex flex-col items-center justify-center p-8 text-gray-400">
+                        <i class="fa-solid fa-check-circle text-4xl mb-2 text-gray-200"></i>
+                        <p class="text-sm">Tidak ada transaksi prioritas pending</p>
+                    </div>
+                `;
+            } else {
+                pendingList.innerHTML = highValue.map(s => `
+                    <div class="p-4 flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <div>
+                            <div class="font-bold text-gray-900">${s.taxpayerName}</div>
+                            <div class="text-xs text-gray-500">NPOP: <span class="font-medium text-blue-600">${formatCurrency(s.transactionValue)}</span></div>
+                        </div>
+                          ${getStatusBadge(s.status)}
+                    </div>
+                `).join('');
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+
+</html>

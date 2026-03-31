@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBLB Portal - Sistem Informasi Pajak Galian C</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+</head>
+
+<body class="min-h-screen bg-gray-950 text-white overflow-x-hidden">
+
+    <!-- Animated Gradient Background -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-950 via-indigo-950 to-purple-950"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div
+            class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-slow animation-delay-3000">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-3xl animate-breathe">
+        </div>
+        <!-- Grid pattern overlay -->
+        <div class="absolute inset-0 opacity-[0.03]"
+            style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 pt-10 pb-6 text-center">
+        <div class="inline-flex items-center gap-3 mb-4 cursor-pointer" onclick="window.location.reload()">
+            <div
+                class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/30 hover:scale-110 transition-transform">
+                <i class="fa-solid fa-mountain text-2xl text-white"></i>
+            </div>
+            <div class="text-left">
+                <h1 class="text-3xl font-black tracking-tight text-white">MBLB</h1>
+                <p class="text-xs text-indigo-300 font-medium tracking-wider uppercase">Pajak Mineral Bukan Logam & Batuan</p>
+            </div>
+        </div>
+        <div class="mt-6">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-sm text-indigo-300 font-semibold mb-4">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                Digital Portal — Akses Cepat
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black mt-3 leading-tight text-white">
+                Pilih Role &
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">Langsung
+                    Masuk</span>
+            </h2>
+            <p class="text-gray-400 mt-3 text-lg max-w-xl mx-auto">Selamat datang! Silakan pilih role di bawah untuk memulai pengelolaan pajak MBLB.</p>
+        </div>
+    </header>
+
+    <!-- Portal Cards Grid -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-6">
+
+            <!-- Wajib Pajak -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Wajib Pajak')">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-purple-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-indigo-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-indigo-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-user text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-xs font-bold text-indigo-300">Eksternal</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Wajib Pajak</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Lihat tagihan SPTPD, bayar pajak MBLB, dan pantau status pembayaran secara real-time.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-indigo-400">
+                        <span class="text-sm font-bold group-hover:text-indigo-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bidang Pendaftaran -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Bidang Pendaftaran')">
+                <div class="absolute inset-0 bg-gradient-to-br from-pink-600/20 to-rose-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-pink-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-pink-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl flex items-center justify-center shadow-lg shadow-pink-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-desktop text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 rounded-full text-xs font-bold text-pink-300">Front Office</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Bidang Pendaftaran</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Registrasi Wajib Pajak baru, verifikasi dokumen legalitas, dan pendaftaran objek MBLB.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-pink-400">
+                        <span class="text-sm font-bold group-hover:text-pink-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Lapangan -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Staff Lapangan')">
+                <div class="absolute inset-0 bg-gradient-to-br from-emerald-600/20 to-green-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-emerald-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-emerald-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-clipboard-user text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-xs font-bold text-emerald-300">Field Staff</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Staff Lapangan</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Input laporan harian produksi, foto dokumentasi lokasi galian, dan penugasan survey.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-emerald-400">
+                        <span class="text-sm font-bold group-hover:text-emerald-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Penetapan -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Admin Penetapan')">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-600/20 to-red-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-orange-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-orange-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-building-columns text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 rounded-full text-xs font-bold text-orange-300">Internal</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Admin Penetapan</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Rekap bulanan produksi, pendataan draft SPTPD, dan verifikasi volume material.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-orange-400">
+                        <span class="text-sm font-bold group-hover:text-orange-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kabid Penetapan -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Kabid Penetapan')">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-purple-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-purple-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-user-tie text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full text-xs font-bold text-purple-300">Pimpinan</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Kabid Penetapan</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Approval SPTPD akhir, penandatanganan TTE digital, dan monitoring realisasi pajak.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-purple-400">
+                        <span class="text-sm font-bold group-hover:text-purple-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bidang Penagihan -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Bidang Penagihan')">
+                <div class="absolute inset-0 bg-gradient-to-br from-teal-600/20 to-green-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-teal-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-teal-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg shadow-teal-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-file-invoice-dollar text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-teal-500/10 border border-teal-500/20 rounded-full text-xs font-bold text-teal-300">Internal</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Bidang Penagihan</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Rekonsiliasi pembayaran dengan Bank, monitoring tagihan piutang, dan cetak SSPD.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-teal-400">
+                        <span class="text-sm font-bold group-hover:text-teal-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kepala Dinas -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Kepala Dinas')">
+                <div class="absolute inset-0 bg-gradient-to-br from-rose-600/20 to-pink-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-rose-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-rose-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-rose-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-landmark text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-rose-500/10 border border-rose-500/20 rounded-full text-xs font-bold text-rose-300">Executive</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Kepala Dinas</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Dashboard eksekutif, statistik pendapatan daerah MBLB, trend revenue, dan realisasi.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-rose-400">
+                        <span class="text-sm font-bold group-hover:text-rose-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Sistem -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('Admin Sistem')">
+                <div class="absolute inset-0 bg-gradient-to-br from-amber-600/20 to-orange-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/60 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 hover:border-amber-500/50 transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-amber-500/10 group-hover:-translate-y-1">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                            <i class="fa-solid fa-cogs text-xl text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-xs font-bold text-amber-300">Superadmin</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Admin Sistem</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-5">Kelola master data, tarif mineral per m3/ton, user management, dan audit log sistem.</p>
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-800/50 text-amber-400">
+                        <span class="text-sm font-bold group-hover:text-amber-300 transition-colors">Masuk Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Registration CTA -->
+        <div class="mt-8 mx-auto max-w-2xl">
+            <div class="relative bg-gradient-to-r from-indigo-600/20 to-purple-600/20 border border-indigo-500/20 rounded-2xl p-6 text-center group hover:border-indigo-500/40 transition-all cursor-pointer"
+                onclick="window.location.href='index.html#registrasi'">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                        <i class="fa-solid fa-user-plus text-white text-lg"></i>
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <h3 class="text-lg font-bold text-white">Registrasi Wajib Pajak Baru</h3>
+                        <p class="text-sm text-gray-400">Daftar sebagai Wajib Pajak dan ajukan perizinan galian MBLB baru</p>
+                    </div>
+                    <div class="sm:ml-auto">
+                        <div
+                            class="px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl text-sm font-bold text-white hover:shadow-lg hover:shadow-indigo-500/20 transition-all group-hover:scale-105">
+                            Daftar Sekarang <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="mt-8 text-center">
+            <div class="inline-flex items-center gap-6 text-sm text-gray-500">
+                <a href="SRS-mblb.html" class="hover:text-indigo-400 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-book"></i> SRS Dokumen Sistem
+                </a>
+            </div>
+            <p class="text-gray-600 text-xs mt-4">&copy; 2026 MBLB. Prototype Portal — Klik card untuk auto-login.</p>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loginOverlay"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/90 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-500">
+        <div class="text-center">
+            <div class="relative w-20 h-20 mx-auto mb-6">
+                <div class="absolute inset-0 border-4 border-indigo-500/20 rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-transparent border-t-indigo-500 rounded-full animate-spin">
+                </div>
+                <div class="absolute inset-2 border-4 border-transparent border-t-purple-500 rounded-full animate-spin"
+                    style="animation-direction: reverse; animation-duration: 0.8s;"></div>
+            </div>
+            <p id="loginMessage" class="text-xl font-bold text-white mb-2">Logging in...</p>
+            <p id="loginSubMessage" class="text-sm text-gray-400">Mengarahkan ke dashboard</p>
+        </div>
+    </div>
+
+    <script src="seed-data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        // Role configuration — matches quickLogin logic
+        const roles = {
+            'Wajib Pajak': { dashboard: 'Wajib Pajak/dashboard.html', username: 'wp.demo', name: 'PT. Minerba Makmur' },
+            'Bidang Pendaftaran': { dashboard: 'Bidang Pendaftaran/dashboard.html', username: 'fo.demo', name: 'Dewi Sartika' },
+            'Staff Lapangan': { dashboard: 'Staff Lapangan/dashboard.html', username: 'staff.demo', name: 'Budi Santoso' },
+            'Admin Penetapan': { dashboard: 'Admin Penetapan/dashboard.html', username: 'admin.demo', name: 'Siti Aminah' },
+            'Kabid Penetapan': { dashboard: 'Kabid Penetapan/dashboard.html', username: 'kabid.demo', name: 'Drs. H. Ahmad Yani' },
+            'Bidang Penagihan': { dashboard: 'Bidang Penagihan/dashboard.html', username: 'penagihan.demo', name: 'Rian Hidayat' },
+            'Kepala Dinas': { dashboard: 'Kepala Dinas/dashboard.html', username: 'kadis.demo', name: 'Ir. H. Syamsul Bahri, M.Si' },
+            'Admin Sistem': { dashboard: 'Admin Sistem/dashboard.html', username: 'sysadmin', name: 'Administrator' }
+        };
+
+        function portalLogin(role) {
+            const config = roles[role];
+            if (!config) return;
+
+            const overlay = document.getElementById('loginOverlay');
+            const msg = document.getElementById('loginMessage');
+            const subMsg = document.getElementById('loginSubMessage');
+
+            // Show overlay
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100');
+
+            msg.textContent = `Login sebagai ${role}`;
+            subMsg.textContent = `Mengarahkan ke dashboard ${role}...`;
+
+            // Save to localStorage
+            localStorage.setItem('mblb_current_user', JSON.stringify({
+                username: config.username,
+                name: config.name,
+                role: role,
+                loginTime: new Date().toISOString()
+            }));
+
+            // Initialize seed data
+            if (typeof initializeSeedData === 'function') { initializeSeedData(); }
+
+            // Redirect
+            setTimeout(() => { window.location.href = config.dashboard; }, 800);
+        }
+
+        // Entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.portal-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 80));
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes pulse-slow { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.25; transform: scale(1.05); } }
+        @keyframes breathe { 0%, 100% { opacity: 0.08; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 0.15; transform: translate(-50%, -50%) scale(1.1); } }
+        .animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+        .animate-breathe { animation: breathe 8s ease-in-out infinite; }
+        .animation-delay-3000 { animation-delay: 3s; }
+        .portal-card { position: relative; }
+    </style>
+</body>
+
+</html>

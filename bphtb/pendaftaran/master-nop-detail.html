@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail NOP - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-building text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Front Office</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Layanan Loket</p>
+                </div>
+                <a href="input-sspd-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-circle-plus w-5 text-center"></i>
+                    <span class="font-medium">Pendaftaran BPHTB</span>
+                </a>
+                <a href="input-notaris-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-plus w-5 text-center"></i>
+                    <span class="font-medium">Registrasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Master Data</p>
+                </div>
+                <a href="penerimaan-berkas.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span class="font-medium">Data Wajib Pajak</span>
+                </a>
+                <a href="master-nop.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+                    <span class="font-medium">Data NOP</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Administrasi</p>
+                </div>
+                <a href="approval-notaris.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Laporan</p>
+                </div>
+                <a href="laporan-harian.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
+                    <span class="font-medium">Laporan Harian</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth min-h-screen flex flex-col">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <!-- Back button uses history.back to support coming from WP Detail or Master NOP list -->
+                    <button onclick="history.back()" class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Detail Objek Pajak</h1>
+                        <p class="text-sm text-gray-500">Informasi lengkap NOP dan riwayat pengajuan</p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6 flex-grow max-w-7xl mx-auto w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
+                <!-- Left Column: NOP Profile & PBB Details -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-gradient-to-br from-indigo-900 to-indigo-800 rounded-3xl shadow-xl p-8 text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl">
+                            <i class="fa-solid fa-map"></i>
+                        </div>
+                        <h5 class="text-[10px] font-black text-indigo-300 uppercase tracking-[0.2em] mb-2">Nomor Objek Pajak</h5>
+                        <h2 class="text-2xl font-black font-mono tracking-wider mb-8 relative z-10" id="profNOP">-</h2>
+                        
+                        <div class="space-y-6 relative z-10">
+                            <div>
+                                <p class="text-[10px] font-black text-indigo-300 uppercase tracking-widest mb-1">Pemilik Terdata (PBB)</p>
+                                <p class="text-base font-bold" id="profOwner">-</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-indigo-300 uppercase tracking-widest mb-1">Letak Objek Pajak</p>
+                                <p class="text-sm font-medium leading-relaxed opacity-90" id="profAddress">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fisik & NJOP -->
+                    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-6 space-y-6">
+                        <h4 class="text-[10px] font-black text-gray-900 uppercase tracking-widest flex items-center gap-2 pb-4 border-b border-gray-100">
+                            <i class="fa-solid fa-ruler-combined text-indigo-500"></i> Data Fisik & Penilaian
+                        </h4>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Luas Tanah</p>
+                                <p class="text-lg font-black text-gray-900"><span id="profLandArea">-</span> <span class="text-sm text-gray-400 font-bold">m²</span></p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Luas Bangunan</p>
+                                <p class="text-lg font-black text-gray-900"><span id="profBuildArea">-</span> <span class="text-sm text-gray-400 font-bold">m²</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-5 bg-indigo-50 rounded-2xl border border-indigo-100">
+                            <p class="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-1">Total NJOP Terakhir</p>
+                            <p class="text-2xl font-black text-indigo-700" id="profNJOP">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Transaction Timeline -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-3xl shadow-xl border border-gray-100 h-full flex flex-col">
+                        <div class="px-8 py-6 border-b border-gray-100 flex items-center gap-3 bg-gray-50/50">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600">
+                                <i class="fa-solid fa-timeline"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-black text-lg text-gray-900">Riwayat Pengajuan BPHTB</h3>
+                                <p class="text-xs text-gray-500 font-medium tracking-tight">Perpindahan hak atau transaksi atas NOP ini</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-8 flex-grow overflow-y-auto custom-scrollbar">
+                            <div id="timelineContainer" class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-200 before:to-transparent">
+                                <!-- Timeline items injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        // Check Auth
+        const user = getCurrentUser();
+        if (!user || user.role !== 'PENDAFTARAN') {
+            window.location.href = '../index.html';
+        }
+
+        function loadNOPData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nopId = urlParams.get('nop');
+            
+            if (!nopId) {
+                window.location.href = 'master-nop.html';
+                return;
+            }
+
+            const allPBB = getAllPBBObjects();
+            const allSubs = getAllSubmissions();
+            
+            let pbb = allPBB.find(p => p.nop === nopId);
+            let subs = allSubs.filter(s => s.nop === nopId);
+
+            // If no PBB object but submissions exist, construct mock PBB data from submissions
+            if (!pbb && subs.length > 0) {
+                const latestSub = subs.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+                pbb = {
+                    nop: nopId,
+                    address: latestSub.objectAddress || latestSub.taxpayerAddress || '-',
+                    ownerName: latestSub.taxpayerName,
+                    landArea: latestSub.landArea || 0,
+                    buildingArea: latestSub.buildingArea || 0,
+                    njop: 0
+                };
+            } else if (!pbb && subs.length === 0) {
+                alert('Data NOP tidak ditemukan');
+                window.location.href = 'master-nop.html';
+                return;
+            }
+
+            // Populate PBB Info
+            document.getElementById('profNOP').textContent = pbb.nop;
+            document.getElementById('profOwner').textContent = pbb.ownerName || '-';
+            document.getElementById('profAddress').textContent = pbb.address || '-';
+            document.getElementById('profLandArea').textContent = pbb.landArea || 0;
+            document.getElementById('profBuildArea').textContent = pbb.buildingArea || 0;
+            document.getElementById('profNJOP').textContent = pbb.njop ? formatCurrency(pbb.njop) : 'Belum Ada Penilaian';
+
+            // Render Timeline
+            const tlEl = document.getElementById('timelineContainer');
+            
+            if (subs.length === 0) {
+                tlEl.innerHTML = `
+                    <div class="text-center py-20 relative z-10">
+                        <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300 text-2xl">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <p class="text-sm font-bold text-gray-500">Belum ada riwayat transaksi pengajuan untuk NOP ini.</p>
+                    </div>
+                `;
+            } else {
+                // Sort descending (newest first)
+                subs.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+                
+                tlEl.innerHTML = subs.map(s => {
+                    const isCompleted = s.status === 'COMPLETED';
+                    const isRejected = s.status === 'REJECTED' || s.status === 'CANCELLED';
+                    const isPending = !isCompleted && !isRejected;
+                    
+                    let dotColor = 'bg-gray-300 border-white';
+                    if (isCompleted) dotColor = 'bg-emerald-500 border-white shadow-emerald-200';
+                    if (isPending) dotColor = 'bg-indigo-500 border-white shadow-indigo-200 animate-pulse-slow';
+                    if (isRejected) dotColor = 'bg-red-500 border-white shadow-red-200';
+
+                    let icon = 'fa-file-lines';
+                    if (isCompleted) icon = 'fa-check';
+                    if (isPending) icon = 'fa-hourglass-half';
+                    if (isRejected) icon = 'fa-times';
+
+                    return `
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                        <!-- Icon -->
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 ${dotColor} shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="fa-solid ${icon} text-white text-[10px]"></i>
+                        </div>
+                        
+                        <!-- Card -->
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-5 rounded-2xl bg-white border border-gray-100 shadow-xl shadow-gray-200/40 relative z-10">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-[10px] font-black text-gray-500 bg-gray-100 px-2 py-1 rounded uppercase tracking-widest">${s.transactionType.replace(/_/g, ' ')}</span>
+                                <div class="scale-90 origin-right">${getStatusBadge(s.status)}</div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Pihak Penerima (Wajib Pajak)</p>
+                                    <p class="font-bold text-gray-900 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-user text-indigo-400"></i> ${s.taxpayerName}
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-gray-50">
+                                    <div>
+                                        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Nomor Berkas</p>
+                                        <code class="text-xs font-bold text-gray-600">${s.id}</code>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Tgl Pengajuan</p>
+                                        <p class="text-xs font-bold text-gray-600">${formatDate(s.createdAt)}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            ${(() => {
+                                const payment = isCompleted ? getPaymentBySubmissionId(s.id) : null;
+                                if (!payment) return '';
+                                return `
+                                <div class="mt-5 p-4 bg-emerald-50 rounded-xl border border-emerald-100 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden shadow-inner">
+                                    <div class="absolute -right-2 -bottom-2 text-6xl text-emerald-500/5 rotate-12"><i class="fa-solid fa-receipt"></i></div>
+                                    <div class="flex items-center gap-3 relative z-10">
+                                        <div class="w-10 h-10 rounded-xl bg-white border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-sm shadow-emerald-100">
+                                            <i class="fa-solid fa-check-double"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-[9px] font-black text-emerald-600/80 uppercase tracking-widest mb-0.5">Riwayat Pembayaran BPHTB</p>
+                                            <p class="text-xs font-bold text-emerald-950 flex items-center gap-1.5"><i class="fa-regular fa-calendar-check text-emerald-500"></i> ${formatDate(payment.paidAt)}</p>
+                                        </div>
+                                    </div>
+                                    <div class="md:text-right relative z-10">
+                                        <p class="text-lg font-black text-emerald-700">${payment.amount === 0 ? 'NIHIL (Rp 0)' : formatCurrency(payment.amount)}</p>
+                                        <div class="flex flex-wrap items-center md:justify-end gap-2 mt-1.5">
+                                            <span class="text-[9px] font-black text-emerald-600/70 uppercase tracking-widest flex items-center gap-1"><i class="fa-solid fa-building-columns"></i> ${payment.method || 'System'}</span>
+                                            <span class="w-1 h-1 rounded-full bg-emerald-200"></span>
+                                            <code class="text-[10px] font-black text-emerald-700 uppercase tracking-widest bg-white px-2 py-0.5 rounded shadow-sm border border-emerald-200">${payment.paymentCode}</code>
+                                        </div>
+                                    </div>
+                                </div>
+                                `;
+                            })()}
+                            
+                            <!-- Detailed View Link -->
+                            <div class="mt-5 pt-4 border-t border-gray-50 flex justify-end">
+                                <a href="master-transaksi-detail.html?id=${s.id}" class="text-[10px] font-black text-indigo-600 uppercase tracking-widest hover:text-indigo-800 transition-colors flex items-center gap-1 group-hover:translate-x-1 duration-300">
+                                    Lihat Detail Transaksi <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadNOPData);
+    </script>
+</body>
+
+</html>

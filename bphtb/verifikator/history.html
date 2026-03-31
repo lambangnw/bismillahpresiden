@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Verifikasi - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-file-contract text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Verifikator</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Verifikasi</p>
+                </div>
+                <a href="verifikasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Berkas</span>
+                </a>
+                <a href="history.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+                    <span class="font-medium">Riwayat</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Administrasi</p>
+                </div>
+                <a href="approval-registrasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Approval Notaris</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Riwayat Verifikasi</h1>
+                        <p class="text-sm text-gray-500">Jejak audit proses verifikasi berkas</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                            <div
+                                class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                V</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Verifikator</p>
+                                <p class="text-xs text-gray-500 user-role">Verifikator</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Filter Section -->
+            <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-100 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Cari Data</label>
+                        <div class="relative">
+                            <input type="text" id="searchInput" onkeyup="filterHistory()"
+                                placeholder="NOP, Nama WP, Notaris..."
+                                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                            <i class="fa-solid fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Status</label>
+                        <select id="statusFilter" onchange="filterHistory()"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white">
+                            <option value="ALL">Semua Status</option>
+                            <option value="VERIFIED">Valid (Disetujui)</option>
+                            <option value="REJECTED">Ditolak</option>
+                            <option value="PENDING_KABID">Menunggu Approval Kabid</option>
+                            <option value="SURVEY_NEEDED">Perlu Survey</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Bulan</label>
+                        <input type="month" id="monthFilter" onchange="filterHistory()"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                    </div>
+                    <div>
+                        <button onclick="loadHistory()"
+                            class="w-full px-4 py-2 bg-gray-100 text-gray-600 font-semibold rounded-lg hover:bg-gray-200 transition-colors">
+                            <i class="fa-solid fa-rotate mr-2"></i> Reset Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Tanggal</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Wajib Pajak</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    NOP</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Notaris</th>
+                                <th
+                                    class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Status Akhir</th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Catatan</th>
+                                <th
+                                    class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                    Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200" id="historyTableBody">
+                            <tr>
+                                <td colspan="7" class="px-6 py-8 text-center text-gray-500">
+                                    <div class="spinner mx-auto mb-2"></div>
+                                    Memuat data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination (Static for demo) -->
+                <div class="bg-gray-50 px-6 py-3 border-t border-gray-200 flex items-center justify-between">
+                    <span class="text-sm text-gray-500">Menampilkan <span class="font-medium" id="showingCount">0</span>
+                        data</span>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-3 py-1 border border-gray-300 rounded bg-white text-gray-500 disabled:opacity-50"
+                            disabled>Previous</button>
+                        <button
+                            class="px-3 py-1 border border-gray-300 rounded bg-white text-gray-500 disabled:opacity-50"
+                            disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'VERIFIKATOR') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+        }
+
+        let allHistory = [];
+
+        function loadHistory() {
+            // Reset filters
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusFilter').value = 'ALL';
+            document.getElementById('monthFilter').value = '';
+
+            const submissions = getAllSubmissions();
+            // Filter: not DRAFT, not PENDING (unless handled?)
+            // Show all processed items
+            allHistory = submissions.filter(s =>
+                s.status !== 'DRAFT' &&
+                s.status !== 'PENDING'
+            ).sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+
+            filterHistory();
+        }
+
+        function filterHistory() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const status = document.getElementById('statusFilter').value;
+            const month = document.getElementById('monthFilter').value;
+
+            let filtered = allHistory;
+
+            if (search) {
+                filtered = filtered.filter(s =>
+                    (s.taxpayerName && s.taxpayerName.toLowerCase().includes(search)) ||
+                    (s.nop && s.nop.includes(search)) ||
+                    (s.notarisName && s.notarisName.toLowerCase().includes(search))
+                );
+            }
+
+            if (status !== 'ALL') {
+                if (status === 'PENDING_KABID') {
+                    filtered = filtered.filter(s => s.status === 'PENDING_KABID_APPROVAL');
+                } else {
+                    filtered = filtered.filter(s => s.status === status);
+                }
+            }
+
+            if (month) {
+                filtered = filtered.filter(s => s.updatedAt && s.updatedAt.startsWith(month));
+            }
+
+            renderTable(filtered);
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('historyTableBody');
+            document.getElementById('showingCount').textContent = data.length;
+
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                         <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                            <div class="flex flex-col items-center justify-center">
+                                <i class="fa-solid fa-clock-rotate-left text-4xl text-gray-300 mb-2"></i>
+                                <p>Tidak ada data riwayat sesuai filter</p>
+                            </div>
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = data.map(s => {
+                const lastActivity = s.activities ? s.activities[s.activities.length - 1] : null;
+                const note = lastActivity ? lastActivity.notes : '-';
+
+                return `
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(s.updatedAt)}</td>
+                    <td class="px-6 py-4 text-sm">
+                        <div class="font-bold text-gray-900">${s.taxpayerName}</div>
+                        <div class="text-xs text-gray-500">${s.taxpayerNIK}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600 bg-gray-50 rounded px-2 py-1 inline-block mt-2">${s.nop}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${s.notarisName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center">${getStatusBadge(s.status)}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" title="${note}">${note}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                         <button onclick="viewDetail('${s.id}')" class="text-indigo-600 hover:text-indigo-800 transition-colors" title="Lihat Detail">
+                            <i class="fa-solid fa-eye text-lg"></i>
+                        </button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                'DRAFT': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">Draft</span>',
+                'PENDING': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Menunggu</span>',
+                'PENDING_KABID_APPROVAL': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">Approval Kabid</span>',
+                'VERIFIED': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Valid</span>',
+                'SURVEY_NEEDED': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">Perlu Survey</span>',
+                'SURVEY_DONE': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-100 text-cyan-800">Survey Selesai</span>',
+                'APPROVED': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Disetujui</span>',
+                'REJECTED': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Ditolak</span>',
+                'COMPLETED': '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800">Selesai</span>'
+            };
+            return badges[status] || `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">${status}</span>`;
+        }
+
+        function viewDetail(id) {
+            window.location.href = `detail-verifikasi.html?id=${id}&mode=view`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadHistory);
+    </script>
+</body>
+
+</html>

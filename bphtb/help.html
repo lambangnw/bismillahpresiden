@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan - e-BPHTB</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div class="navbar-content">
+                <a href="#" onclick="goToDashboard()" class="navbar-brand">e-BPHTB</a>
+                <ul class="navbar-menu">
+                    <li><a href="#" onclick="goToDashboard()">Dashboard</a></li>
+                    <li><a href="profile.html">Profil</a></li>
+                    <li><a href="help.html" style="color: var(--primary-color);">Bantuan</a></li>
+                    <li><a href="#" onclick="logout()" style="color: var(--danger-color);">Keluar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+        <div class="page-header">
+            <h1 class="page-title">❓ Bantuan & Panduan</h1>
+            <p class="page-description">Panduan penggunaan sistem e-BPHTB</p>
+        </div>
+
+        <!-- Quick Guides -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">🚀 Panduan Cepat</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-2">
+                    <div id="guideNotaris"
+                        style="padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; color: white; cursor: pointer;"
+                        onclick="showGuide('notaris')">
+                        <h3 style="margin: 0 0 0.5rem 0;">📝 Panduan Notaris</h3>
+                        <p style="margin: 0; opacity: 0.9;">Cara input SSPD, tracking berkas, dan pembayaran</p>
+                    </div>
+                    <div id="guideVerifikator"
+                        style="padding: 1.5rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 8px; color: white; cursor: pointer;"
+                        onclick="showGuide('verifikator')">
+                        <h3 style="margin: 0 0 0.5rem 0;">✓ Panduan Verifikator</h3>
+                        <p style="margin: 0; opacity: 0.9;">Proses verifikasi dokumen dan penolakan</p>
+                    </div>
+                    <div id="guideSurveyor"
+                        style="padding: 1.5rem; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 8px; color: white; cursor: pointer;"
+                        onclick="showGuide('surveyor')">
+                        <h3 style="margin: 0 0 0.5rem 0;">📍 Panduan Surveyor</h3>
+                        <p style="margin: 0; opacity: 0.9;">Cara melakukan survey lapangan dan berita acara</p>
+                    </div>
+                    <div id="guideKabid"
+                        style="padding: 1.5rem; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 8px; color: white; cursor: pointer;"
+                        onclick="showGuide('kabid')">
+                        <h3 style="margin: 0 0 0.5rem 0;">👔 Panduan Kabid</h3>
+                        <p style="margin: 0; opacity: 0.9;">Dashboard analytics, approval, dan laporan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">💬 Pertanyaan yang Sering Diajukan (FAQ)</h3>
+            </div>
+            <div class="card-body" id="faqContainer">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <strong>Bagaimana cara input SSPD baru?</strong>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        <p>1. Login sebagai Notaris<br>
+                            2. Klik menu "Input SSPD Baru"<br>
+                            3. Isi semua data yang diperlukan (NOP, Wajib Pajak, Nilai Transaksi, dll)<br>
+                            4. Klik "Hitung BPHTB" untuk kalkulasi otomatis<br>
+                            5. Klik "Submit" untuk mengirim ke verifikator</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <strong>Apa itu NPOPTKP?</strong>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        <p>NPOPTKP (Nilai Perolehan Objek Pajak Tidak Kena Pajak) adalah batas nilai transaksi yang
+                            tidak dikenakan BPHTB. Saat ini nilai NPOPTKP adalah Rp 60.000.000,-</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <strong>Berapa lama proses verifikasi?</strong>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        <p>Proses verifikasi biasanya memakan waktu 1-3 hari kerja. Untuk transaksi nilai tinggi (>1
+                            Milyar) yang memerlukan survey, bisa memakan waktu hingga 7 hari kerja.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <strong>Mengapa berkas saya ditolak?</strong>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        <p>Berkas dapat ditolak karena beberapa alasan:<br>
+                            - Dokumen tidak lengkap<br>
+                            - NOP tidak sesuai dengan sertifikat<br>
+                            - Data wajib pajak salah<br>
+                            - Nilai transaksi mencurigakan<br>
+                            <br>Cek detail penolakan di halaman "Daftar Berkas"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <strong>Bagaimana cara membayar BPHTB?</strong>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none;">
+                        <p>Setelah SSPD diverifikasi, Anda akan mendapatkan Kode Billing. Gunakan kode tersebut untuk
+                            melakukan pembayaran melalui:<br>
+                            - Bank yang ditunjuk (BRI, BNI, Mandiri, dll)<br>
+                            - ATM<br>
+                            - Internet Banking<br>
+                            - Mobile Banking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Tutorials -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">🎥 Tutorial Video</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-2">
+                    <div class="card" style="text-align: center; padding: 1.5rem;">
+                        <div
+                            style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; margin-bottom: 1rem;">
+                            ▶️
+                        </div>
+                        <h4>Cara Input SSPD</h4>
+                        <p class="text-muted">Durasi: 5 menit</p>
+                        <button class="btn btn-primary" onclick="playVideo('input-sspd')">Tonton</button>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 1.5rem;">
+                        <div
+                            style="width: 100%; height: 150px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; margin-bottom: 1rem;">
+                            ▶️
+                        </div>
+                        <h4>Proses Verifikasi</h4>
+                        <p class="text-muted">Durasi: 4 menit</p>
+                        <button class="btn btn-primary" onclick="playVideo('verifikasi')">Tonton</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Support -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📞 Hubungi Kami</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-2">
+                    <div>
+                        <h4>Bappenda Kabupaten Seluma</h4>
+                        <p style="margin: 0.5rem 0;">
+                            Jl. Merdeka No. 1, Tais<br>
+                            Kabupaten Seluma, Bengkulu 38874</p>
+
+                        <p><strong>Telepon:</strong><br>
+                            (0251) 8321075</p>
+
+                        <p><strong>Email:</strong><br>
+                            bphtb@bappenda.kotabogor.go.id</p>
+                    </div>
+                    <div>
+                        <h4>Kirim Pesan</h4>
+                        <form onsubmit="sendSupportMessage(event)">
+                            <div class="form-group">
+                                <label class="form-label">Subjek</label>
+                                <input type="text" class="form-control" id="supportSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Pesan</label>
+                                <textarea class="form-control" id="supportMessage" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = 'index.html';
+        }
+
+        function showGuide(role) {
+            const guides = {
+                notaris: `
+                    PANDUAN NOTARIS
+                    
+                    1. INPUT SSPD BARU
+                       - Klik menu "Input SSPD Baru"
+                       - Isi data NOP (akan auto-fill dari database PBB)
+                       - Isi data Wajib Pajak
+                       - Pilih Jenis Transaksi
+                       - Masukkan Nilai Transaksi
+                       - Klik "Hitung BPHTB"
+                       - Review dan Submit
+                    
+                    2. TRACKING BERKAS
+                       - Klik menu "Daftar Berkas"
+                       - Gunakan filter status untuk melihat berkas tertentu
+                       - Klik detail untuk melihat progress
+                    
+                    3. PEMBAYARAN
+                       - Tunggu verifikasi selesai
+                       - Dapatkan Kode Billing
+                       - Bayar melalui bank/ATM
+                `,
+                verifikator: `
+                    PANDUAN VERIFIKATOR
+                    
+                    1. VERIFIKASI DOKUMEN
+                       - Cek daftar pending verifikasi di dashboard
+                       - Klik detail untuk review dokumen
+                       - Validasi kelengkapan data
+                       - Pilih "Terima" atau "Tolak"
+                    
+                    2. PENOLAKAN
+                       - Pilih alasan penolakan
+                       - Berikan catatan yang jelas
+                       - Notaris akan menerima notifikasi
+                    
+                    3. LAPORAN
+                       - Akses menu "Laporan"
+                       - Filter berdasarkan tanggal
+                       - Export untuk analisis
+                `,
+                surveyor: `
+                    PANDUAN SURVEYOR
+                    
+                    1. MENERIMA TUGAS SURVEY
+                       - Cek daftar "Perlu Survey" di dashboard
+                       - Klik detail untuk info lokasi
+                    
+                    2. MELAKUKAN SURVEY
+                       - Kunjungi lokasi
+                       - Ambil foto kondisi properti
+                       - Ukur luas tanah dan bangunan
+                       - Tentukan nilai pasar wajar
+                    
+                    3. BERITA ACARA
+                       - Isi form berita acara survey
+                       - Upload foto-foto
+                       - Submit hasil survey
+                `,
+                kabid: `
+                    PANDUAN KEPALA BIDANG
+                    
+                    1. DASHBOARD ANALYTICS
+                       - Lihat KPI real-time
+                       - Monitor realisasi penerimaan
+                       - Cek performa tim
+                    
+                    2. APPROVAL
+                       - Review transaksi nilai tinggi
+                       - Approve/reject submission
+                    
+                    3. LAPORAN
+                       - Generate laporan harian/bulanan
+                       - Export untuk presentasi
+                    
+                    4. PENGATURAN
+                       - Update NPOPTKP
+                       - Kelola user
+                       - Atur workflow rules
+                `
+            };
+
+            alert(guides[role]);
+        }
+
+        function toggleFaq(element) {
+            const answer = element.querySelector('.faq-answer');
+            const toggle = element.querySelector('.faq-toggle');
+
+            if (answer.style.display === 'none') {
+                answer.style.display = 'block';
+                toggle.textContent = '-';
+            } else {
+                answer.style.display = 'none';
+                toggle.textContent = '+';
+            }
+        }
+
+        function playVideo(videoId) {
+            alert(`Memutar video: ${videoId} (Simulasi - Video belum tersedia)`);
+        }
+
+        function sendSupportMessage(event) {
+            event.preventDefault();
+            const subject = document.getElementById('supportSubject').value;
+            const message = document.getElementById('supportMessage').value;
+
+            // Mock send
+            alert(`Pesan terkirim!\n\nSubjek: ${subject}\nPesan: ${message}\n\nTim support akan merespons dalam 1x24 jam.`);
+
+            document.getElementById('supportSubject').value = '';
+            document.getElementById('supportMessage').value = '';
+        }
+
+        function goToDashboard() {
+            const roleMap = {
+                'NOTARIS': 'notaris',
+                'VERIFIKATOR': 'verifikator',
+                'SURVEYOR': 'surveyor',
+                'KABID': 'kabid'
+            };
+            window.location.href = `${roleMap[user.role]}/dashboard.html`;
+        }
+    </script>
+
+    <style>
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            cursor: pointer;
+        }
+
+        .faq-item:hover {
+            background: var(--background-secondary);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .faq-answer {
+            padding-top: 1rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</body>
+
+</html>

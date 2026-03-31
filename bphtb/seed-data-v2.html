@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed Data V2 - Force Populate</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/storage.js"></script>
+</head>
+
+<body style="padding: 2rem; max-width: 800px; margin: 0 auto; font-family: sans-serif;">
+    <div class="card">
+        <div class="card-header">
+            <h3>🌱 Seed Data V2 (Force Populate)</h3>
+        </div>
+        <div class="card-body">
+            <p>Klik tombol di bawah untuk <strong>menghapus data lama</strong> dan <strong>mengisi ulang</strong> semua
+                data approval dengan lengkap.</p>
+
+            <div id="status" style="margin: 1rem 0; padding: 1rem; border-radius: 8px; display: none;"></div>
+
+            <button onclick="seedAllData()" class="btn btn-primary btn-lg" style="width: 100%;">
+                🔄 Reset & Isi Data Lengkap
+            </button>
+            <br><br>
+            <a href="index.html" class="btn btn-outline" style="width: 100%; text-align: center;">Kembali ke Login</a>
+        </div>
+    </div>
+
+    <script>
+        function seedAllData() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = '#dbeafe';
+            statusDiv.style.color = '#1e40af';
+            statusDiv.innerHTML = '⏳ Sedang memproses...';
+
+            try {
+                // 1. CLEAR OLD DATA
+                localStorage.clear();
+
+                // 2. PREPARE DATA
+                const now = new Date();
+                const oneDay = 24 * 60 * 60 * 1000;
+
+                // --- USERS ---
+                const users = [
+                    { id: 'usr_notaris_1', username: 'notaris', password: 'notaris123', name: 'Budi Santoso, S.H., M.Kn', role: 'NOTARIS' },
+                    { id: 'usr_verifikator_1', username: 'verifikator', password: 'verifikator123', name: 'Seto Maheral, SE, M.Si', role: 'VERIFIKATOR' },
+                    { id: 'usr_surveyor_1', username: 'surveyor', password: 'surveyor123', name: 'Ahmad Fauzi, ST', role: 'SURVEYOR' },
+                    { id: 'usr_kabid_1', username: 'kabid', password: 'kabid123', name: 'Parlyndungan Sianturi, SE, MH', role: 'KABID' },
+                    { id: 'usr_admin', username: 'admin', password: 'admin', name: 'Administrator IT', role: 'ADMIN' }
+                ];
+
+                // --- PBB OBJECTS ---
+                const pbbObjects = [
+                    { nop: '32.01.123.456.001-0', address: 'Jl. Raya Pajajaran No. 123', landArea: 100, buildingArea: 45, njop: 450000000 },
+                    { nop: '32.01.234.567.002-1', address: 'Jl. Merdeka No. 45', landArea: 150, buildingArea: 80, njop: 650000000 },
+                    { nop: '32.01.999.888.777-0', address: 'Kawasan Industri Sentul Kav. 5A', landArea: 5000, buildingArea: 2000, njop: 15000000000 }
+                ];
+
+                // --- SUBMISSIONS (SSPD) ---
+                const submissions = [
+                    // A. PENDING_KABID_APPROVAL (From Verifikator - BLUE ROWS)
+                    {
+                        id: 'sub_verif_01', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.234.567.002-1',
+                        taxpayerName: 'AGUS WIJAYA', taxpayerNIK: '3201125678900002',
+                        transactionType: 'JUAL_BELI', transactionValue: 650000000, bphtbAmount: 32500000, status: 'PENDING_KABID_APPROVAL',
+                        createdAt: new Date(now - 1 * oneDay).toISOString(), updatedAt: new Date(now - 1 * oneDay).toISOString(),
+                        activities: [{ timestamp: new Date(now - 1 * oneDay).toISOString(), status: 'PENDING_KABID_APPROVAL', notes: 'Validasi dokumen OK', user: 'Verifikator' }]
+                    },
+                    {
+                        id: 'sub_verif_02', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.123.456.001-0',
+                        taxpayerName: 'SITI RAHAYU', taxpayerNIK: '3201124567890001',
+                        transactionType: 'HIBAH', transactionValue: 450000000, bphtbAmount: 20000000, status: 'PENDING_KABID_APPROVAL',
+                        createdAt: new Date(now - 2 * oneDay).toISOString(), updatedAt: new Date(now - 2 * oneDay).toISOString(),
+                        activities: [{ timestamp: new Date(now - 2 * oneDay).toISOString(), status: 'PENDING_KABID_APPROVAL', notes: 'Lengkap', user: 'Verifikator' }]
+                    },
+
+                    // B. PENDING_KABID_APPROVAL (From Surveyor - YELLOW ROWS)
+                    {
+                        id: 'sub_srv_comp_01', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.999.888.777-0',
+                        taxpayerName: 'PT. MAJU JAYA', taxpayerNIK: '3201998877660001',
+                        transactionType: 'JUAL_BELI', transactionValue: 16000000000, bphtbAmount: 797500000, status: 'PENDING_KABID_APPROVAL',
+                        surveyData: {
+                            surveyorName: 'Ahmad Fauzi, ST', surveyedAt: new Date(now - 3 * oneDay).toISOString(),
+                            nilaiTransaksiReal: 16500000000, bphtbAmount: 822500000, notes: 'Lokasi strategis, nilai pasar lebih tinggi.'
+                        },
+                        createdAt: new Date(now - 5 * oneDay).toISOString(), updatedAt: new Date(now - 3 * oneDay).toISOString(),
+                        activities: [{ timestamp: new Date(now - 3 * oneDay).toISOString(), status: 'PENDING_KABID_APPROVAL', notes: 'Survey selesai', user: 'Surveyor' }]
+                    },
+                    {
+                        id: 'sub_srv_comp_02', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.789.789.789-3',
+                        taxpayerName: 'PT SELUMA JAYA', taxpayerNIK: '0201789789780003',
+                        transactionType: 'JUAL_BELI', transactionValue: 5000000000, bphtbAmount: 247500000, status: 'PENDING_KABID_APPROVAL',
+                        surveyData: {
+                            surveyorName: 'Ahmad Fauzi, ST', surveyedAt: new Date(now - 1 * oneDay).toISOString(),
+                            nilaiTransaksiReal: 5200000000, bphtbAmount: 257500000, notes: 'Sesuai data lapangan.'
+                        },
+                        createdAt: new Date(now - 4 * oneDay).toISOString(), updatedAt: new Date(now - 1 * oneDay).toISOString(),
+                        activities: [{ timestamp: new Date(now - 1 * oneDay).toISOString(), status: 'PENDING_KABID_APPROVAL', notes: 'Survey selesai', user: 'Surveyor' }]
+                    },
+
+                    // C. SURVEY_NEEDED (For Surveyor Task List)
+                    {
+                        id: 'sub_srv_needed_01', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.777.777.777-7',
+                        taxpayerName: 'H. MUHAMMAD RIZKI', taxpayerNIK: '3201777777770007',
+                        transactionType: 'JUAL_BELI', transactionValue: 2000000000, bphtbAmount: 97500000, status: 'SURVEY_NEEDED',
+                        createdAt: new Date(now - 1 * oneDay).toISOString(), updatedAt: new Date(now - 1 * oneDay).toISOString()
+                    },
+
+                    // D. PENGAJUAN KERINGANAN (Pending Verifikator)
+                    {
+                        id: 'sub_keringanan_01', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.555.555.555-5',
+                        taxpayerName: 'AHMAD SUBARJO', taxpayerNIK: '3201555555550005',
+                        transactionType: 'WARIS', transactionValue: 800000000, bphtbAmount: 25000000, status: 'PENDING',
+                        isKeringanan: true, keringananDocUrl: '#', notes: 'Mohon keringanan karena objek warisan keluarga tidak mampu',
+                        createdAt: new Date(now - 1 * oneDay).toISOString(), updatedAt: new Date(now - 1 * oneDay).toISOString()
+                    },
+
+                    // E. PENGAJUAN PEMBATALAN (Pending Verifikator)
+                    {
+                        id: 'sub_batal_01', notarisId: 'usr_notaris_1', notarisName: 'Budi Santoso, S.H.', nop: '32.01.444.444.444-4',
+                        taxpayerName: 'PT. LESTARI ALAM', taxpayerNIK: '3201444444440004',
+                        transactionType: 'JUAL_BELI', transactionValue: 1200000000, bphtbAmount: 57000000, status: 'PEMBATALAN_PENDING',
+                        pembatalanReason: 'Transaksi batal secara hukum ganti rugi', pembatalanDocUrl: '#',
+                        createdAt: new Date(now - 5 * oneDay).toISOString(), updatedAt: new Date(now - 1 * oneDay).toISOString()
+                    }
+                ];
+
+                // --- NOTARY REGISTRATIONS (For Kabid Approval) ---
+                const registrations = [
+                    {
+                        id: 'reg_001', username: 'dewi_notaris', fullName: 'Dewi Sartika, S.H., M.Kn',
+                        email: 'dewi@example.com', phone: '081234567890', nik: '3201123456780005',
+                        status: 'PENDING_APPROVAL', submittedAt: new Date(now - 2 * oneDay).toISOString(),
+                        officeName: 'Kantor Notaris Dewi Sartika'
+                    },
+                    {
+                        id: 'reg_002', username: 'hendra_notaris', fullName: 'Hendra Gunawan, S.H.',
+                        email: 'hendra@example.com', phone: '081987654321', nik: '3201987654320001',
+                        status: 'PENDING_APPROVAL', submittedAt: new Date(now - 1 * oneDay).toISOString(),
+                        officeName: 'Kantor Notaris Hendra Gunawan'
+                    },
+                    {
+                        id: 'reg_003', username: 'siti_rejected', fullName: 'Siti Aminah, S.H.',
+                        email: 'siti@example.com', phone: '081223344556', nik: '3201234567890009',
+                        status: 'REJECTED', submittedAt: new Date(now - 5 * oneDay).toISOString(),
+                        reviewedBy: 'Parlyndungan Sianturi', reviewNotes: 'Dokumen SK buram'
+                    }
+                ];
+
+                // --- NPOPTKP SETTINGS ---
+                const npoptkpData = [
+                    { id: 'npoptkp_1', category: 'UMUM', value: 60000000, isActive: true },
+                    { id: 'npoptkp_2', category: 'WARIS / HIBAH WASIAT', value: 300000000, isActive: true }
+                ];
+
+                // --- JENIS PEROLEHAN ---
+                const jenisPerolehan = [
+                    { id: 'jp_1', name: 'Jual Beli', isActive: true },
+                    { id: 'jp_2', name: 'Hibah', isActive: true },
+                    { id: 'jp_3', name: 'Waris', isActive: true },
+                    { id: 'jp_4', name: 'Tukar Menukar', isActive: true },
+                    { id: 'jp_5', name: 'Lelang', isActive: true },
+                    { id: 'jp_6', name: 'Hibah Wasiat', isActive: true }
+                ];
+
+                // --- SYSTEM CONFIG ---
+                const systemConfig = {
+                    instansiName: 'Badan Pendapatan Daerah',
+                    pemerintahName: 'Pemerintah Kabupaten Demi',
+                    dendaPersen: 2.0,
+                    batasBayarHari: 30,
+                    kepalaDinasName: 'Dr. Ir. Susanto, M.Si',
+                    kepalaDinasNIP: '19700101 199503 1 001'
+                };
+
+                // 3. SAVE TO STORAGE
+                localStorage.setItem('bphtb_users', JSON.stringify(users));
+                localStorage.setItem('bphtb_pbb_objects', JSON.stringify(pbbObjects));
+                localStorage.setItem('bphtb_submissions', JSON.stringify(submissions));
+                localStorage.setItem('notaris_registrations', JSON.stringify(registrations));
+                localStorage.setItem('bphtb_npoptkp', JSON.stringify(npoptkpData));
+                localStorage.setItem(STORAGE_KEYS.JENIS_PEROLEHAN, JSON.stringify(jenisPerolehan));
+                localStorage.setItem(STORAGE_KEYS.SYSTEM_CONFIG, JSON.stringify(systemConfig));
+
+                statusDiv.innerHTML = '✅ <strong>SUKSES!</strong> Data berhasil direset dan diisi lengkap.';
+                statusDiv.style.background = '#dcfce7';
+                statusDiv.style.color = '#166534';
+
+                setTimeout(() => {
+                    alert('Data berhasil di-generate! Silakan login ulang.');
+                    window.location.href = 'index.html';
+                }, 1000);
+
+            } catch (e) {
+                console.error(e);
+                statusDiv.innerHTML = '❌ <strong>ERROR:</strong> ' + e.message;
+                statusDiv.style.background = '#fee2e2';
+                statusDiv.style.color = '#991b1b';
+            }
+        }
+
+        // Auto run if param set (optional)
+        if (window.location.search.includes('autorun=true')) {
+            seedAllData();
+        }
+    </script>
+</body>
+
+</html>

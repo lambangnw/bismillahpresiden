@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Berhasil - e-BPHTB</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body
+    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div
+        style="max-width: 600px; margin: 2rem; background: white; border-radius: 16px; padding: 3rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+        <!-- Success Icon -->
+        <div
+            style="width: 100px; height: 100px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 50%; margin: 0 auto 2rem auto; display: flex; align-items: center; justify-content: center; font-size: 3rem; animation: scaleIn 0.5s ease-out;">
+            ✅
+        </div>
+
+        <h1 style="margin: 0 0 1rem 0; font-size: 2rem; color: #0f172a;">Pembayaran Berhasil!</h1>
+        <p style="margin: 0 0 2rem 0; color: #64748b; font-size: 1.125rem;">BPHTB Anda telah lunas</p>
+
+        <!-- Payment Details -->
+        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; text-align: left;">
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0;">
+                <span style="color: #64748b;">Nomor Transaksi</span>
+                <strong id="transactionId">-</strong>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0;">
+                <span style="color: #64748b;">Tanggal Pembayaran</span>
+                <strong id="paymentDate">-</strong>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0;">
+                <span style="color: #64748b;">Wajib Pajak</span>
+                <strong id="taxpayerName">-</strong>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0;">
+                <span style="color: #64748b;">NOP</span>
+                <strong id="nop">-</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span style="color: #64748b;">Jumlah Dibayar</span>
+                <strong id="amount" style="color: #10b981; font-size: 1.25rem;">-</strong>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div style="display: grid; gap: 1rem;">
+            <button class="btn btn-primary" onclick="downloadReceipt()" style="width: 100%;">⬇️ Download Bukti
+                Bayar</button>
+            <button class="btn btn-outline" onclick="backToDashboard()" style="width: 100%;">← Kembali ke
+                Dashboard</button>
+        </div>
+
+        <!-- Info -->
+        <p style="margin-top: 2rem; font-size: 0.875rem; color: #64748b;">
+            Bukti pembayaran telah dikirim ke email Anda.<br>
+            Simpan bukti pembayaran untuk keperluan administrasi.
+        </p>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const submissionId = urlParams.get('id');
+
+        if (!submissionId) {
+            alert('ID pembayaran tidak valid!');
+            window.location.href = 'list-sspd.html';
+        }
+
+        const submission = getSubmissionById(submissionId);
+        if (!submission) {
+            alert('Data tidak ditemukan!');
+            window.location.href = 'list-sspd.html';
+        }
+
+        // Load data
+        document.getElementById('transactionId').textContent = submission.id;
+        document.getElementById('paymentDate').textContent = formatDate(submission.paidAt || new Date().toISOString());
+        document.getElementById('taxpayerName').textContent = submission.taxpayerName;
+        document.getElementById('nop').textContent = submission.nop;
+        document.getElementById('amount').textContent = formatCurrency(submission.bphtbAmount);
+
+        function downloadReceipt() {
+            alert('Download Bukti Bayar (simulasi - file PDF akan di-download)');
+        }
+
+        function backToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+
+        // Confetti animation (simple)
+        setTimeout(() => {
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        }, 500);
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.background = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'][Math.floor(Math.random() * 4)];
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-10px';
+            confetti.style.borderRadius = '50%';
+            confetti.style.opacity = '0.7';
+            confetti.style.zIndex = '9999';
+            document.body.appendChild(confetti);
+
+            const fall = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.7 },
+                { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 2000 + 2000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+
+            fall.onfinish = () => confetti.remove();
+        }
+    </script>
+
+    <style>
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</body>
+
+</html>

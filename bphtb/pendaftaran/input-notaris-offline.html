@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Notaris Offline - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-building text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Front Office</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Layanan Loket</p>
+                </div>
+                <a href="input-sspd-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-circle-plus w-5 text-center"></i>
+                    <span class="font-medium">Pendaftaran BPHTB</span>
+                </a>
+                <a href="input-notaris-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-plus w-5 text-center"></i>
+                    <span class="font-medium">Registrasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Master Data</p>
+                </div>
+                <a href="penerimaan-berkas.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span class="font-medium">Data Wajib Pajak</span>
+                </a>
+                <a href="master-nop.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+                    <span class="font-medium">Data NOP</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Administrasi</p>
+                </div>
+                <a href="approval-notaris.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Laporan</p>
+                </div>
+                <a href="laporan-harian.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
+                    <span class="font-medium">Laporan Harian</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Registrasi Notaris Offline</h1>
+                        <p class="text-sm text-gray-500">Input data pendaftaran akun baru (Walk-in)</p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <div class="max-w-4xl mx-auto">
+                 <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+                    <div class="bg-gray-50/50 px-8 py-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h2 class="font-black text-xl text-gray-900 uppercase tracking-tight">Formulir Akun Notaris</h2>
+                            <p class="text-xs text-gray-500 font-medium">Lengkapi data identitas dan kantor notaris/PPAT</p>
+                        </div>
+                        <i class="fa-solid fa-user-plus text-3xl text-indigo-200"></i>
+                    </div>
+
+                    <form id="regForm" class="p-8 space-y-8">
+                        <!-- Identitas -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Data Identitas</p>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Nama Lengkap & Gelar</label>
+                                <input type="text" id="fullName" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="Contoh: Ahmad Subardjo, S.H., M.Kn.">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">NIK</label>
+                                <input type="text" id="nik" required maxlength="16"
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="16 digit NIK">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Email</label>
+                                <input type="email" id="email" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="email@notaris.id">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">No. HP / WhatsApp</label>
+                                <input type="text" id="phone" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="0812...">
+                            </div>
+                        </div>
+
+                        <!-- Kantor -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-gray-100">
+                             <div class="md:col-span-2">
+                                <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Data Kantor & Legalitas</p>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Nama Kantor</label>
+                                <input type="text" id="officeName" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="Nama Kantor Notaris/PPAT">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">NPWP Kantor</label>
+                                <input type="text" id="npwp" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="00.000.000.0-000.000">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">No. SK Pengangkatan</label>
+                                <input type="text" id="skNumber" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900"
+                                    placeholder="Nomor SK resmi">
+                            </div>
+                             <div>
+                                <label class="block text-[10px] font-black text-gray-400 uppercase mb-2">Username (Untuk Login)</label>
+                                <input type="text" id="username" required
+                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all font-bold text-gray-900 font-mono"
+                                    placeholder="notaris_pilihan">
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-gray-100 flex gap-4">
+                             <button type="button" onclick="history.back()"
+                                class="px-8 py-4 border border-gray-200 text-gray-500 rounded-2xl font-black transition-all hover:bg-gray-50 uppercase tracking-widest text-xs">
+                                Batal
+                            </button>
+                            <button type="submit"
+                                class="flex-1 py-4 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-700 font-black shadow-xl shadow-indigo-200 transition-all uppercase tracking-widest text-xs">
+                                Kirim ke Kabid untuk Penetapan
+                            </button>
+                        </div>
+                    </form>
+                 </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'PENDAFTARAN') {
+            window.location.href = '../index.html';
+        }
+
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!confirm('Simpan registrasi offline ini dan kirim ke Kabid?')) return;
+
+            const registration = {
+                id: 'REG-OFF-' + Date.now(),
+                fullName: document.getElementById('fullName').value,
+                nik: document.getElementById('nik').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                officeName: document.getElementById('officeName').value,
+                npwp: document.getElementById('npwp').value,
+                skNumber: document.getElementById('skNumber').value,
+                username: document.getElementById('username').value,
+                password: 'password123', // Default for offline
+                status: 'PENDING_KABID', // Straight to Kabid
+                submittedAt: new Date().toISOString(),
+                isOffline: true,
+                recordedBy: user.name
+            };
+
+            const registrations = JSON.parse(localStorage.getItem('notaris_registrations') || '[]');
+            registrations.push(registration);
+            localStorage.setItem('notaris_registrations', JSON.stringify(registrations));
+
+            showNotification('✅ Registrasi offline berhasil disimpan');
+            setTimeout(() => {
+                window.location.href = 'approval-notaris.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

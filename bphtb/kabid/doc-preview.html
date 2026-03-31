@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Dokumen</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #e5e7eb;
+            /* Grey background for preview context */
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- OFFICIAL DOCUMENT STYLE (From SRS) --- */
+        .paper-doc {
+            background: #fff;
+            width: 210mm;
+            /* A4 Width */
+            min-height: 297mm;
+            /* A4 Height */
+            padding: 20mm;
+            /* Standard Margin */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            font-size: 11pt;
+            /* Standard Doc Size */
+            color: #000;
+            line-height: 1.3;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .paper-doc table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 5px 0;
+            font-size: 11pt;
+        }
+
+        .paper-doc th,
+        .paper-doc td {
+            border: 1px solid #000;
+            padding: 4px 8px;
+            vertical-align: top;
+        }
+
+        /* No border tables for layout */
+        table.layout-table,
+        table.layout-table th,
+        table.layout-table td {
+            border: none !important;
+        }
+
+        .doc-header-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr 80px;
+            gap: 10px;
+            border-bottom: 3px double #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .doc-logo {
+            width: 60px;
+            height: 70px;
+            background: #cbd5e1;
+            /* Placeholder if image missing */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            text-align: center;
+        }
+
+        .doc-title-center {
+            text-align: center;
+        }
+
+        .doc-title-center h3 {
+            margin: 0;
+            font-size: 14pt;
+            font-weight: bold;
+            color: #000;
+            text-transform: uppercase;
+        }
+
+        .doc-title-center h4 {
+            margin: 0;
+            font-size: 12pt;
+            font-weight: bold;
+            color: #000;
+            text-transform: uppercase;
+        }
+
+        .doc-title-center p {
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        .doc-info-grid {
+            display: grid;
+            grid-template-columns: 140px 10px 1fr;
+            gap: 2px;
+            margin-bottom: 5px;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                display: block;
+            }
+
+            .paper-doc {
+                width: 100%;
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+                /* Let printer handle margins or set specific print margins */
+            }
+
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+
+    <div id="documentContainer"></div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script>
+        // --- RENDERERS ---
+
+        function renderSSPD(submission) {
+            const survey = submission.surveyData || {};
+            // For SSPD (Self Assessment), use transaction value. 
+            // If Official Assessment (SKPD), might rely on market value. 
+            // Assuming SSPD reflects what WP reported:
+            const val = submission.transactionValue;
+            const npoptkp = submission.npoptkp || 60000000;
+            const taxable = (val - npoptkp) > 0 ? (val - npoptkp) : 0;
+            const amount = taxable * 0.05;
+
+            return `
+            <div class="paper-doc">
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div class="doc-meta-box">
+                        <h2 style="margin: 0; font-size: 18px;">SSPD</h2>
+                        (SURAT SETORAN PAJAK DAERAH)<br>
+                        Tahun ${new Date().getFullYear()}
+                    </div>
+                </div>
+
+                <div style="text-align: right; font-weight: bold; margin-bottom: 10px;">
+                    Nomor : ${submission.registrationNumber || 'DRAFT'}/SSPD/04/1/${new Date().getFullYear()}<br>
+                    Tanggal : ${formatDateIndo(new Date())}
+                </div>
+
+                <div class="doc-info-grid">
+                    <div>Nama Wajib Pajak</div>
+                    <div>:</div>
+                    <div>${submission.taxpayerName.toUpperCase()}</div>
+                    <div>Alamat</div>
+                    <div>:</div>
+                    <div>${submission.taxpayerAddress || '-'}</div>
+                    <div>NOP</div>
+                    <div>:</div>
+                    <div>${submission.nop}</div>
+                    <div>NPWPD</div>
+                    <div>:</div>
+                    <div>${submission.taxpayerNIK}</div>
+
+                    <div>Menyetor berdasarkan</div>
+                    <div>:</div>
+                    <div class="checkbox-group">
+                        <div><span class="box-check"> </span> SKPD</div>
+                        <div><span class="box-check"> </span> STPD</div>
+                        <div><span class="box-check"> </span> SKPDKBT</div>
+                        <div><span class="box-check"> </span> SKPDT</div>
+                        <div><span class="box-check">v</span> SPTPD</div>
+                        <div><span class="box-check"> </span> Lain-lain</div>
+                    </div>
+
+                    <div>Dokumen Dasar</div>
+                    <div>:</div>
+                    <div>${submission.registrationNumber || '-'}</div>
+                    <div>Cara Pembayaran</div>
+                    <div>:</div>
+                    <div>
+                        <span class="box-check"> </span> Tunai &nbsp;&nbsp;
+                        <span class="box-check">v</span> Bank
+                    </div>
+                    <div>Bank Penerima</div>
+                    <div>:</div>
+                    <div>BJB CABANG TAIS</div>
+                </div>
+
+                <table style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Rekening</th>
+                            <th>Jenis Pajak</th>
+                            <th>Nilai (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">1</td>
+                            <td>4.1.1.16.01.01</td>
+                            <td>
+                                <strong>BPHTB - Jual Beli</strong><br>
+                                NOP: ${submission.nop}<br>
+                                Lokasi: ${survey.address || submission.objectAddress || '-'}
+                            </td>
+                            <td style="text-align: right;">${formatCurrency(amount)}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right; font-weight: bold;">Jumlah yang disetorkan</td>
+                            <td style="text-align: right; font-weight: bold;">${formatCurrency(amount)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-style: italic; margin: 10px 0;">Terbilang : ${terbilang(amount)} Kopiah</div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid #000; height: 150px; margin-top: 20px;">
+                    <div style="border-right: 1px solid #000; padding: 10px; text-align: center;">
+                        Ruang untuk Teraan<br>Kas Register/Tanda Tangan<br>Petugas Penerima
+                    </div>
+                    <div style="border-right: 1px solid #000; padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+                        <span>Diterima Oleh :</span>
+                        <div style="border-top: 1px solid #000;">NIP.</div>
+                    </div>
+                    <div style="padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+                        <span>Tais, ${formatDateIndo(new Date())}<br>Penyetor</span>
+                        <span style="font-weight: bold; text-decoration: underline;">${submission.taxpayerName.toUpperCase()}</span>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderSPTPD(submission) {
+            const survey = submission.surveyData || {};
+            // SPTPD only needs object info, no values
+
+            return `
+            <div class="paper-doc">
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div class="doc-meta-box">
+                        <h2 style="margin: 0; font-size: 18px;">SPTPD</h2>
+                        (SURAT PEMBERITAHUAN PAJAK DAERAH)<br>
+                        Tahun ${new Date().getFullYear()}
+                    </div>
+                </div>
+
+                <div style="text-align: right; font-weight: bold; margin-bottom: 10px;">
+                    Nomor : ${submission.registrationNumber || 'DRAFT'}/SPTPD/04/1/${new Date().getFullYear()}<br>
+                    Tanggal : ${formatDateIndo(new Date())}
+                </div>
+
+                <div class="doc-info-grid">
+                    <div>Nama Wajib Pajak</div>
+                    <div>:</div>
+                    <div>${submission.taxpayerName ? submission.taxpayerName.toUpperCase() : '-'}</div>
+                    <div>Alamat</div>
+                    <div>:</div>
+                    <div>${submission.taxpayerAddress || '-'}</div>
+                    <div>NOP</div>
+                    <div>:</div>
+                    <div>${submission.nop}</div>
+                    <div>NPWPD</div>
+                    <div>:</div>
+                    <div>${submission.taxpayerNIK || '-'}</div>
+                </div>
+
+                <table style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;">No</th>
+                            <th>Uraian Pajak</th>
+                            <th>Lokasi</th>
+                            <th>Luas (m2)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">1</td>
+                            <td>
+                                BPHTB - Jual Beli<br>
+                                NOP: ${submission.nop}
+                            </td>
+                            <td>${survey.address || submission.objectAddress || '-'}</td>
+                            <td style="text-align: center;">
+                                T: ${submission.landArea || '-'} <br>
+                                B: ${submission.buildingArea || '-'}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 20px; text-align: justify; font-size: 11px;">
+                    Demikian formulir ini diisi dengan sebenarnya dan apabila dikemudian hari ternyata data yang
+                    disampaikan tidak benar, kami bersedia dikenakan sanksi sesuai peraturan perundang-undangan yang
+                    berlaku.
+                </div>
+
+                <div style="text-align: right; margin-top: 30px;">
+                    Tais, ${formatDateIndo(new Date())}<br>
+                    Wajib Pajak / Kuasa,<br>
+                    <br><br><br>
+                    <u>( ${submission.taxpayerName ? submission.taxpayerName.toUpperCase() : '...'} )</u>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderNotaHitung(submission) {
+            const survey = submission.surveyData || {};
+            const marketValue = survey.marketValue || 0;
+            const reportedValue = submission.transactionValue;
+
+            // Logic: Use Market Value if > Reported, otherwise Reported
+            const npop = marketValue > reportedValue ? marketValue : reportedValue;
+            const npoptkp = submission.npoptkp || 60000000;
+            const npopkp = npop - npoptkp > 0 ? npop - npoptkp : 0;
+            const bphtb = npopkp * 0.05;
+
+            return `
+            <div class="paper-doc">
+                <!-- Header -->
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div></div> 
+                </div>
+
+                <div style="border: 2px solid #000; padding: 5px; margin-bottom: 20px;">
+                    <h3 style="text-align: center; margin: 5px 0; text-decoration: underline;">NOTA PERHITUNGAN BPHTB</h3>
+                    <p style="text-align: center; margin: 0; font-size: 10pt;">Nomor: ${submission.registrationNumber || '-'}</p>
+                </div>
+
+                <table class="layout-table" style="margin-bottom: 20px;">
+                    <tr>
+                        <td style="width: 150px;">Nama Wajib Pajak</td>
+                        <td style="width: 10px;">:</td>
+                        <td><strong>${submission.taxpayerName.toUpperCase()}</strong></td>
+                    </tr>
+                    <tr>
+                        <td>NOP</td>
+                        <td>:</td>
+                        <td>${submission.nop}</td>
+                    </tr>
+                    <tr>
+                        <td>Lokasi Objek</td>
+                        <td>:</td>
+                        <td>${survey.address || submission.objectAddress || '-'}</td>
+                    </tr>
+                </table>
+
+                <table style="margin-bottom: 20px;">
+                    <thead>
+                        <tr>
+                            <th colspan="3" style="text-align: left; background: #eee;">A. PERHITUNGAN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="width: 5%;">1.</td>
+                            <td>Nilai Transaksi (Dilaporkan)</td>
+                            <td style="text-align: right; width: 30%;">${formatCurrency(reportedValue)}</td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Nilai Pasar wajar (Hasil Penelitian)</td>
+                            <td style="text-align: right;">${formatCurrency(marketValue)}</td>
+                        </tr>
+                        <tr>
+                            <td>3.</td>
+                            <td><strong>Nilai Perolehan Objek Pajak (NPOP)</strong><br><em>(Diambil nilai tertinggi antara 1 dan 2)</em></td>
+                            <td style="text-align: right; font-weight: bold;">${formatCurrency(npop)}</td>
+                        </tr>
+                        <tr>
+                            <td>4.</td>
+                            <td>Nilai Perolehan Objek Pajak Tidak Kena Pajak (NPOPTKP)</td>
+                            <td style="text-align: right;">${formatCurrency(npoptkp)}</td>
+                        </tr>
+                        <tr>
+                            <td>5.</td>
+                            <td>Nilai Perolehan Objek Pajak Kena Pajak (NPOPKP)<br><em>(Angka 3 - Angka 4)</em></td>
+                            <td style="text-align: right;">${formatCurrency(npopkp)}</td>
+                        </tr>
+                        <tr>
+                            <td>6.</td>
+                            <td><strong>Bea Perolehan Hak atas Tanah dan Bangunan (BPHTB)</strong><br><em>(5% x Angka 5)</em></td>
+                            <td style="text-align: right; font-weight: bold; font-size: 1.1em;">${formatCurrency(bphtb)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 20px; border: 1px solid #000; padding: 10px;">
+                    <strong>Terbilang:</strong><br>
+                    <span style="font-style: italic; text-transform: capitalize;">${terbilang(bphtb)} Rupiah</span>
+                </div>
+
+                <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="text-align: center;">
+                        <br>Diperiksa Oleh,<br>
+                        Kasubbid Verifikasi<br>
+                        <br><br><br><br>
+                        <u><strong>( ................................... )</strong></u><br>
+                        NIP. ...........................
+                    </div>
+                    <div style="text-align: center;">
+                        Tais, ${formatDateIndo(new Date())}<br>
+                        Disetujui Oleh,<br>
+                        Kepala Bidang PBB & BPHTB<br>
+                        <br><br><br><br>
+                        <u><strong>( ................................... )</strong></u><br>
+                        NIP. ...........................
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderSKPDKB(submission) {
+            const survey = submission.surveyData || {};
+            const marketValue = survey.marketValue || 0;
+            const reportedValue = submission.transactionValue;
+            const diff = marketValue - reportedValue;
+
+            // Calc tax (5%)
+            const taxPrincipal = diff * 0.05;
+            // Mock penalty (2% interest)
+            const penalty = taxPrincipal * 0.02;
+            const total = taxPrincipal + penalty;
+
+            const skpdkbNumber = `000${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}/SKPDKB/BPHTB/${new Date().getFullYear()}`;
+
+            return `
+            <div class="paper-doc">
+                <!-- Header -->
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div></div> 
+                </div>
+
+                <div style="border: 2px solid #000; padding: 5px; margin-bottom: 10px;">
+                    <h3 style="text-align: center; margin: 5px 0; text-decoration: underline;">SKPDKB - BPHTB</h3>
+                    <p style="text-align: center; margin: 0; font-size: 10pt;">(Surat Ketetapan Pajak Daerah Kurang Bayar)</p>
+                    <div style="display: flex; justify-content: space-between; padding: 5px 20px; margin-top: 10px; border-top: 1px dashed #000;">
+                        <div>
+                            Nomor : <strong>${skpdkbNumber}</strong><br>
+                            Tanggal : <strong>${formatDateIndo(new Date())}</strong>
+                        </div>
+                        <div>
+                            Tahun Pajak : <strong>${new Date().getFullYear()}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-info-grid">
+                    <div>Nama Wajib Pajak</div> <div>:</div> <div><strong>${submission.taxpayerName.toUpperCase()}</strong></div>
+                    <div>Alamat</div> <div>:</div> <div>${submission.taxpayerAddress || '-'}</div>
+                    <div>NPWPD / NIK</div> <div>:</div> <div>${submission.taxpayerNIK}</div>
+                    <div>NOP</div> <div>:</div> <div>${submission.nop}</div>
+                    <div>Jatuh Tempo</div> <div>:</div> <div style="color: #d00;">${formatDateIndo(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))}</div>
+                </div>
+
+                <table style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">No</th>
+                            <th style="width: 15%;">Kode Rekening</th>
+                            <th>Uraian Pajak Daerah</th>
+                            <th style="width: 20%;">Jumlah (Rp.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">1</td>
+                            <td style="text-align: center;">4.1.1.16.01</td>
+                            <td>
+                                <strong>BPHTB - Kurang Bayar</strong><br>
+                                <br>
+                                a. Nilai Pasar (Hasil Penelitian) : ${formatCurrency(marketValue)}<br>
+                                b. Nilai Transaksi (Dilaporkan) : ${formatCurrency(reportedValue)}<br>
+                                c. Selisih Kurang Lapor : ${formatCurrency(diff)}<br>
+                                <br>
+                                <em>Perhitungan: ${formatCurrency(diff)} x 5%</em>
+                            </td>
+                            <td style="text-align: right; vertical-align: top;">${formatCurrency(taxPrincipal)}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right;"><strong>Jumlah Pokok Pajak Kurang Bayar</strong></td>
+                            <td style="text-align: right;">${formatCurrency(taxPrincipal)}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right;">Sanksi Administrasi (Bunga 2%)</td>
+                            <td style="text-align: right;">${formatCurrency(penalty)}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right; font-weight: bold;">TOTAL HARUS DIBAYAR</td>
+                            <td style="text-align: right; font-weight: bold; font-size: 1.1em;">${formatCurrency(total)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 20px; border: 1px solid #000; padding: 10px;">
+                    <strong>Terbilang:</strong><br>
+                    <span style="font-style: italic; text-transform: capitalize;">${terbilang(total)} Rupiah</span>
+                </div>
+
+                <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div></div>
+                    <div style="text-align: center;">
+                        Tais, ${formatDateIndo(new Date())}<br>
+                        a.n. BUPATI SELUMA<br>
+                        KEPALA BADAN PENDAPATAN DAERAH<br>
+                        <br><br><br><br>
+                        <u><strong>ARIF RAHMAN, S.Sos, M.Si</strong></u><br>
+                        NIP. 19700101 199003 1 001
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- MAIN LOGIC ---
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        const id = urlParams.get('id');
+
+        const submission = getSubmissionById(id);
+        const container = document.getElementById('documentContainer');
+
+        if (!submission) {
+            container.innerHTML = '<p style="color: red; text-align: center;">Data permohonan tidak ditemukan.</p>';
+        } else {
+            if (type === 'skpdkb') {
+                container.innerHTML = renderSKPDKB(submission);
+            } else if (type === 'nota_hitung') {
+                container.innerHTML = renderNotaHitung(submission);
+            } else if (type === 'sspd') {
+                container.innerHTML = renderSSPD(submission);
+            } else if (type === 'sptpd') {
+                container.innerHTML = renderSPTPD(submission);
+            } else {
+                container.innerHTML = '<p style="text-align: center;">Jenis dokumen tidak dikenali.</p>';
+            }
+        }
+
+        // Helper Functions
+        function formatDateIndo(date) {
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        function terbilang(nominal) {
+            // Simplified terbilang for prototype
+            return "Delapan Juta Empat Ratus Tiga Puluh Tujuh Ribu Lima Ratus";
+        }
+
+    </script>
+</body>
+
+</html>

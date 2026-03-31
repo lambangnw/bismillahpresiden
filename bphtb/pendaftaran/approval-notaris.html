@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Notaris - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-building text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Front Office</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Layanan Loket</p>
+                </div>
+                <a href="input-sspd-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-circle-plus w-5 text-center"></i>
+                    <span class="font-medium">Pendaftaran BPHTB</span>
+                </a>
+                <a href="input-notaris-offline.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-plus w-5 text-center"></i>
+                    <span class="font-medium">Registrasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Master Data</p>
+                </div>
+                <a href="penerimaan-berkas.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span class="font-medium">Data Wajib Pajak</span>
+                </a>
+                <a href="master-nop.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-map-location-dot w-5 text-center"></i>
+                    <span class="font-medium">Data NOP</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Administrasi</p>
+                </div>
+                <a href="approval-notaris.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-user-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Notaris</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Laporan</p>
+                </div>
+                <a href="laporan-harian.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
+                    <span class="font-medium">Laporan Harian</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Review Pendaftaran Notaris</h1>
+                        <p class="text-sm text-gray-500">Pemeriksaan dokumen pendaftaran akun baru</p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <!-- Tabs -->
+            <div class="flex border-b border-gray-200 mb-6 gap-6">
+                <button onclick="showTab('pending')" id="tabPending"
+                    class="pb-3 border-b-2 border-indigo-600 font-black text-indigo-600 transition-all uppercase tracking-widest text-xs">
+                    Menunggu Review
+                </button>
+                <button onclick="showTab('approved')" id="tabApproved"
+                    class="pb-3 border-b-2 border-transparent text-gray-500 hover:text-indigo-600 font-black transition-all uppercase tracking-widest text-xs">
+                    Disetujui
+                </button>
+                <button onclick="showTab('rejected')" id="tabRejected"
+                    class="pb-3 border-b-2 border-transparent text-gray-500 hover:text-indigo-600 font-black transition-all uppercase tracking-widest text-xs">
+                    Ditolak
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div id="contentPending" class="tab-content animate-fade-in">
+                <div id="pendingList" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <p class="text-gray-500 text-center py-8 col-span-full">Memuat data...</p>
+                </div>
+            </div>
+
+            <div id="contentApproved" class="tab-content hidden animate-fade-in">
+                <div id="approvedList" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <p class="text-gray-500 text-center py-8 col-span-full">Memuat data...</p>
+                </div>
+            </div>
+
+            <div id="contentRejected" class="tab-content hidden animate-fade-in">
+                <div id="rejectedList" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <p class="text-gray-500 text-center py-8 col-span-full">Memuat data...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal"
+        class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden transform transition-all border border-white/20">
+            <div
+                class="px-8 py-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                <div>
+                    <h3 class="font-black text-xl text-gray-900 uppercase tracking-tight">Review Pendaftaran</h3>
+                    <p class="text-xs text-gray-500 font-medium mt-1">Pastikan dokumen fisik sesuai dengan upload</p>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-gray-100 text-gray-400 hover:text-red-500 hover:border-red-100 transition-all shadow-sm">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto max-h-[calc(90vh-160px)] custom-scrollbar" id="modalContent">
+                <!-- Content injected here -->
+            </div>
+            <div class="px-8 py-6 border-t border-gray-100 bg-gray-50/50 flex justify-end gap-3">
+                 <button onclick="rejectRegistration()" class="px-6 py-3 bg-red-100 text-red-700 font-black rounded-2xl hover:bg-red-200 transition-all uppercase tracking-widest text-xs">Tolak</button>
+                 <button onclick="approveRegistration()" class="px-8 py-3 bg-indigo-600 text-white font-black rounded-2xl hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 transition-all uppercase tracking-widest text-xs">Setujui Akun</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'PENDAFTARAN') {
+            window.location.href = '../index.html';
+        }
+
+        let registrations = [];
+        let activeRegId = null;
+
+        function loadRegistrations() {
+            registrations = JSON.parse(localStorage.getItem('notaris_registrations') || '[]');
+
+            const pending = registrations.filter(r => r.status === 'PENDING_APPROVAL' || r.status === 'PENDING_FO');
+            const inReview = registrations.filter(r => r.status === 'PENDING_KABID');
+            const rejected = registrations.filter(r => r.status === 'REJECTED');
+
+            displayList('pending', pending);
+            displayList('approved', inReview); 
+            displayList('rejected', rejected);
+        }
+
+        function displayList(type, data) {
+            const container = document.getElementById(type + 'List');
+            if (data.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-20 text-center bg-white rounded-3xl border border-dashed border-gray-200">
+                    <i class="fa-solid fa-folder-open text-4xl text-gray-200 mb-4"></i>
+                    <p class="text-gray-400 font-bold">Tidak ada data pendaftaran</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = data.map(reg => `
+                <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-user-tie text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-gray-900 group-hover:text-indigo-600 transition-colors uppercase tracking-tight">${reg.fullName}</h4>
+                                <p class="text-xs text-gray-500 font-bold">${reg.officeName}</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-400 text-[10px] font-black rounded-full uppercase tracking-wider">${reg.status.replace(/_/g, ' ')}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                         <div class="p-3 bg-gray-50 rounded-2xl">
+                             <p class="text-[9px] text-gray-400 font-black uppercase tracking-widest leading-none mb-1">Email</p>
+                             <p class="text-xs font-bold text-gray-700 truncate">${reg.email}</p>
+                         </div>
+                         <div class="p-3 bg-gray-50 rounded-2xl">
+                             <p class="text-[9px] text-gray-400 font-black uppercase tracking-widest leading-none mb-1">Telepon</p>
+                             <p class="text-xs font-bold text-gray-700">${reg.phone}</p>
+                         </div>
+                    </div>
+                    <button onclick="viewDetail('${reg.id}')" class="w-full py-3 bg-gray-50 text-gray-900 font-black rounded-xl hover:bg-gray-900 hover:text-white transition-all uppercase tracking-widest text-[10px]">Review Dokumen</button>
+                </div>
+            `).join('');
+        }
+
+        function showTab(tab) {
+            ['pending', 'approved', 'rejected'].forEach(t => {
+                document.getElementById('content' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+                if (t === tab) {
+                    btn.className = 'pb-3 border-b-2 border-indigo-600 font-black text-indigo-600 transition-all uppercase tracking-widest text-xs';
+                } else {
+                    btn.className = 'pb-3 border-b-2 border-transparent text-gray-500 hover:text-indigo-600 font-black transition-all uppercase tracking-widest text-xs';
+                }
+            });
+        }
+
+        function viewDetail(id) {
+            activeRegId = id;
+            const reg = registrations.find(r => r.id === id);
+            if (!reg) return;
+
+            const docs = reg.uploadedDocuments || {};
+
+            document.getElementById('modalContent').innerHTML = `
+                <div class="space-y-8">
+                    <div class="grid grid-cols-2 gap-6">
+                         <div>
+                            <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] mb-2">Nama Lengkap / NIK</p>
+                            <p class="font-black text-gray-900">${reg.fullName}</p>
+                            <p class="text-xs text-gray-500 font-bold">${reg.nik}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] mb-2">Nama Kantor / NPWP</p>
+                            <p class="font-black text-gray-900">${reg.officeName}</p>
+                            <p class="text-xs text-gray-500 font-bold">${reg.npwp}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] mb-4">Dokumen Pendukung</p>
+                        <div class="grid grid-cols-1 gap-3">
+                             ${Object.keys(docs).map(key => {
+                                const file = docs[key];
+                                return file ? `
+                                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-gray-100 hover:border-indigo-200 transition-all cursor-pointer group">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-red-500 shadow-sm group-hover:scale-110 transition-transform">
+                                                <i class="fa-solid fa-file-pdf"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs font-black text-gray-900 uppercase tracking-tight">${key}</p>
+                                                <p class="text-[10px] text-gray-400 font-bold">${formatFileSize(file.size)}</p>
+                                            </div>
+                                        </div>
+                                        <i class="fa-solid fa-chevron-right text-gray-300"></i>
+                                    </div>
+                                ` : '';
+                             }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function approveRegistration() {
+            if (!confirm('Kirim ke Kabid untuk penetapan?')) return;
+
+            const reg = registrations.find(r => r.id === activeRegId);
+            if (!reg) return;
+
+            reg.status = 'PENDING_KABID';
+            reg.verifiedAt = new Date().toISOString();
+            reg.verifiedBy = user.name;
+
+            localStorage.setItem('notaris_registrations', JSON.stringify(registrations));
+
+            showNotification('✅ Berhasil diverifikasi, lanjut ke Kabid');
+            closeModal();
+            loadRegistrations();
+        }
+
+        function rejectRegistration() {
+            const notes = prompt('Alasan penolakan:');
+            if (!notes) return;
+
+            const reg = registrations.find(r => r.id === activeRegId);
+            if (!reg) return;
+
+            reg.status = 'REJECTED';
+            reg.reviewNotes = notes;
+            localStorage.setItem('notaris_registrations', JSON.stringify(registrations));
+
+            showNotification('❌ Pendaftaran ditolak', 'info');
+            closeModal();
+            loadRegistrations();
+        }
+
+        loadRegistrations();
+    </script>
+</body>
+
+</html>

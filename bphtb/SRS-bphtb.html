@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRS - Modul BPHTB (User Flow & Features)</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-color: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 2rem;
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-bottom: 4rem;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--text-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
+        }
+
+        code {
+            background-color: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            color: #ef4444;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+            padding: 1rem 1.5rem;
+            background-color: #eff6ff;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        ul,
+        ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-draft {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-flow {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .mermaid {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        /* Mockup Styles */
+        .mockup-window {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .mockup-header {
+            background: #f8fafc;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+        }
+
+        .mockup-dot.red {
+            background-color: #ef4444;
+        }
+
+        .mockup-dot.yellow {
+            background-color: #f59e0b;
+        }
+
+        .mockup-dot.green {
+            background-color: #22c55e;
+        }
+
+        .mockup-body {
+            padding: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            box-sizing: border-box;
+        }
+
+        .form-section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 1.5rem 0 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.25rem;
+        }
+
+        /* Navbar Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+        }
+
+        .toc-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .toc-link {
+            display: inline-block;
+            padding: 0.5rem 0;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom-color: var(--primary-color);
+        }
+
+        @media (max-width: 640px) {
+
+            .container,
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- OFFICIAL DOCUMENT STYLE --- */
+        .paper-doc {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+            margin: 2rem auto;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12px;
+            color: #000;
+            line-height: 1.3;
+        }
+
+        .paper-doc table {
+            border: none;
+            width: 100%;
+            margin: 5px 0;
+            font-size: 12px;
+        }
+
+        .paper-doc th,
+        .paper-doc td {
+            border: none;
+            padding: 4px 8px;
+            background: transparent;
+        }
+
+        .doc-header-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr 80px;
+            gap: 10px;
+            border-bottom: 3px double #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .doc-logo {
+            width: 60px;
+            height: 70px;
+            background: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            text-align: center;
+        }
+
+        .doc-title-center {
+            text-align: center;
+        }
+
+        .doc-title-center h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #000;
+            text-transform: uppercase;
+        }
+
+        .doc-title-center h2 {
+            margin: 5px 0;
+            font-size: 16px;
+            font-weight: 900;
+            color: #000;
+            border: none;
+            padding: 0;
+        }
+
+        .doc-title-center p {
+            margin: 0;
+            font-size: 11px;
+        }
+
+        .doc-info-grid {
+            display: grid;
+            grid-template-columns: 100px 10px 1fr;
+            gap: 2px;
+            margin-bottom: 5px;
+        }
+
+        .validation-box {
+            border: 2px solid #000;
+            padding: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" id="toc-navbar">
+        <!-- JS will populate this -->
+    </nav>
+
+    <div class="container">
+        <h1>Spesifikasi Kebutuhan Perangkat Lunak (SRS) - Modul BPHTB</h1>
+        <p>Dokumen ini menjelaskan alur kerja, hak akses, dan fitur teknis untuk modul Bea Perolehan Hak atas Tanah dan
+            Bangunan (BPHTB).</p>
+
+        <div class="section-card" id="section-1">
+            <h2>1. Pendahuluan</h2>
+            <h3>1.1 Tujuan</h3>
+            <p>Mendigitalisasi proses pelaporan, verifikasi, dan pembayaran BPHTB untuk meningkatkan transparansi dan
+                kecepatan layanan.</p>
+
+            <h3>1.2 Aktor & Hak Akses</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aktor</th>
+                        <th>Peran & Hak Akses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Notaris / PPAT</strong></td>
+                        <td>Input SSPD, Upload Dokumen, Pembayaran, Cek Status Berkas, Cetak Bukti Bayar, Laporan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Admin Pendaftaran</strong></td>
+                        <td>Penerimaan Berkas Fisik, Manajemen Antrian Loket, Review Awal Registrasi Notaris, Laporan Pelayanan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Verifikator Bapenda</strong></td>
+                        <td>Memeriksa kelengkapan berkas & kesesuaian nilai transaksi, Approval Registrasi Notaris,
+                            Riwayat Verifikasi, Laporan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Surveyor</strong></td>
+                        <td>Melakukan pemeriksaan lapangan, Input Hasil Survey, Riwayat Survey.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kepala Bidang (Kabid)</strong></td>
+                        <td>Approval SSPD, Approval Registrasi, Approval SKPDKB, Preview Dokumen Resmi, Arsip Berkas,
+                            Master Tarif, Laporan, Pengaturan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kepala Dinas (Kadis)</strong></td>
+                        <td>Dashboard eksekutif read-only. Monitoring realisasi penerimaan, statistik transaksi, dan
+                            kinerja layanan BPHTB secara keseluruhan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Admin Sistem</strong></td>
+                        <td>Manajemen user, Master Data Tarif BPHTB, Pengaturan sistem.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <h3>1.3 Jenis Perolehan Hak (Objek Pajak)</h3>
+            <p>Sistem harus mengakomodasi berbagai jenis perolehan hak atas tanah dan/atau bangunan yang menjadi objek
+                BPHTB, antara lain:</p>
+            <ul>
+                <li><strong>Jual Beli</strong>: Transaksi pemindahan hak dengan ganti rugi berupa uang.</li>
+                <li><strong>Tukar Menukar</strong>: Peralihan hak dengan penukaran barang/hak lain.</li>
+                <li><strong>Hibah</strong>: Pemberian sukarela dari pemilik kepada pihak lain.</li>
+                <li><strong>Hibah Wasiat</strong>: Pemberian yang berlaku setelah pemberi meninggal dunia.</li>
+                <li><strong>Waris</strong>: Peralihan kepada ahli waris sesuai hukum waris.</li>
+                <li><strong>Pemasukan dalam Perseroan (Inbreng)</strong>: Kontribusi modal dalam bentuk aset tetap.</li>
+                <li><strong>Pemisahan Hak</strong>: Pembagian hak bersama menjadi hak individu.</li>
+                <li><strong>Penunjukan Pembeli dalam Lelang</strong>: Peralihan melalui mekanisme lelang negara/swasta.
+                </li>
+                <li><strong>Pelaksanaan Putusan Hakim</strong>: Peralihan berdasarkan vonis pengadilan (Inkracht).</li>
+                <li><strong>Penggabungan / Peleburan / Pemekaran Usaha</strong>: Peralihan hak akibat restrukturisasi
+                    perusahaan.</li>
+                <li><strong>Hadiah</strong>: Pemberian penghargaan atau hadiah undian.</li>
+            </ul>
+        </div>
+
+        <div class="section-card" id="section-2">
+            <h2>2. Alur Proses Bisnis</h2>
+
+            <h3>2.1 Alur Utama (Pelaporan & Pembayaran BPHTB)</h3>
+            <div class="mermaid">
+                graph TD
+                A[Notaris Input SSPD] --> B{Verifikasi Sistem}
+                B -->|Lengkap| C[Penerimaan Berkas Fisik - FO]
+                B -->|Tidak Lengkap| A
+                C -->|Berkas Diterima| D[Verifikasi Bapenda]
+                D -->|Valid| E[Terbit Kode Bayar]
+                D -->|Perlu Revisi| A
+                D -->|Perlu Survey| F[Survey Lapangan]
+                F --> G{Hasil Survey}
+                G -->|Sesuai| E
+                G -->|Kurang Bayar| H[Terbit SKPDKB]
+                H --> I[Pembayaran SKPDKB]
+                I --> E
+                E --> J[Pembayaran Bank]
+                J --> K[Validasi & TTE]
+                K --> L[Selesai / Siap Download]
+            </div>
+
+            <h3>2.2 Alur Registrasi Akun Notaris / PPAT</h3>
+            <p>Proses pendaftaran akun baru bagi mitra kerja (Notaris/PPAT) sebelum dapat menggunakan sistem.</p>
+            <div class="mermaid">
+                graph TD
+                N[Notaris Register Online] -->|Upload SK & KTP| V[Verifikasi Admin]
+                V -->|Data Valid| A[Approval Kabid]
+                V -->|Data Tidak Lengkap| R[Tolak & Minta Revisi]
+                R --> N
+                A -->|Aktifasi| L[Akun Aktif]
+                L --> D[Dashboard Notaris]
+            </div>
+
+            <h3>2.3 Alur Penetapan SKPDKB (Pemeriksaan Jabatan)</h3>
+            <p>Flow khusus jika ditemukan kekurangan bayar di kemudian hari (misal: Temuan Audit BPK) yang mengharuskan
+                penerbitan SKPDKB secara jabatan.</p>
+            <div class="mermaid">
+                graph TD
+                KB[Kabid Input Temuan/Audit] -->|Data Kurang Bayar| S[Sistem Hitung Denda & Selisih]
+                S --> D[Generate Draft SKPDKB]
+                D -->|Review| KB
+                KB -->|Approve| T[Terbit SKPDKB Resmi]
+                T --> N[Notifikasi ke Notaris/WP]
+                N --> B[Pembayaran via Bank]
+                B --> L[Lunas & Case Closed]
+            </div>
+        </div>
+
+        <div class="section-card" id="section-3">
+            <h2>3. Dashboard & Statistik</h2>
+            <p>Setiap aktor memiliki dashboard khusus sesuai peran dan kebutuhannya.</p>
+
+            <h3>3.1 Dashboard Notaris / PPAT</h3>
+            <p>Menampilkan ringkasan status seluruh berkas SSPD yang pernah diajukan oleh Notaris.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-draft">Draft Tersimpan</span>
+                    <p>Berkas yang belum diajukan.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow">Menunggu Pembayaran</span>
+                    <p>Berkas valid yang menunggu pembayaran.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow">Dalam Proses Verifikasi</span>
+                    <p>Sedang diperiksa oleh Bapenda.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-draft" style="background: #fee2e2; color: #991b1b;">Perlu Revisi</span>
+                    <p>Berkas dikembalikan untuk diperbaiki.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dbeafe; color: #1e40af;">Siap Download
+                        (Valid)</span>
+                    <p>Proses selesai, dokumen dapat diunduh.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Input SSPD, Daftar SSPD, Pembayaran, Laporan.</p>
+
+            <h3>3.2 Dashboard Verifikator</h3>
+            <p>Menampilkan antrian berkas yang perlu diverifikasi dan statistik kerja harian.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-flow">Antrian Verifikasi</span>
+                    <p>Berkas baru yang menunggu diperiksa.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dbeafe; color: #1e40af;">Berkas Selesai</span>
+                    <p>Jumlah berkas yang telah diverifikasi hari ini.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dcfce7; color: #166534;">Realisasi Penerimaan
+                        (Rp)</span>
+                    <p>Total nominal BPHTB yang sudah terbayar ke kas daerah.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-draft" style="background: #fee2e2; color: #991b1b;">Potensi Piutang
+                        (Rp)</span>
+                    <p>Total nominal SKPDKB (Kurang Bayar) yang belum dilunasi.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Verifikasi Berkas, Approval Registrasi, Riwayat, Laporan.</p>
+
+            <h3>3.3 Dashboard Surveyor</h3>
+            <p>Menampilkan daftar tugas survey lapangan yang harus dilakukan.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-flow">Tugas Survey Baru</span>
+                    <p>Jumlah penugasan survey yang belum dikerjakan.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dbeafe; color: #1e40af;">Survey Selesai</span>
+                    <p>Total survey yang sudah diselesaikan.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Daftar Survey, Input Survey, Detail Survey, Riwayat.</p>
+
+            <h3>3.4 Dashboard Kepala Bidang (Kabid)</h3>
+            <p>Dashboard manajerial untuk monitoring dan approval. Menampilkan statistik menyeluruh beserta aksi-aksi
+                yang memerlukan persetujuan.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-draft" style="background: #fee2e2; color: #991b1b;">Menunggu Approval</span>
+                    <p>SSPD yang perlu divalidasi oleh Kabid.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Approval SSPD, Approval Registrasi, Master Data, Laporan.</p>
+
+            <h3>3.5 Dashboard Admin Pendaftaran (Front Office)</h3>
+            <p>Garda terdepan untuk pendaftaran mandiri (offline) dan verifikasi awal berkas online.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #e0e7ff; color: #3730a3;">Pendaftaran Offline</span>
+                    <p>Input data pengajuan BPHTB untuk wajib pajak yang datang langsung.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dbeafe; color: #1e40af;">Berkas Masuk Online</span>
+                    <p>Pemberitahuan berkas yang baru didaftarkan oleh Notaris.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dcfce7; color: #166534;">Registrasi Notaris Baru</span>
+                    <p>Pemeriksaan berkas fisik pendaftaran akun notaris mitra.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Pendaftaran Offline, Penerimaan Berkas, Approval Notaris.</p>
+                        Approval</span>
+                    <p>Berkas SSPD dan registrasi notaris yang memerlukan persetujuan.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-draft" style="background: #fee2e2; color: #991b1b;">Potensi Piutang
+                        (Rp)</span>
+                    <p>Total nominal SKPDKB (Kurang Bayar) yang belum dilunasi.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Approval SSPD, Approval Registrasi, Approval SKPDKB, Preview
+                Dokumen, Arsip, Master Tarif, Laporan, Pengaturan.</p>
+
+            <h3>3.5 Dashboard Kepala Dinas (Kadis)</h3>
+            <p>Dashboard eksekutif read-only untuk pimpinan. Menampilkan ringkasan kinerja dan realisasi penerimaan
+                BPHTB tanpa akses operasional.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dcfce7; color: #166534;">Total Realisasi
+                        Penerimaan</span>
+                    <p>Total penerimaan BPHTB tahun berjalan.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow">Target vs Realisasi</span>
+                    <p>Progress pencapaian target penerimaan dengan progress bar.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dbeafe; color: #1e40af;">Statistik per Jenis
+                        Perolehan</span>
+                    <p>Breakdown transaksi per kategori (Jual Beli, Hibah, Waris, dll).</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-draft" style="background: #fee2e2; color: #991b1b;">Piutang
+                        Outstanding</span>
+                    <p>SKPDKB yang masih menunggak pembayaran.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Laporan Realisasi (Realisasi Harian, Bulanan, Per Jenis Transaksi, dan Rincian Transaksi Detail).</p>
+
+            <h3>3.6 Dashboard Admin Sistem</h3>
+            <p>Dashboard teknis untuk pengelolaan sistem, user, dan master data.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <span class="badge badge-flow">Total User Aktif</span>
+                    <p>Jumlah user yang terdaftar dan aktif di sistem.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #dbeafe; color: #1e40af;">Master Tarif</span>
+                    <p>Jumlah data tarif BPHTB yang terkonfigurasi.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-flow" style="background: #e0e7ff; color: #3730a3;">Jenis Perolehan</span>
+                    <p>Konfigurasi data master jenis perolehan (Jual Beli, Hibah, dll) yang dinamis.</p>
+                </div>
+                <div class="form-group">
+                    <span class="badge badge-draft" style="background: #f1f5f9; color: #475569;">Konfigurasi Sistem</span>
+                    <p>Parameter global seperti profil instansi, persentase denda, dan lain-lain.</p>
+                </div>
+            </div>
+            <p><strong>Menu tersedia:</strong> Dashboard, Kelola Pengguna, Master Jenis Perolehan, Master Tarif, Konfigurasi Sistem.</p>
+        </div>
+
+        <div class="section-card" id="section-4">
+            <h2>4. Detail Workflow</h2>
+
+            <h3>4.1 Registrasi Akun (Notaris/PPAT)</h3>
+            <p>Pendaftaran wajib dilakukan oleh mitra PPAT/Notaris baru.</p>
+            <ul>
+                <li><strong>Upload Dokumen:</strong> SK Pengangkatan, KTP, dan NPWP.</li>
+                <li><strong>Verifikasi:</strong> Verifikator Bapenda memvalidasi dokumen.</li>
+                <li><strong>Approval:</strong> Akun diaktifkan oleh Kepala Bidang setelah verifikasi selesai.</li>
+            </ul>
+            <p>Notaris mengisi formulir elektronik yang mencakup:</p>
+            <ul>
+                <li><strong>Data Subjek Pajak:</strong> NIK, Nama, Alamat (Otomatis dari Dukcapil jika tersedia).</li>
+                <li><strong>Data Objek Pajak:</strong> NOP PBB (Terintegrasi dengan modul PBB).</li>
+                <li><strong>Data Transaksi:</strong> Nilai Transaksi, Jenis Perolehan, Dokumen Pendukung (AJB,
+                    Sertifikat).</li>
+            </ul>
+
+            <h3>4.2 Input SSPD (Notaris)</h3>
+            <p>Notaris mengisi formulir SSPD secara bertahap melalui langkah-langkah:</p>
+            <ul>
+                <li><strong>Langkah 1 - Cek Objek Pajak:</strong> Masukkan NOP PBB &rarr; Sistem menampilkan status PBB
+                    (lunas/tunggakan), NJOP, dan lokasi objek.</li>
+                <li><strong>Langkah 2 - Data Transaksi:</strong> Isi jenis perolehan, nilai transaksi, dan data
+                    pihak-pihak terkait.</li>
+                <li><strong>Langkah 3 - Upload Dokumen:</strong> Unggah dokumen pendukung (AJB, Sertifikat, KTP, dll).
+                </li>
+                <li><strong>Ringkasan Perhitungan:</strong> Sistem secara otomatis menghitung NPOP, NPOPTKP, dan BPHTB
+                    Terutang (5%).</li>
+            </ul>
+            <p>Setelah disubmit, berkas masuk ke antrian <strong>Front Office (Admin Pendaftaran)</strong> untuk proses penerimaan berkas fisik. Notaris dapat memantau status melalui halaman
+                <strong>Daftar SSPD</strong> (status: <em>Menunggu Penerimaan Berkas</em>) dan melihat detail pada <strong>Detail SSPD</strong>.</p>
+
+            <h3>4.3 Verifikasi Berkas (Verifikator Bapenda)</h3>
+            <p>Petugas Verifikator memeriksa kelengkapan dan kewajaran data berkas SSPD.</p>
+            <ul>
+                <li><strong>Verifikasi Kantor:</strong> Pemeriksaan dokumen digital, membandingkan Nilai Transaksi
+                    dengan NJOP dan Zona Nilai Tanah (ZNT). <em>Catatan: Nilai ZNT ditarik secara real-time melalui API Modul PBB.</em></li>
+                <li><strong>Keputusan:</strong> Verifikator dapat <em>menyetujui</em>, <em>mengembalikan untuk
+                        revisi</em>, atau <em>menugaskan survey lapangan</em>.</li>
+                <li><strong>Riwayat:</strong> Seluruh riwayat verifikasi tercatat dan dapat diakses melalui halaman
+                    History.</li>
+            </ul>
+
+            <h3>4.4 Survey Lapangan (Surveyor)</h3>
+            <p>Jika harga transaksi dinilai tidak wajar atau di bawah harga pasar, Verifikator dapat menugaskan
+                Surveyor.</p>
+            <ul>
+                <li><strong>Penugasan:</strong> Surveyor menerima tugas survey pada Dashboard dan halaman Daftar Survey.
+                </li>
+                <li><strong>Input Hasil:</strong> Surveyor menginput data hasil pemeriksaan lapangan termasuk foto-foto
+                    lokasi, nilai pasar wajar tanah dan bangunan.</li>
+                <li><strong>Laporan:</strong> Hasil survey otomatis diteruskan ke Verifikator untuk ditindaklanjuti.
+                </li>
+            </ul>
+
+            <h3>4.5 Approval SSPD (Kepala Bidang)</h3>
+            <p>Berkas SSPD yang telah diverifikasi oleh petugas memerlukan persetujuan akhir dari Kepala Bidang.</p>
+            <ul>
+                <li><strong>Preview Dokumen:</strong> Kabid dapat melihat preview dokumen resmi (SPTPD, Nota
+                    Perhitungan, SKPDKB, SSPD) sebelum menyetujui.</li>
+                <li><strong>Approval / Tolak:</strong> Kabid dapat menyetujui atau menolak dengan catatan.</li>
+            </ul>
+
+            <h3>4.6 Penetapan & Pembayaran</h3>
+            <p>Jika disetujui oleh Kepala Bidang, sistem menerbitkan <strong>Kode Bayar</strong> secara otomatis yang berlaku selama periode tertentu.
+                Pembayaran dapat dilakukan melalui gerai perbankan (BJB), ATM, Mobile Banking, atau <strong>Loket Bapenda</strong>.</p>
+            <p>Setelah pembayaran berhasil, status berkas berubah menjadi <em>Lunas</em> dan notaris mendapatkan
+                konfirmasi melalui halaman <strong>Payment Success</strong>.</p>
+
+            <h3>4.7 e-Validation & QR Code</h3>
+            <p>SSPD yang telah lolos verifikasi dan terbayar akan ditandatangani secara elektronik (TTE) dan dilengkapi
+                <strong>QR Code</strong>. BPN dapat memvalidasi keaslian dokumen ini secara real-time tanpa surat pengantar manual.
+            </p>
+
+            <h3>4.8 Penetapan SKPDKB (Pemeriksaan Jabatan)</h3>
+            <p>Fitur khusus bagi Kepala Bidang (Kabid) untuk menindaklanjuti temuan audit atau kesalahan perhitungan di
+                masa lalu.</p>
+            <ul>
+                <li><strong>Trigger:</strong> Temuan BPK, Laporan Masyarakat, atau Audit Internal.</li>
+                <li><strong>Proses:</strong> Kabid menginput NOP dan Nilai Seharusnya &rarr; Sistem menghitung selisih &
+                    denda.</li>
+                <li><strong>Output:</strong> Dokumen SKPDKB Resmi yang dikirimkan ke Wajib Pajak untuk ditagih.</li>
+            </ul>
+
+            <h3>4.9 Laporan</h3>
+            <p>Fitur laporan tersedia untuk beberapa role (Notaris, Verifikator, Kabid) dengan cakupan data sesuai hak
+                akses masing-masing.</p>
+            <ul>
+                <li><strong>Notaris:</strong> Laporan riwayat pengajuan SSPD pribadi.</li>
+                <li><strong>Verifikator:</strong> Laporan statistik verifikasi, berkas masuk, dan berkas selesai.</li>
+                <li><strong>Kabid:</strong> Laporan komprehensif penerimaan BPHTB, berkas per status, dan realisasi
+                    target.</li>
+            </ul>
+
+            <h3>4.10 Arsip & Riwayat</h3>
+            <p>Seluruh berkas yang sudah selesai diproses tersimpan dalam <strong>Arsip Digital</strong> yang dapat
+                diakses oleh Kepala Bidang. Masing-masing role operasional (Verifikator, Surveyor) juga memiliki halaman
+                <strong>Riwayat (History)</strong> untuk melihat jejak kerja mereka.</p>
+
+            <h3>4.11 Master Data & Pengaturan</h3>
+            <ul>
+                <li><strong>Master Data Terintegrasi PBB:</strong> Data wilayah (Kecamatan, Kelurahan), NOP, dan Zona Nilai Tanah (ZNT) terintegrasi langsung dengan API Modul PBB Daerah, sehingga admin tidak perlu mengelola master data wilayah dan ZNT secara terpisah.</li>
+                <li><strong>Master Tarif BPHTB:</strong> Dikelola oleh Kabid dan Admin Sistem. Berisi konfigurasi tarif
+                    NPOPTKP, persentase BPHTB, dan parameter perhitungan lainnya.</li>
+                <li><strong>Pengaturan User:</strong> Admin Sistem mengelola akun user, hak akses, dan reset password.
+                </li>
+                <li><strong>Pengaturan Sistem:</strong> Kabid dapat mengatur parameter operasional seperti batas waktu
+                    pembayaran dan template notifikasi.</li>
+            </ul>
+        </div>
+
+        <div class="section-card" id="section-5">
+            <h2>5. Mockup Formulir Input SSPD</h2>
+            <p>Visualisasi antarmuka pengisian data.</p>
+
+            <div class="mockup-window">
+                <div class="mockup-header">
+                    <div class="mockup-dot red"></div>
+                    <div class="mockup-dot yellow"></div>
+                    <div class="mockup-dot green"></div>
+                    <span style="font-size: 0.8rem; color: #64748b; margin-left: 0.5rem;">e-BPHTB - Input SSPD
+                        Baru</span>
+                </div>
+                <div class="mockup-body">
+                    <div class="form-section-title">Langkah 1: Cek Objek Pajak</div>
+                    <div class="form-group">
+                        <label>Masukkan NOP PBB</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" class="form-control" value="32.01.123.456..."
+                                placeholder="Nomor Objek Pajak">
+                            <button
+                                style="background: var(--primary-color); color: white; border: none; padding: 0 1.5rem; border-radius: 6px;">Cek</button>
+                        </div>
+                        <div
+                            style="margin-top: 0.5rem; padding: 0.5rem; background: #dcfce7; color: #166534; border-radius: 4px; font-size: 0.85rem;">
+                            ✅ <strong>Status PBB: LUNAS</strong><br>
+                            Lokasi: Jl. Raya Pajajaran No. 123<br>
+                            NJOP Tahun Ini: Rp 450.000.000
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Langkah 2: Data Transaksi</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Jenis Perolehan</label>
+                            <select class="form-control">
+                                <option>Jual Beli</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nilai Transaksi (Rp)</label>
+                            <input type="text" class="form-control" value="500.000.000">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Ringkasan Perhitungan</div>
+                    <table style="background: #f8fafc; margin-top: 0;">
+                        <tr>
+                            <td>Nilai Perolehan (NPOP)</td>
+                            <td style="text-align: right; font-weight: bold;">Rp 500.000.000</td>
+                        </tr>
+                        <tr>
+                            <td>NPOPTKP (Pengurang)</td>
+                            <td style="text-align: right; color: #ef4444;">- Rp 60.000.000</td>
+                        </tr>
+                        <tr style="border-top: 2px solid #cbd5e1;">
+                            <td><strong>BPHTB Terutang (5%)</strong></td>
+                            <td
+                                style="text-align: right; font-weight: 800; color: var(--primary-color); font-size: 1.1rem;">
+                                Rp 22.000.000</td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align: right; margin-top: 1.5rem;">
+                        <button
+                            style="background: var(--primary-color); color: white; border: none; padding: 0.75rem 2rem; border-radius: 6px; font-weight: 600;">Submit Pengajuan Online</button>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem; font-style: italic;">*Setelah submit online, Notaris wajib menyerahkan berkas fisik ke Front Office.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card" id="section-6">
+            <h2>6. Output Dokumen Resmi (Sesuai Format Perda)</h2>
+            <p>Berikut adalah format digital dokumen yang dihasilkan sistem, disesuaikan dengan standar dokumen daerah
+                Kabupaten Seluma.</p>
+
+            <div style="background-color: #f8fafc; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 2rem;">
+                <h3 style="margin-top: 0; color: var(--secondary-color);">Daftar Dokumen Resmi Berdasarkan Alur Proses</h3>
+                <ul>
+                    <li><strong>SSPD BPHTB (Self Assessment):</strong> Dihasilkan pada tahap (1) saat Notaris/WP mengajukan draf pelaporan awal. Menjadi sah 100% setelah tahapan verifikasi, pembayaran, dan validasi tuntas.</li>
+                    <li><strong>Kode Bayar (Billing) / Tanda Terima Berkas:</strong> Diterbitkan otomatis oleh sistem pada tahap (2) registrasi sukses sebagai bukti nomor antrean pelaporan dan instruksi pembayaran ke Kas Daerah.</li>
+                    <li><strong>Nota Perhitungan (LHP):</strong> Dikeluarkan pada tahap (3) oleh pihak Bapenda (Verifikator / Surveyor) sebagai hasil perhitungan dan ketetapan final nilai pajak yang disetujui instansi.</li>
+                    <li><strong>SKPDKB (Surat Ketetapan Pajak Daerah Kurang Bayar):</strong> Diterbitkan secara jabatan pada tahap (4) jika dalam penelitian / audit di kemudian hari ditemukan selisih (under-value) dari nilai transaksi awal yang dilaporkan.</li>
+                    <li><strong>E-Validasi BPHTB (SSPD Tervalidasi):</strong> Cetakan akhir digital bersertifikasi / ber-barcode dari Bapenda pada tahap (5) sebagai bukti pengesahan lunas BPHTB yang siap dibawa ke institusi BPN.</li>
+                    <li><strong>Laporan Realisasi & Penerimaan:</strong> Dihasilkan secara dinamis di antarmuka sistem (Tahap Eksekutif) untuk manajemen (Kepala Dinas / Kabid) guna memonitor agregasi transaksi Harian, Bulanan, dan rincian transaksi Per Jenis Perolehan.</li>
+                </ul>
+            </div>
+
+            <!-- 1. SPTPD (Ordered First as requested) -->
+            <h3>6.1 SPTPD (Surat Pemberitahuan Pajak Daerah)</h3>
+            <p>Formulir pelaporan mandiri Wajib Pajak (Self Assessment).</p>
+
+            <div class="paper-doc" style="padding: 10px;">
+                <!-- Header Table -->
+                <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; margin-bottom: 5px;">
+                    <tr>
+                        <td style="width: 65%; border: 1px solid #000; padding: 10px; vertical-align: middle;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div
+                                    style="width: 60px; height: 75px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 9px;">
+                                    LOGO</div>
+                                <div>
+                                    <h3
+                                        style="margin: 0; font-size: 16px; font-weight: 800; text-transform: uppercase;">
+                                        PEMERINTAH KABUPATEN SELUMA</h3>
+                                    <div style="font-size: 14px; font-weight: bold;">Badan Pendapatan Daerah</div>
+                                    <div style="font-size: 10px; margin-top: 5px;">Alamat : Jl. S. Parman, Tais - Seluma
+                                        Kode Pos 38876</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="width: 35%; border: 1px solid #000; padding: 10px; vertical-align: middle;">
+                            <div style="font-weight: 800; font-size: 14px; text-align: center; margin-bottom: 10px;">
+                                004377/SPTPD/04/1/2026</div>
+                            <div style="font-size: 10px; display: grid; grid-template-columns: 80px 10px 1fr;">
+                                <div>Masa Pajak</div>
+                                <div>:</div>
+                                <div>Januari 2026</div>
+                                <div>Tahun Pajak</div>
+                                <div>:</div>
+                                <div>2026</div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="text-align: center; margin: 20px 0;">
+                    <h2 style="margin: 0; font-size: 18px; font-weight: 800;">SPTPD</h2>
+                    <h3 style="margin: 0; font-size: 14px; font-weight: 800;">(Surat Pemberitahuan Pajak Daerah)</h3>
+                    <h3 style="margin: 5px 0 0 0; font-size: 14px; font-weight: 800;">BPHTB</h3>
+                </div>
+
+                <div style="margin-left: 50%; margin-bottom: 20px; font-size: 11px;">
+                    Kepada : Yth.<br>
+                    Kepala Badan Pendapatan Daerah<br>
+                    Di - Tais
+                </div>
+
+                <div style="font-size: 11px; margin-bottom: 15px;">
+                    <table style="border: none; margin: 0;">
+                        <tr>
+                            <td style="border: none; width: 100px; padding: 2px;">NPWPD</td>
+                            <td style="border: none; width: 10px; padding: 2px;">:</td>
+                            <td style="border: none; padding: 2px;">P. 1 . 0002818 . 13 . 16 | BUDI SANTOSO</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none; padding: 2px;">Nama Usaha</td>
+                            <td style="border: none; padding: 2px;">:</td>
+                            <td style="border: none; padding: 2px;">-</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none; padding: 2px;">Keterangan</td>
+                            <td style="border: none; padding: 2px;">:</td>
+                            <td style="border: none; padding: 2px;">TRANSAKSI JUAL BELI TANAH DI JL. RAYA BOGOR KM 45
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div style="border: 1px solid #000; padding: 5px; font-size: 10px; margin-bottom: 10px;">
+                    <strong>PERHATIAN :</strong>
+                    <ol style="margin: 2px 0 0 0; padding-left: 20px;">
+                        <li>Harap diisi dalam rangkap 2 (dua) dan ditulis dengan huruf CETAK</li>
+                        <li>Beri Nomor pada Kotak yang tersedia untuk jawaban yang diberikan</li>
+                        <li>Setelah diisi dan ditandatangani harap diserahkan kembali kepada <strong>Badan Pendapatan
+                                Daerah</strong>, paling lambat tanggal <strong>10</strong> bulan berikutnya.</li>
+                        <li>Keterlambatan penyerahan dari tanggal tersebut di atas akan dilakukan Penerbitan Surat
+                            Teguran</li>
+                    </ol>
+                </div>
+
+                <div
+                    style="border: 1px solid #000; border-bottom: none; background: #eee; padding: 5px; font-weight: 800; font-size: 11px;">
+                    A. DIISI OLEH WAJIB PAJAK / PENANGGUNG PAJAK
+                </div>
+                <div style="border: 1px solid #000; padding: 10px; margin-bottom: 5px;">
+                    <div style="margin-bottom: 5px; font-size: 11px;">1. Data Obyek Pajak</div>
+                    <table style="width: 100%; border: 1px solid #000; border-collapse: collapse; font-size: 10px;">
+                        <thead>
+                            <tr style="text-align: center; font-weight: bold;">
+                                <td style="border: 1px solid #000; padding: 5px; width: 30px;">No</td>
+                                <td style="border: 1px solid #000; padding: 5px;">Uraian Pajak</td>
+                                <td style="border: 1px solid #000; padding: 5px;">Lokasi</td>
+                                <td style="border: 1px solid #000; padding: 5px;">Luas (m2)</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 5px; text-align: center;">1</td>
+                                <td style="border: 1px solid #000; padding: 5px;">
+                                    BPHTB - Jual Beli<br>
+                                    NOP: 32.01.123...
+                                </td>
+                                <td style="border: 1px solid #000; padding: 5px;">Jl. Raya Bogor KM 45</td>
+                                <td style="border: 1px solid #000; padding: 5px; text-align: center;">T: 100<br>B: 45
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="text-align: right; margin-top: 30px; font-size: 11px; margin-right: 50px;">
+                    Tais, 28 Januari 2026<br>
+                    Wajib Pajak / Kuasa,<br>
+                    <br><br><br>
+                    <u>( BUDI SANTOSO )</u>
+                </div>
+            </div>
+
+            <!-- 6.2 Nota Perhitungan -->
+            <h3>6.2 Nota Perhitungan / Lembar Penelitian BPHTB</h3>
+            <p>Dokumen internal hasil penelitian (verifikasi) petugas Bapenda.</p>
+            <div class="paper-doc">
+                <!-- Header -->
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div style="text-align: right; font-weight: bold; border: 1px solid #000; padding: 5px;">
+                        NOTA HITUNG
+                    </div>
+                </div>
+
+                <div style="text-align: center; font-weight: bold; margin-bottom: 15px; text-decoration: underline;">
+                    NOTA PENELITIAN BPHTB<br>
+                    <span style="font-weight: normal; font-style: italic;">(Verifikasi Lapangan / Kantor)</span>
+                </div>
+
+                <div class="doc-info-grid">
+                    <div>Nomor</div>
+                    <div>:</div>
+                    <div>000645/LHP/BPHTB/2026</div>
+                    <div>Tanggal</div>
+                    <div>:</div>
+                    <div>30 Januari 2026</div>
+                    <div>Nama Wajib Pajak</div>
+                    <div>:</div>
+                    <div>BUDI SANTOSO</div>
+                    <div>NIK</div>
+                    <div>:</div>
+                    <div>3201123456780001</div>
+                    <div>NOP PBB</div>
+                    <div>:</div>
+                    <div>32.01.123.001.001-0</div>
+                    <div>Uraian</div>
+                    <div>:</div>
+                    <div>Penelitian Transaksi Jual Beli Tanah di Tais</div>
+                </div>
+
+                <div style="font-weight: bold; margin-top: 10px;">A. Hasil Penelitian Nilai Pasar</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">No</th>
+                            <th colspan="2">Dasar Pengenaan</th>
+                            <th rowspan="2">Luas (m2)</th>
+                            <th rowspan="2">Harga/m2 (Rp)</th>
+                            <th rowspan="2">Total Nilai (Rp)</th>
+                        </tr>
+                        <tr>
+                            <th>Uraian</th>
+                            <th>Lokasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">1</td>
+                            <td>Tanah</td>
+                            <td>Jl. Merdeka No. 45</td>
+                            <td style="text-align: center;">100</td>
+                            <td style="text-align: right;">5.000.000</td>
+                            <td style="text-align: right;">500.000.000</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">2</td>
+                            <td>Bangunan</td>
+                            <td>Jl. Merdeka No. 45</td>
+                            <td style="text-align: center;">45</td>
+                            <td style="text-align: right;">3.000.000</td>
+                            <td style="text-align: right;">135.000.000</td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" style="text-align: right; font-weight: bold;">Total Nilai Pasar Wajar</td>
+                            <td style="text-align: right; font-weight: bold;">635.000.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 5px;">
+                    <strong>B. Perhitungan Selisih:</strong>
+                    <div style="margin-left: 20px; display: grid; grid-template-columns: 250px 30px 150px;">
+                        <div>Nilai Transaksi Dilaporkan</div>
+                        <div>Rp</div>
+                        <div style="text-align: right;">500.000.000</div>
+                        <div>Nilai Pasar Hasil Penelitian</div>
+                        <div>Rp</div>
+                        <div style="text-align: right;">635.000.000</div>
+                        <div style="font-weight: bold;">Selisih Kurang Lapor</div>
+                        <div>Rp</div>
+                        <div style="text-align: right; border-top: 1px solid #000; font-weight: bold;">135.000.000</div>
+                    </div>
+                </div>
+
+                <div class="signature-grid"
+                    style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="text-align: center;">
+                        Mengetahui,<br>KEPALA BIDANG PENETAPAN<br><br><br><br>
+                        <u>PARLYNDUNGAN SIANTURI, SE, MH</u><br>
+                        NIP. 197608192010011007
+                    </div>
+                    <div style="text-align: center;">
+                        Tais, 30 Januari 2026<br>PETUGAS PENELITI<br><br><br><br>
+                        <u>SETO MAHERAL, SE, M.Si</u><br>
+                        NIP. 198009292010011017
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6.3 SKPDKB -->
+            <h3>6.3 SKPDKB (Surat Ketetapan Pajak Daerah Kurang Bayar)</h3>
+            <p>Diterbitkan jika hasil pemeriksaan menunjukkan pajak yang dibayar kurang dari semestinya.</p>
+            <div class="paper-doc">
+                <!-- Header SKPD matches image -->
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div></div> <!-- Empty right col -->
+                </div>
+
+                <div style="border: 1px solid #000; padding: 5px; margin-bottom: 10px;">
+                    <h3 style="text-align: center; margin: 5px 0;">SKPDKB - BPHTB</h3>
+                    <div style="display: flex; justify-content: space-between; padding: 0 20px;">
+                        <div>
+                            Nomor : <strong>000123/SKPDKB/BPHTB/2026</strong><br>
+                            Tanggal : <strong>31 Januari 2026</strong>
+                        </div>
+                        <div>
+                            Tahun Pajak : <strong>2026</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-info-grid">
+                    <div>Nama Wajib Pajak</div>
+                    <div>:</div>
+                    <div>BUDI SANTOSO</div>
+                    <div>Alamat</div>
+                    <div>:</div>
+                    <div>Jl. Raya Bogor KM 45</div>
+                    <div>NPWPD / NIK</div>
+                    <div>:</div>
+                    <div>3201123456780001</div>
+                    <div>Jatuh Tempo</div>
+                    <div>:</div>
+                    <div>28 Februari 2026</div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Rekening</th>
+                            <th>Uraian Pajak Daerah</th>
+                            <th>Jumlah (Rp.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">1</td>
+                            <td>4.1.1.16.01</td>
+                            <td>
+                                <strong>BPHTB - Kurang Bayar</strong><br>
+                                Atas Selisih Nilai Transaksi vs Nilai Pasar<br>
+                                (Rp 135.000.000 x 5%)
+                            </td>
+                            <td style="text-align: right; vertical-align: top;">6.750.000,00</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right;">Jumlah Pokok Pajak Kurang Bayar</td>
+                            <td style="text-align: right;">6.750.000,00</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right;">Sanksi Administrasi (Bunga 2% x 1 bln)</td>
+                            <td style="text-align: right;">135.000,00</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right; font-weight: bold;">Jumlah Yang Harus Dibayar</td>
+                            <td style="text-align: right; font-weight: bold;">6.885.000,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-style: italic; margin: 5px 0; border-bottom: 1px solid #000; padding-bottom: 5px;">
+                    Dengan Huruf : Enam juta delapan ratus delapan puluh lima ribu rupiah
+                </div>
+
+                <div style="border: 1px solid #000; padding: 5px; font-size: 10px; margin-bottom: 10px;">
+                    <strong>PERHATIAN :</strong>
+                    <ol style="margin: 0; padding-left: 15px;">
+                        <li>Harap penyetoran dilakukan melalui Loket Bapenda atau Bank yang ditunjuk menggunakan Kode
+                            Bayar yang tertera.
+                        </li>
+                        <li>Apabila tidak dibayar hingga jatuh tempo, akan dilakukan penagihan aktif (Surat Paksa).</li>
+                    </ol>
+                </div>
+
+                <div style="text-align: right; margin-top: 20px;">
+                    Tais, 31 Januari 2026<br>
+                    KEPALA BADAN PENDAPATAN DAERAH<br><br><br><br>
+                    <u>Dr. H. DEDI BACHTIAR, M.Si</u><br>
+                    NIP. 197001011995031002
+                </div>
+            </div>
+
+            <!-- 6.4 SSPD -->
+            <h3>6.4 SSPD (Surat Setoran Pajak Daerah)</h3>
+            <p>Bukti pembayaran pajak yang sah, berisi detail perhitungan self-assessment dari Wajib Pajak.</p>
+            <div class="paper-doc">
+                <div class="doc-header-grid">
+                    <div class="doc-logo">Logo<br>Pemda</div>
+                    <div class="doc-title-center">
+                        <h4>PEMERINTAH KABUPATEN SELUMA</h4>
+                        <h3>BADAN PENDAPATAN DAERAH</h3>
+                        <p>Jl. S. Parman, Tais - Seluma Kode Pos 38876</p>
+                    </div>
+                    <div class="doc-meta-box" style="border: 1px solid #000; padding: 5px; text-align: center;">
+                        <h2 style="margin: 0; font-size: 18px;">SSPD</h2>
+                        (SURAT SETORAN PAJAK DAERAH)
+                    </div>
+                </div>
+
+                <div style="text-align: right; font-weight: bold; margin-bottom: 10px;">
+                    Nomor : 000555/SSPD/BPHTB/2026<br>
+                    Tanggal : 28 Januari 2026
+                </div>
+
+                <div class="doc-info-grid">
+                    <div>Nama Wajib Pajak</div>
+                    <div>:</div>
+                    <div>BUDI SANTOSO</div>
+                    <div>Alamat</div>
+                    <div>:</div>
+                    <div>Jl. Raya Bogor KM 45</div>
+                    <div>NOP</div>
+                    <div>:</div>
+                    <div>32.01.123.001.001-0</div>
+                    <div>NPWPD / NIK</div>
+                    <div>:</div>
+                    <div>3201123456780001</div>
+
+                    <div>Menyetor berdasar</div>
+                    <div>:</div>
+                    <div class="checkbox-group" style="display: flex; gap: 10px;">
+                        <div>[ ] SKPD</div>
+                        <div>[ ] STPD</div>
+                        <div>[v] SPTPD</div>
+                        <div>[ ] Lain-lain</div>
+                    </div>
+
+                    <div>Pembayaran</div>
+                    <div>:</div>
+                    <div>
+                        [ ] Tunai &nbsp;&nbsp;
+                        [v] Loket Bapenda / Bank
+                    </div>
+                </div>
+
+                <table style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Rekening</th>
+                            <th>Jenis Pajak</th>
+                            <th>Nilai (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">1</td>
+                            <td>4.1.1.16.01.01</td>
+                            <td>
+                                <strong>BPHTB - Jual Beli</strong><br>
+                                NOP: 32.01.123.001.001-0<br>
+                                Lokasi: Jl. Raya Pajajaran No. 123
+                            </td>
+                            <td style="text-align: right;">22.000.000,00</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align: right; font-weight: bold;">Jumlah yang disetorkan</td>
+                            <td style="text-align: right; font-weight: bold;">22.000.000,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-style: italic; margin: 10px 0;">Terbilang : Dua puluh dua juta rupiah</div>
+
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid #000; height: 100px; margin-top: 20px;">
+                    <div style="border-right: 1px solid #000; padding: 10px; text-align: center; font-size: 10px;">
+                        Ruang untuk Teraan<br>Kas Register/Tanda Tangan<br>Petugas Penerima
+                    </div>
+                    <div
+                        style="border-right: 1px solid #000; padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; font-size: 10px;">
+                        <span>Diterima Oleh :</span>
+                        <div style="border-top: 1px solid #000;">NIP.</div>
+                    </div>
+                    <div
+                        style="padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; font-size: 10px;">
+                        <span>Cibinong, 28 Januari 2026<br>Penyetor</span>
+                        <span style="font-weight: bold; text-decoration: underline;">BUDI SANTOSO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- The original 6.4 SPTPD (which was a duplicate of 6.1) is removed here -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        // Generate Table of Contents
+        document.addEventListener('DOMContentLoaded', function () {
+            const tocNavbar = document.getElementById('toc-navbar');
+            const headers = document.querySelectorAll('.section-card h2');
+
+            // Add Title
+            const title = document.createElement('div');
+            title.className = 'toc-title';
+            title.textContent = 'SRS BPHTB';
+            tocNavbar.appendChild(title);
+
+            headers.forEach(header => {
+                const link = document.createElement('a');
+                link.className = 'toc-link';
+                link.textContent = header.textContent.replace(/^\d+\.\s+/, ''); // Remove numbering for cleaner TOC
+
+                // Create ID if not exists
+                if (!header.parentElement.id) {
+                    header.parentElement.id = 'section-' + Math.random().toString(36).substr(2, 9);
+                }
+                link.href = '#' + header.parentElement.id;
+
+                tocNavbar.appendChild(link);
+            });
+
+            // Mermaid initialization
+            mermaid.initialize({ startOnLoad: true });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Jenis Perolehan - Admin e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-stamp text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Super Admin</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase tracking-wider">Master Data</p>
+                </div>
+                <a href="pengaturan-user.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-users-gear w-5 text-center"></i>
+                    <span class="font-medium">Kelola Pengguna</span>
+                </a>
+                <a href="master-tarif.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-tags w-5 text-center"></i>
+                    <span class="font-medium">Master Tarif (NPOPTKP)</span>
+                </a>
+                <a href="master-jenis-perolehan.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-list-ul w-5 text-center"></i>
+                    <span class="font-medium">Jenis Perolehan</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase tracking-wider">Sistem</p>
+                </div>
+                <a href="konfigurasi-sistem.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-cogs w-5 text-center"></i>
+                    <span class="font-medium">Konfigurasi Sistem</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Master Jenis Perolehan</h1>
+                        <p class="text-sm text-gray-500">Kelola daftar jenis perolehan hak atas tanah dan bangunan</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <button onclick="toggleDropdown('profileDropdown')"
+                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div
+                                class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                A</div>
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-semibold text-gray-900 user-name">Administrator</p>
+                                <p class="text-xs text-gray-500 user-role">IT Admin</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-sm text-gray-600"></i>
+                        </button>
+                        <div id="profileDropdown"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                            <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center mr-2"></i>Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded-r-lg">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info mt-1 text-blue-600 font-bold"></i>
+                    <div>
+                        <h3 class="text-blue-800 font-bold">Informasi Regulasi</h3>
+                        <p class="text-blue-700 text-sm mt-1">Daftar Jenis Perolehan ini digunakan pada opsi dropdown saat Notaris/PPAT melakukan pengisian form SSPD. Nonaktifkan status jika jenis perolehan tertentu sudah tidak digunakan lagi untuk mencegah input baru.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="p-4 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+                    <h2 class="font-bold text-gray-800"><i class="fa-solid fa-list-ul text-indigo-500 mr-2"></i> Daftar
+                        Jenis Perolehan</h2>
+                    <button onclick="openModal()"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Tambah Data
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-100 tracking-wider">
+                            <tr>
+                                <th scope="col" class="px-6 py-4">ID</th>
+                                <th scope="col" class="px-6 py-4">Nama Jenis Perolehan</th>
+                                <th scope="col" class="px-6 py-4">Status</th>
+                                <th scope="col" class="px-6 py-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="dataModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md mx-4 animate-fade-in">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-900" id="modalTitle">Tambah Jenis Perolehan</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="dataForm" autocomplete="off">
+                    <input type="hidden" id="dataId">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama / Deskripsi</label>
+                            <input type="text" id="dataName" required placeholder="Contoh: Jual Beli / Waris"
+                                class="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        </div>
+                        <div class="flex items-center gap-2 mt-4">
+                            <input type="checkbox" id="isActive"
+                                class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                            <label for="isActive" class="text-sm font-medium text-gray-700 cursor-pointer">Status Aktif (Ditampilkan di form)</label>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end gap-3">
+                        <button type="button" onclick="closeModal()"
+                            class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                            Batal
+                        </button>
+                        <button type="submit"
+                            class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors shadow-sm">
+                            Simpan Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl p-8 max-w-sm w-full mx-4 text-center shadow-xl">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-3xl text-red-600"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Hapus Data?</h3>
+            <p class="text-gray-600 mb-6">Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="flex items-center gap-3">
+                <button onclick="closeDeleteModal()"
+                    class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+                    Batal
+                </button>
+                <button id="confirmDeleteBtn"
+                    class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition-all">
+                    Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        // Cek Login Admin
+        const currentUser = getCurrentUser();
+        if (!currentUser || currentUser.role !== 'ADMIN') {
+            window.location.href = '../index.html';
+        }
+
+        if (currentUser) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = currentUser.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = currentUser.name.charAt(0));
+        }
+
+        // Initialize setup for Jenis Perolehan
+        let jenisPerolehanList = getJenisPerolehan();
+
+        function renderData() {
+            const tbody = document.getElementById('dataTableBody');
+
+            if (jenisPerolehanList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-gray-500 italic">Belum ada data tersedia.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = jenisPerolehanList.map(item => `
+                <tr class="bg-white border-b hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 font-mono text-xs text-gray-500">
+                        ${item.id}
+                    </td>
+                    <td class="px-6 py-4 font-bold text-gray-900">
+                        ${item.name}
+                    </td>
+                    <td class="px-6 py-4">
+                        ${item.isActive
+                    ? '<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 border border-green-200"><i class="fa-solid fa-check-circle mr-1"></i> Aktif</span>'
+                    : '<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700 border border-red-200"><i class="fa-solid fa-xmark-circle mr-1"></i> Nonaktif</span>'
+                }
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                             <button onclick="openModal('${item.id}')" class="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200" title="Edit Data">
+                                Edit
+                            </button>
+                            <button onclick="deleteData('${item.id}')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-red-100" title="Hapus Data">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- MANAGE MODAL ---
+        const dataModal = document.getElementById('dataModal');
+        const dataForm = document.getElementById('dataForm');
+
+        function openModal(id) {
+            dataForm.reset();
+            const title = document.getElementById('modalTitle');
+
+            if (id) {
+                const item = jenisPerolehanList.find(t => t.id === id);
+                if (item) {
+                    title.textContent = 'Edit Jenis Perolehan';
+                    document.getElementById('dataId').value = item.id;
+                    document.getElementById('dataName').value = item.name;
+                    document.getElementById('isActive').checked = item.isActive;
+                }
+            } else {
+                title.textContent = 'Tambah Jenis Perolehan';
+                document.getElementById('dataId').value = '';
+                document.getElementById('isActive').checked = true;
+            }
+
+            dataModal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            dataModal.classList.add('hidden');
+        }
+
+        dataForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('dataId').value;
+            const name = document.getElementById('dataName').value.trim();
+            const isActive = document.getElementById('isActive').checked;
+
+            if (id) {
+                // Update
+                const index = jenisPerolehanList.findIndex(t => t.id === id);
+                if (index !== -1) {
+                    jenisPerolehanList[index].name = name;
+                    jenisPerolehanList[index].isActive = isActive;
+                    showToast('Data Jenis Perolehan diperbarui!', 'success');
+                }
+            } else {
+                // Create
+                jenisPerolehanList.push({
+                    id: 'jp_' + Date.now(),
+                    name: name,
+                    isActive: isActive
+                });
+                showToast('Jenis Perolehan baru ditambahkan!', 'success');
+            }
+
+            saveJenisPerolehan(jenisPerolehanList);
+            closeModal();
+            renderData();
+        });
+
+        function deleteData(id) {
+            openDeleteModal(id);
+        }
+
+        let pendingDeleteId = null;
+
+        function openDeleteModal(id) {
+            pendingDeleteId = id;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+            if (pendingDeleteId) {
+                jenisPerolehanList = jenisPerolehanList.filter(t => t.id !== pendingDeleteId);
+                saveJenisPerolehan(jenisPerolehanList);
+                showToast('Data berhasil dihapus!', 'success');
+                renderData();
+                closeDeleteModal();
+            }
+        });
+
+        // Initialize
+        renderData();
+    </script>
+</body>
+
+</html>

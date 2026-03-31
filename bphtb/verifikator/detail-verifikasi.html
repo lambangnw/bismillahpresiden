@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Verifikasi - e-BPHTB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-file-contract text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">e-BPHTB</h2>
+                        <p class="text-xs text-indigo-200">Verifikator</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-home w-5 text-center"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-indigo-300 uppercase">Verifikasi</p>
+                </div>
+                <a href="verifikasi.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+                    <span class="font-medium">Verifikasi Berkas</span>
+                </a>
+                <a href="history.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-indigo-700 transition-smooth">
+                    <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+                    <span class="font-medium">Riwayat</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="lg:ml-64 transition-smooth">
+        <!-- Top Navbar -->
+        <nav class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-30 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Detail Verifikasi</h1>
+                        <p class="text-sm text-gray-500">Review data dan berikan keputusan</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="verifikasi.html"
+                        class="text-sm text-gray-500 hover:text-indigo-600 font-medium transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                    </a>
+                    <div class="h-6 w-px bg-gray-200"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center text-white font-semibold user-initials">
+                                V</div>
+                            <span
+                                class="hidden md:block text-sm font-semibold text-gray-900 user-name">Verifikator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="p-6">
+            <div id="content">
+                <div class="flex justify-center py-12">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        const user = getCurrentUser();
+        if (!user || user.role !== 'VERIFIKATOR') {
+            window.location.href = '../index.html';
+        }
+
+        if (user) {
+            document.querySelectorAll('.user-name').forEach(el => el.textContent = user.name);
+            document.querySelectorAll('.user-initials').forEach(el => el.textContent = user.name.charAt(0));
+        }
+
+        const submissionId = getQueryParam('id');
+        if (!submissionId) {
+            window.location.href = 'verifikasi.html';
+        }
+
+        // storage.js logic need to ensure we have getSubmissionById
+        const submission = getSubmissionById(submissionId);
+        // Note: I saw getSubmissionById in view_file(js/storage.js) previously.
+
+        if (!submission) {
+            showToast('Berkas tidak ditemukan', 'error');
+            setTimeout(() => window.location.href = 'verifikasi.html', 1000);
+        } else {
+            // Load content
+            document.getElementById('content').innerHTML = renderContent(submission);
+        }
+
+        function renderContent(submission) {
+            // Mock fetching PBB data (as in old file)
+            const pbb = getPBBObjectByNOP ? getPBBObjectByNOP(submission.nop) : null;
+
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Taxpayer Data -->
+                    <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 h-full">
+                        <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+                             <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">
+                                <i class="fa-solid fa-user"></i>
+                             </div>
+                             <h3 class="font-bold text-lg text-gray-900">Data Wajib Pajak</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">Nama Lengkap</p>
+                                <p class="font-semibold text-gray-900">${submission.taxpayerName}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">NIK</p>
+                                <p class="font-mono text-gray-700 bg-gray-50 inline-block px-2 py-1 rounded">${submission.taxpayerNIK}</p>
+                            </div>
+                             <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">Alamat</p>
+                                <p class="text-sm text-gray-700">${submission.taxpayerAddress}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">Notaris Pengaju</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <div class="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center text-xs text-purple-600 font-bold">
+                                         ${submission.notarisName.charAt(0)}
+                                    </div>
+                                    <span class="text-sm font-medium text-gray-700">${submission.notarisName}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Object Data -->
+                    <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 h-full">
+                        <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+                             <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-location-dot"></i>
+                             </div>
+                             <h3 class="font-bold text-lg text-gray-900">Data Objek Pajak</h3>
+                        </div>
+                         <div class="space-y-4">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">NOP PBB</p>
+                                <p class="font-mono text-lg font-bold text-indigo-600 tracking-wider">${submission.nop}</p>
+                            </div>
+                             <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">Alamat Objek / Lokasi</p>
+                                <p class="text-sm text-gray-700">${pbb ? pbb.address : 'Data PBB tidak ditemukan / Manual Input'}</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wide">Luas Tanah</p>
+                                    <p class="font-semibold text-gray-900">${pbb ? pbb.landArea + ' m²' : '-'}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase tracking-wide">Luas Bangunan</p>
+                                    <p class="font-semibold text-gray-900">${pbb ? pbb.buildingArea + ' m²' : '-'}</p>
+                                </div>
+                            </div>
+                             <div>
+                                <p class="text-xs text-gray-500 uppercase tracking-wide">NJOP / ZNT PBB</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <p class="font-semibold text-gray-900">${pbb ? formatCurrency(pbb.njop) : '-'}</p>
+                                    <span class="bg-indigo-50 text-indigo-600 text-[10px] px-2 py-0.5 rounded border border-indigo-100 flex items-center gap-1" title="Data terintegrasi langsung dengan server PBB">
+                                        <i class="fa-solid fa-cloud-arrow-down"></i> API PBB
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keringanan / Pembatalan Banner -->
+                ${submission.status === 'PEMBATALAN_PENDING' ? `
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r-xl shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-ban text-red-600 mt-1"></i>
+                        <div>
+                            <h3 class="font-bold text-red-800">Pengajuan Pembatalan SSPD</h3>
+                            <p class="text-sm text-red-700 mt-1">Alasan: <b>${submission.pembatalanReason}</b></p>
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
+                ${submission.isKeringanan && submission.status !== 'PEMBATALAN_PENDING' ? `
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-6 rounded-r-xl shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-hand-holding-dollar text-indigo-600 mt-1"></i>
+                        <div>
+                            <h3 class="font-bold text-indigo-800">Pengajuan Keringanan Pajak</h3>
+                            <p class="text-sm text-indigo-700 mt-1">Catatan Notaris: <b>${submission.notes || '-'}</b></p>
+                            <a href="${submission.keringananDocUrl || '#'}" class="mt-2 text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1"><i class="fa-solid fa-paperclip"></i> Lihat Dokumen Permohonan</a>
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
+                <!-- Transaction & Calculation -->
+                 <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 mb-6">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900">Hitungan Pajak</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                         <div class="bg-gray-50 rounded-xl p-6">
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-500 mb-1">Jenis Perolehan Hak</p>
+                                <p class="font-bold text-gray-900 text-lg">${submission.transactionType}</p>
+                            </div>
+                             <div class="mb-4">
+                                <p class="text-sm text-gray-500 mb-1">Nilai Transaksi (Pasar)</p>
+                                <p class="font-black text-indigo-600 text-2xl">${formatCurrency(submission.transactionValue)}</p>
+                            </div>
+                            
+                            <!-- Comparison Alert -->
+                            ${pbb && submission.transactionValue < pbb.njop * 0.8 ? `
+                                <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-triangle-exclamation text-red-600 mt-1"></i>
+                                        <div>
+                                            <p class="font-bold text-red-700 text-sm">Peringatan: Nilai Transaksi Rendah</p>
+                                            <p class="text-xs text-red-600 mt-1">
+                                                Nilai transaksi di bawah 80% NJOP (${formatCurrency(pbb.njop)}). 
+                                                Disarankan untuk melakukan <strong>Survey Lapangan</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fa-solid fa-check-circle text-green-600 mt-1"></i>
+                                        <div>
+                                            <p class="font-bold text-green-700 text-sm">Nilai Transaksi Wajar</p>
+                                            <p class="text-xs text-green-600 mt-1">Nilai transaksi sesuai dengan range NJOP.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">NPOP</span>
+                                <span class="font-semibold">${formatCurrency(submission.transactionValue)}</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">NPOPTKP</span>
+                                <span class="font-semibold text-red-500">- ${formatCurrency(submission.npoptkp)}</span>
+                            </div>
+                             <div class="flex justify-between items-center py-2 border-b border-gray-100 bg-gray-50 px-2 rounded">
+                                <span class="text-gray-900 font-medium">Dasar Pengenaan Pajak</span>
+                                <span class="font-semibold">${formatCurrency(submission.transactionValue - submission.npoptkp)}</span>
+                            </div>
+                             <div class="flex justify-between items-center py-4 bg-indigo-50 px-4 rounded-lg">
+                                <span class="text-indigo-900 font-bold">BPHTB Terutang (5%)</span>
+                                <span class="font-black text-2xl text-indigo-700">${formatCurrency(submission.bphtbAmount)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decision Form -->
+                <div class="bg-white rounded-xl shadow-lg border border-indigo-100 overflow-hidden">
+                     <div class="bg-gradient-to-r ${submission.status === 'PEMBATALAN_PENDING' ? 'from-red-600 to-orange-600' : 'from-indigo-600 to-purple-600'} px-6 py-4">
+                        <h3 class="font-bold text-white text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-gavel"></i> ${submission.status === 'PEMBATALAN_PENDING' ? 'Keputusan Pembatalan' : 'Keputusan Verifikasi'}
+                        </h3>
+                    </div>
+                    <div class="p-8">
+                        <form id="verificationForm" onsubmit="handleVerification(event)">
+                            ${submission.status === 'PEMBATALAN_PENDING' ? `
+                                <!-- Pembatalan Flow -->
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Keputusan Pembatalan</label>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="decision" value="ACC_BATAL" class="peer sr-only" onchange="toggleNotes()">
+                                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-red-500 peer-checked:bg-red-50 hover:bg-gray-50 transition-all text-center">
+                                                <i class="fa-solid fa-check-circle text-2xl text-red-500 mb-2 block"></i>
+                                                <span class="font-bold text-gray-900 block">Teruskan Pembatalan</span>
+                                                <span class="text-xs text-gray-500">Minta Persetujuan Akhir Kabid</span>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="decision" value="REJECT_BATAL" class="peer sr-only" onchange="toggleNotes()">
+                                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-gray-500 peer-checked:bg-gray-100 hover:bg-gray-50 transition-all text-center">
+                                                <i class="fa-solid fa-xmark-circle text-2xl text-gray-500 mb-2 block"></i>
+                                                <span class="font-bold text-gray-900 block">Tolak Pembatalan</span>
+                                                <span class="text-xs text-gray-500">Berkas kembali aktif (teruskan)</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            ` : `
+                                <!-- Normal Flow -->
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Aksi</label>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="decision" value="APPROVED" class="peer sr-only" onchange="toggleNotes()">
+                                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-green-500 peer-checked:bg-green-50 hover:bg-gray-50 transition-all text-center">
+                                                <i class="fa-solid fa-check-circle text-2xl text-green-500 mb-2 block"></i>
+                                                <span class="font-bold text-gray-900 block">Setujui</span>
+                                                <span class="text-xs text-gray-500">Teruskan ke Kabid</span>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="decision" value="SURVEY" class="peer sr-only" onchange="toggleNotes()">
+                                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:bg-gray-50 transition-all text-center">
+                                                <i class="fa-solid fa-map-location-dot text-2xl text-orange-500 mb-2 block"></i>
+                                                <span class="font-bold text-gray-900 block">Perlu Survey</span>
+                                                <span class="text-xs text-gray-500">Cek Lapangan</span>
+                                            </div>
+                                        </label>
+
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="decision" value="REJECTED" class="peer sr-only" onchange="toggleNotes()">
+                                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-red-500 peer-checked:bg-red-50 hover:bg-gray-50 transition-all text-center">
+                                                <i class="fa-solid fa-circle-xmark text-2xl text-red-500 mb-2 block"></i>
+                                                <span class="font-bold text-gray-900 block">Tolak</span>
+                                                <span class="text-xs text-gray-500">Kembalikan ke Notaris</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                ${submission.isKeringanan ? `
+                                <div class="mb-6 animate-fade-in-up" id="keringananGroup">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Rekomendasi Diskon Keringanan (%)</label>
+                                    <input type="number" id="keringananPercent" min="0" max="100" class="w-full md:w-1/3 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Misal: 50">
+                                    <p class="text-xs text-gray-500 mt-1">Diskon akan mengurangi BPHTB Terutang (keputusan final ada di Kabid).</p>
+                                </div>
+                                ` : ''}
+                            `}
+
+                            <div class="mb-6 hidden animate-fade-in-up" id="notesGroup">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Catatan / Alasan <span class="text-red-500">*</span></label>
+                                <textarea id="notes" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all" rows="4" placeholder="Jelaskan alasan keputusan Anda..."></textarea>
+                            </div>
+
+                            <div class="flex items-center gap-4 pt-4 border-t border-gray-100">
+                                <a href="verifikasi.html" class="px-6 py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition-colors w-full md:w-auto text-center">Batal</a>
+                                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-lg hover:shadow-lg transform hover:scale-105 transition-all w-full md:w-auto flex-1 md:flex-none">
+                                    Simpan Keputusan <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleNotes() {
+            const decisionInput = document.querySelector('input[name="decision"]:checked');
+            if (!decisionInput) return;
+            const decision = decisionInput.value;
+            const notesGroup = document.getElementById('notesGroup');
+
+            if (decision === 'REJECTED' || decision === 'SURVEY' || decision === 'REJECT_BATAL') {
+                notesGroup.classList.remove('hidden');
+                document.getElementById('notes').required = true;
+            } else {
+                notesGroup.classList.add('hidden');
+                document.getElementById('notes').required = false;
+            }
+        }
+
+        function handleVerification(e) {
+            e.preventDefault();
+
+            const decisionInput = document.querySelector('input[name="decision"]:checked');
+            if (!decisionInput) {
+                showToast('Pilih keputusan terlebih dahulu', 'error');
+                return;
+            }
+
+            const decision = decisionInput.value;
+            const notes = document.getElementById('notes').value;
+
+            if ((decision === 'REJECTED' || decision === 'SURVEY' || decision === 'REJECT_BATAL') && !notes.trim()) {
+                showToast('Catatan wajib diisi', 'error');
+                return;
+            }
+
+            let newStatus = '';
+            let message = '';
+
+            if (decision === 'APPROVED') {
+                newStatus = 'PENDING_KABID_APPROVAL';
+                message = 'Berkas disetujui, meneruskan ke Kabid.';
+                if (submission.isKeringanan && document.getElementById('keringananPercent')) {
+                    submission.recommendedDiscount = parseInt(document.getElementById('keringananPercent').value) || 0;
+                }
+            } else if (decision === 'SURVEY') {
+                newStatus = 'SURVEY_NEEDED';
+                message = 'Berkas ditandai perlu survey lapangan.';
+            } else if (decision === 'REJECTED') {
+                newStatus = 'REJECTED';
+                message = 'Berkas ditolak dan dikembalikan.';
+            } else if (decision === 'ACC_BATAL') {
+                newStatus = 'PENDING_KABID_APPROVAL';
+                message = 'Pembatalan disetujui Verifikator, meneruskan persetujuan pembatalan ke Kabid.';
+                submission.batalAccVerifikator = true; // flag waiting for kabid
+            } else if (decision === 'REJECT_BATAL') {
+                newStatus = 'VERIFIED'; // assuming it was already verified if they paid or whatever, or fallback
+                message = 'Pembatalan ditolak, berkas kembali dilanjutkan.';
+            }
+
+            // Update Status
+            submission.status = newStatus;
+            submission.updatedAt = new Date().toISOString();
+            submission.verifiedBy = user.name;
+            submission.verifiedAt = new Date().toISOString();
+
+            if (!submission.activities) {
+                submission.activities = [];
+            }
+            submission.activities.push({
+                timestamp: new Date().toISOString(),
+                status: newStatus,
+                notes: notes || 'Verifikasi disetujui',
+                user: user.name
+            });
+
+            saveSubmission(submission);
+
+            // Show loading overlay for effect
+            showLoading();
+
+            setTimeout(() => {
+                hideLoading();
+                showToast(message, 'success');
+                setTimeout(() => {
+                    window.location.href = 'verifikasi.html';
+                }, 1000);
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>

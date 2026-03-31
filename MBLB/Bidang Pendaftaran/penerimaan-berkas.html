@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Wajib Pajak - Bidang Pendaftaran MBLB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+</head>
+
+<body class="bg-gray-50 flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 bg-gradient-to-b from-indigo-900 to-indigo-800 text-white custom-scrollbar overflow-y-auto">
+        <div class="h-full px-3 py-4">
+            <div class="flex items-center justify-center mb-8 pb-4 border-b border-indigo-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-mountain text-2xl text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">MBLB</h2>
+                        <p class="text-xs text-indigo-200">Bidang Pendaftaran</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu space-y-2">
+                <!-- Dynamic sidebar populated by shared.js renderDynamicSidebar() -->
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="flex-1 flex flex-col min-w-0 overflow-hidden lg:ml-64 transition-smooth h-screen">
+        <!-- Top Navbar -->
+        <header class="bg-white shadow-sm z-10 sticky top-0">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-bars text-xl text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Registrasi Wajib Pajak</h1>
+                        <p class="text-sm text-gray-500">Pendaftaran Data Wajib Pajak & Objek Pajak Baru</p>
+                    </div>
+                </div>
+                <!-- Profile -->
+                <div class="relative">
+                    <button onclick="toggleDropdown('profileDropdown')"
+                        class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100">
+                        <div
+                            class="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center text-white font-semibold">
+                            FO</div>
+                    </button>
+                    <div id="profileDropdown"
+                        class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+                        <button onclick="logout()"
+                            class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Content -->
+        <main class="flex-1 overflow-y-auto p-6">
+            <!-- Progress Steps -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="flex items-center justify-between">
+                    <div class="flex-1 flex items-center">
+                        <div id="step-1-circle"
+                            class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold z-10 transition-colors">
+                            1</div>
+                        <div id="step-1-line" class="flex-1 h-1 bg-gray-300 -ml-1 transition-colors"></div>
+                    </div>
+                    <div class="flex-1 flex items-center">
+                        <div id="step-2-circle"
+                            class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-500 font-bold z-10 transition-colors">
+                            2</div>
+                        <div id="step-2-line" class="flex-1 h-1 bg-gray-300 -ml-1 transition-colors"></div>
+                    </div>
+                    <div id="step-3-circle"
+                        class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-500 font-bold z-10 transition-colors">
+                        3</div>
+                </div>
+                <div class="flex items-center justify-between mt-2 px-1">
+                    <p id="step-1-label" class="text-xs md:text-sm font-semibold text-indigo-600">Data Pemilik</p>
+                    <p id="step-2-label" class="text-xs md:text-sm text-gray-500">Data Usaha & Tambang</p>
+                    <p id="step-3-label" class="text-xs md:text-sm text-gray-500">Upload Dokumen</p>
+                </div>
+            </div>
+
+            <form id="registrationForm" class="max-w-4xl mx-auto">
+                <!-- Step 1: Data Pemilik -->
+                <div id="step-1" class="form-step">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+                                <i class="fa-solid fa-user text-indigo-600"></i>
+                            </div>
+                            Identitas Pemilik
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap Pemilik
+                                    *</label>
+                                <input type="text" id="nama" name="nama" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="Sesuai KTP">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">NIK *</label>
+                                <input type="text" id="nik" name="nik" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="16 digit NIK">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">No. Telepon / HP *</label>
+                                <input type="tel" id="telepon" name="telepon" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="08...">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Alamat Lengkap Pemilik
+                                    *</label>
+                                <textarea id="alamat_pemilik" name="alamat_pemilik" required rows="2"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="Jalan, RT/RW, Kelurahan, Kecamatan"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                                <input type="email" id="email" name="email"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="email@contoh.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Data Usaha & Tambang -->
+                <div id="step-2" class="form-step hidden">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+                                <i class="fa-solid fa-briefcase text-indigo-600"></i>
+                            </div>
+                            Data Usaha & Objek Pajak
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Badan Usaha / Tambang
+                                    *</label>
+                                <input type="text" id="namaUsaha" name="namaUsaha" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="Contoh: CV. Tambang Jaya Abadi">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Lokasi Tambang *</label>
+                                <textarea id="auditAddress" name="auditAddress" required rows="2"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="Desa/Kecamatan Lokasi Penambangan"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Jenis Mineral Utama
+                                    *</label>
+                                <select id="jenisMineral" name="jenisMineral" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none bg-white">
+                                    <option value="">Pilih Jenis Mineral</option>
+                                    <option value="tanah-urug">Tanah Urug</option>
+                                    <option value="batu-belah">Batu Belah</option>
+                                    <option value="pasir">Pasir</option>
+                                    <option value="sirtu">Sirtu (Pasir Batu)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">No. Izin / SIPB</label>
+                                <input type="text" id="noIzin" name="noIzin"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow outline-none"
+                                    placeholder="Nomor Izin Penambangan">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Upload Dokumen -->
+                <div id="step-3" class="form-step hidden">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center">
+                                <i class="fa-solid fa-file-upload text-indigo-600"></i>
+                            </div>
+                            Upload Dokumen Pendukung
+                        </h3>
+                        <div class="space-y-4">
+                            <div
+                                class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer relative group">
+                                <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                <div
+                                    class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-indigo-100 transition-colors">
+                                    <i class="fa-solid fa-id-card text-indigo-600 text-xl"></i>
+                                </div>
+                                <p class="text-sm font-bold text-gray-700">KTP Pemilik</p>
+                                <p class="text-xs text-gray-500">Drag & drop atau klik untuk upload</p>
+                            </div>
+                            <div
+                                class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:bg-gray-50 transition-colors cursor-pointer relative group">
+                                <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                <div
+                                    class="w-12 h-12 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-indigo-100 transition-colors">
+                                    <i class="fa-solid fa-file-contract text-indigo-600 text-xl"></i>
+                                </div>
+                                <p class="text-sm font-bold text-gray-700">Dokumen Perizinan (SIPB/IUP)</p>
+                                <p class="text-xs text-gray-500">Drag & drop atau klik untuk upload</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between pb-10">
+                    <button type="button" id="prevBtn" onclick="changeStep(-1)"
+                        class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-all hidden">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Kembali
+                    </button>
+                    <div class="flex-1"></div> <!-- Spacer -->
+                    <button type="button" onclick="window.location.href='dashboard.html'"
+                        class="px-6 py-3 text-gray-500 font-bold hover:text-red-600 transition-all mr-4">
+                        Batal
+                    </button>
+                    <button type="button" id="nextBtn" onclick="changeStep(1)"
+                        class="px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-bold hover:shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-0.5">
+                        Selanjutnya<i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal"
+        class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity modal">
+        <div
+            class="bg-white rounded-2xl max-w-md w-full p-8 text-center shadow-2xl transform scale-100 transition-transform">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-check text-4xl text-green-600"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Registrasi Berhasil!</h2>
+            <p class="text-gray-500 mb-6">Wajib Pajak telah berhasil didaftarkan. NPWPD telah digenerate secara
+                otomatis.</p>
+
+            <div class="bg-gray-50 rounded-xl p-4 mb-6 border border-gray-100">
+                <p class="text-xs text-gray-500 uppercase font-bold mb-1">NPWPD Baru</p>
+                <p class="font-mono text-xl font-black text-indigo-600" id="generatedNpwpd">P.1.000XXXX.XX.XX</p>
+            </div>
+
+            <button onclick="window.location.href='dashboard.html'"
+                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-200">
+                Kembali ke Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script src="../seed-data.js"></script>
+    <script src="../shared.js"></script>
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(el => el.classList.add('hidden'));
+
+            // Show current step
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+
+            // Update UI
+            updateProgress(step);
+            updateButtons(step);
+        }
+
+        function updateProgress(step) {
+            for (let i = 1; i <= totalSteps; i++) {
+                const circle = document.getElementById(`step-${i}-circle`);
+                const label = document.getElementById(`step-${i}-label`);
+                const line = document.getElementById(`step-${i}-line`);
+
+                if (i < step) {
+                    // Completed
+                    circle.className = 'w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold z-10 transition-colors';
+                    circle.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    label.classList.remove('text-indigo-600');
+                    label.classList.add('text-green-600');
+                    if (line) line.className = 'flex-1 h-1 bg-green-500 -ml-1 transition-colors';
+                } else if (i === step) {
+                    // Current
+                    circle.className = 'w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold z-10 transition-colors';
+                    circle.textContent = i;
+                    label.className = 'text-xs md:text-sm font-semibold text-indigo-600';
+                    if (line) line.className = 'flex-1 h-1 bg-gray-300 -ml-1 transition-colors';
+                } else {
+                    // Upcoming
+                    circle.className = 'w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-500 font-bold z-10 transition-colors';
+                    circle.textContent = i;
+                    label.className = 'text-xs md:text-sm text-gray-500';
+                    if (line) line.className = 'flex-1 h-1 bg-gray-300 -ml-1 transition-colors';
+                }
+            }
+        }
+
+        function updateButtons(step) {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (step === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (step === totalSteps) {
+                nextBtn.innerHTML = '<i class="fa-solid fa-save mr-2"></i>Daftarkan';
+                nextBtn.onclick = submitForm;
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya<i class="fa-solid fa-arrow-right ml-2"></i>';
+                nextBtn.onclick = () => changeStep(1);
+            }
+        }
+
+        function changeStep(direction) {
+            if (direction === 1 && !validateStep(currentStep)) return;
+
+            currentStep += direction;
+            showStep(currentStep);
+        }
+
+        function validateStep(step) {
+            const stepElement = document.getElementById(`step-${step}`);
+            const inputs = stepElement.querySelectorAll('input[required], select[required], textarea[required]');
+
+            for (let input of inputs) {
+                if (!input.value) {
+                    input.focus();
+                    input.classList.add('ring-2', 'ring-red-500');
+                    setTimeout(() => input.classList.remove('ring-2', 'ring-red-500'), 2000);
+                    showToast('Mohon lengkapi field yang bertanda *', 'error');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function submitForm() {
+            if (!validateStep(currentStep)) return;
+
+            // Collect Data
+            const nama = document.getElementById('nama').value;
+            const namaUsaha = document.getElementById('namaUsaha').value;
+            const alamat = document.getElementById('alamat_pemilik').value;
+            const email = document.getElementById('email').value;
+            const telepon = document.getElementById('telepon').value;
+
+            // Generate NPWPD
+            const generatedNpwpd = `P.1.${new Date().getFullYear()}${Math.floor(Math.random() * 10000)}.13.16`;
+
+            // Create WP Object
+            const newWp = {
+                id: 'WP' + Date.now(),
+                npwpd: generatedNpwpd,
+                nama: nama,
+                namaUsaha: namaUsaha,
+                alamat: alamat,
+                telepon: telepon,
+                email: email
+            };
+
+            // Save to LocalStorage
+            const wps = JSON.parse(localStorage.getItem('mblb_wajib_pajak') || '[]');
+            wps.push(newWp);
+            localStorage.setItem('mblb_wajib_pajak', JSON.stringify(wps));
+
+            // Show Success
+            document.getElementById('generatedNpwpd').textContent = generatedNpwpd;
+            openModal('successModal');
+        }
+
+        showStep(1);
+    </script>
+</body>
+
+</html>

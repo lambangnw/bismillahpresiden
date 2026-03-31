@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal e-BPHTB - Kabupaten Seluma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+</head>
+
+<body class="min-h-screen bg-gray-950 text-white overflow-x-hidden font-sans">
+
+    <!-- Animated Gradient Background -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-950 via-indigo-950 to-purple-950"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-slow animation-delay-3000">
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-3xl animate-breathe">
+        </div>
+        <!-- Grid pattern overlay -->
+        <div class="absolute inset-0 opacity-[0.03]"
+            style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 pt-12 pb-8 text-center px-4">
+        <div class="inline-flex items-center gap-4 mb-6 transform hover:scale-105 transition-transform cursor-pointer" onclick="window.location.reload()">
+            <div
+                class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-500/40 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                <i class="fa-solid fa-file-contract text-3xl text-white relative z-10"></i>
+            </div>
+            <div class="text-left">
+                <h1 class="text-4xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-indigo-200">e-BPHTB</h1>
+                <p class="text-sm text-indigo-300 font-bold tracking-[0.2em] uppercase opacity-80">Kabupaten Seluma</p>
+            </div>
+        </div>
+        
+        <div class="mt-4 animate-fade-in">
+            <div
+                class="inline-flex items-center gap-2 px-5 py-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-sm text-indigo-300 font-bold mb-4 backdrop-blur-md">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(74,222,128,0.5)]"></span>
+                Portal Layanan Digital — Quick Access
+            </div>
+            <h2 class="text-4xl md:text-6xl font-black mt-4 leading-tight tracking-tight">
+                Pilih Akun &
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">Masuk Sistem</span>
+            </h2>
+            <p class="text-gray-400 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">Selamat datang di portal e-BPHTB. Silakan pilih peran Anda untuk melanjutkan ke dashboard pelayanan.</p>
+        </div>
+    </header>
+
+    <!-- Portal Cards Grid -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+            <!-- Notaris -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('notaris')">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-indigo-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                            <i class="fa-solid fa-file-signature text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-indigo-300">Eksternal</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Notaris / PPAT</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">Budi Santoso, S.H., M.Kn</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Input SSPD</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Upload Dokumen</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-indigo-400 group-hover:text-indigo-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Pendaftaran -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('pendaftaran')">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-indigo-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                            <i class="fa-solid fa-user-pen text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-indigo-300">Front Office</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Admin Pendaftaran</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">Layanan pendaftaran offline & verifikasi awal berkas online.</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Garda Terdepan</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Verifikasi Awal</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-indigo-400 group-hover:text-indigo-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verifikator -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('verifikator')">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-indigo-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                            <i class="fa-solid fa-clipboard-check text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-indigo-300">Bapenda</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Verifikator</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">Seto Maheral, SE, M.Si</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Validasi Data</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Verifikasi Berkas</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-indigo-400 group-hover:text-indigo-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Surveyor -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('surveyor')">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-indigo-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                            <i class="fa-solid fa-map-location-dot text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-indigo-300">Lapangan</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Surveyor</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">Ahmad Fauzi, ST</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Validasi Lokasi</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Foto Objek</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-indigo-400 group-hover:text-indigo-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kepala Bidang -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('kabid')">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-600/30 to-pink-600/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-purple-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(168,85,247,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                            <i class="fa-solid fa-user-tie text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-indigo-300">Pimpinan</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Kepala Bidang</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">Parlyndungan Sianturi, SE, MH</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Approval</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Monitoring</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-indigo-400 group-hover:text-indigo-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kepala Dinas -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('kadis')">
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-indigo-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/25 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                            <i class="fa-solid fa-landmark text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-indigo-300">Executive</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Kepala Dinas</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">Dr. Ir. Susanto, M.Si</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Statistik PAD</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Realisasi</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-indigo-400 group-hover:text-indigo-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Sistem -->
+            <div class="portal-card group cursor-pointer" onclick="portalLogin('admin')">
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-600/30 to-slate-800/30 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative bg-gray-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-8 hover:border-slate-500/50 transition-all duration-500 group-hover:shadow-[0_0_40px_rgba(148,163,184,0.15)] group-hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-slate-500/10 rounded-full blur-2xl group-hover:bg-slate-500/20 transition-colors"></div>
+                    <div class="flex items-start justify-between mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-slate-700 to-slate-900 rounded-2xl flex items-center justify-center shadow-xl shadow-slate-900/40 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 border border-white/10">
+                            <i class="fa-solid fa-gear text-2xl text-white"></i>
+                        </div>
+                        <span class="px-4 py-1.5 bg-slate-500/10 border border-slate-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-slate-300">Superadmin</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">Admin Sistem</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6 font-medium">IT Support BPHTB</p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">User Management</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-lg text-[10px] text-gray-300 font-bold uppercase tracking-wider">Master Data</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-sm font-black text-slate-400 group-hover:text-slate-300 transition-colors uppercase tracking-widest">Masuk Sekarang</span>
+                        <div class="w-10 h-10 bg-slate-500/10 rounded-xl flex items-center justify-center group-hover:bg-slate-500/20 transition-colors">
+                            <i class="fa-solid fa-arrow-right text-sm text-slate-400 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Secondary Actions -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Tracking Card -->
+            <div class="relative bg-white/5 border border-white/10 rounded-3xl p-6 group hover:bg-white/10 hover:border-indigo-500/30 transition-all cursor-pointer overflow-hidden shadow-2xl" onclick="openTrackingModal()">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-600/10 rounded-full blur-3xl group-hover:bg-indigo-600/20 transition-colors"></div>
+                <div class="flex items-center gap-5 relative z-10">
+                    <div class="w-14 h-14 bg-indigo-600/20 rounded-2xl flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-black text-white">Cek Status Berkas</h3>
+                        <p class="text-sm text-gray-400 font-medium tracking-tight">Pantau proses pengajuan BPHTB secara real-time</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Card -->
+            <div class="relative bg-white/5 border border-white/10 rounded-3xl p-6 group hover:bg-white/10 hover:border-purple-500/30 transition-all cursor-pointer overflow-hidden shadow-2xl" onclick="window.location.href='register-notaris.html'">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-purple-600/10 rounded-full blur-3xl group-hover:bg-purple-600/20 transition-colors"></div>
+                <div class="flex items-center gap-5 relative z-10">
+                    <div class="w-14 h-14 bg-purple-600/20 rounded-2xl flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-plus text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-black text-white">Daftar Notaris Baru</h3>
+                        <p class="text-sm text-gray-400 font-medium tracking-tight">Belum punya akun? Klik untuk registrasi akun Notaris / PPAT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="mt-16 text-center animate-fade-in" style="animation-delay: 0.5s">
+            <div class="inline-flex items-center gap-8 text-xs font-black uppercase tracking-[0.3em] text-gray-500">
+                <a href="#" class="hover:text-indigo-400 transition-colors">Layanan Publik</a>
+                <span class="w-1.5 h-1.5 bg-gray-800 rounded-full"></span>
+                <a href="#" class="hover:text-indigo-400 transition-colors">Bantuan</a>
+                <span class="w-1.5 h-1.5 bg-gray-800 rounded-full"></span>
+                <a href="SRS-bphtb.html" class="hover:text-indigo-400 transition-colors">Dokumentasi SRS</a>
+            </div>
+            <p class="text-gray-600 text-[10px] mt-8 font-bold tracking-widest">&copy; 2026 E-BPHTB KABUPATEN SELUMA. POWERED BY BAPENDA.</p>
+        </div>
+    </main>
+
+    <!-- Tracking Modal (Styled for Portal) -->
+    <div id="trackingModal" class="hidden fixed inset-0 bg-gray-950/90 z-[100] flex items-center justify-center backdrop-blur-2xl p-4">
+        <div class="bg-gray-900 border border-white/10 rounded-[2.5rem] shadow-2xl w-full max-w-lg mx-4 animate-scale-up flex flex-col max-h-[90vh] overflow-hidden">
+            <div class="p-8 border-b border-white/5 flex justify-between items-center bg-white/5">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-indigo-600/20 rounded-2xl flex items-center justify-center text-indigo-400">
+                        <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-white tracking-tight">Cek Status Berkas</h3>
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Tracking Real-time</p>
+                    </div>
+                </div>
+                <button onclick="closeTrackingModal()"
+                    class="text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-2xl w-12 h-12 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-8 flex-1 overflow-y-auto custom-scrollbar">
+                <div class="mb-8">
+                    <label class="block text-[10px] font-black text-indigo-300 uppercase tracking-[0.2em] mb-3 ml-1">No. Registrasi / ID SSPD</label>
+                    <div class="flex gap-3">
+                        <input type="text" id="trackingIdInput" placeholder="CONTOH: SUB_VERIF_01"
+                            class="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-white uppercase tracking-widest font-mono text-sm transition-all outline-none">
+                        <button onclick="searchTracking()"
+                            class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black rounded-2xl hover:shadow-lg hover:shadow-indigo-500/20 transition-all transform active:scale-95 text-sm uppercase tracking-wider">
+                            Cari
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Tracking -->
+                <div id="trackingResult" class="hidden animate-fade-in">
+                    <div class="bg-white/5 rounded-3xl p-6 border border-white/10 mb-8 shadow-xl">
+                        <h4 class="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                             <span class="w-1 h-1 bg-indigo-500 rounded-full"></span> Informasi Berkas
+                        </h4>
+                        <div class="grid grid-cols-2 gap-y-6 gap-x-6">
+                            <div class="space-y-1">
+                                <span class="text-gray-500 block text-[10px] font-black uppercase tracking-widest">NOP</span>
+                                <span class="font-bold text-white text-sm" id="resNOP">-</span>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-gray-500 block text-[10px] font-black uppercase tracking-widest">Wajib Pajak</span>
+                                <span class="font-bold text-white text-sm" id="resWP">-</span>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-gray-500 block text-[10px] font-black uppercase tracking-widest">Transaksi</span>
+                                <span class="font-bold text-white text-sm" id="resTrans">-</span>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-gray-500 block text-[10px] font-black uppercase tracking-widest">Notaris</span>
+                                <span class="font-bold text-white text-sm" id="resNotaris">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-[10px] font-black text-gray-300 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                        <span class="w-1 h-1 bg-indigo-500 rounded-full"></span> Timeline Status
+                    </h4>
+                    <div id="trackingTimeline"
+                        class="space-y-8 relative before:absolute before:inset-0 before:ml-[11px] before:-translate-x-px before:h-full before:w-0.5 before:bg-white/5">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Empty/Not Found -->
+                <div id="trackingNotFound" class="hidden text-center py-12">
+                    <div
+                        class="w-20 h-20 bg-red-500/10 text-red-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-red-500/5">
+                        <i class="fa-solid fa-file-circle-xmark text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">Berkas Tidak Ditemukan</h3>
+                    <p class="text-gray-400 text-sm font-medium">Pastikan Nomor Registrasi sudah benar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loginOverlay"
+        class="fixed inset-0 z-[1000] flex items-center justify-center bg-gray-950/95 backdrop-blur-3xl opacity-0 pointer-events-none transition-all duration-700">
+        <div class="text-center scale-90 transition-transform duration-700" id="loaderContainer">
+            <div class="relative w-24 h-24 mx-auto mb-8">
+                <div class="absolute inset-0 border-[6px] border-indigo-500/10 rounded-full"></div>
+                <div class="absolute inset-0 border-[6px] border-transparent border-t-indigo-500 rounded-full animate-spin-slow"></div>
+                <div class="absolute inset-4 border-[6px] border-transparent border-t-purple-500 rounded-full animate-spin"
+                    style="animation-direction: reverse; animation-duration: 0.8s;"></div>
+            </div>
+            <h3 id="loginMessage" class="text-3xl font-black text-white mb-3 tracking-tight">Menyiapkan Dashboard</h3>
+            <p id="loginSubMessage" class="text-indigo-300/60 font-bold uppercase tracking-[0.2em] text-xs">Otentikasi Berhasil • Memuat Data...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        // Portal Login Logic
+        const roleConfig = {
+            'notaris': {
+                username: 'notaris',
+                password: 'notaris123',
+                label: 'Notaris / PPAT',
+                redirect: 'notaris/dashboard.html'
+            },
+            'pendaftaran': {
+                username: 'loket',
+                password: 'loket123',
+                label: 'Admin Pendaftaran',
+                redirect: 'pendaftaran/dashboard.html'
+            },
+            'verifikator': {
+                username: 'verifikator',
+                password: 'verifikator123',
+                label: 'Verifikator',
+                redirect: 'verifikator/dashboard.html'
+            },
+            'surveyor': {
+                username: 'surveyor',
+                password: 'surveyor123',
+                label: 'Surveyor',
+                redirect: 'surveyor/dashboard.html'
+            },
+            'kabid': {
+                username: 'kabid',
+                password: 'kabid123',
+                label: 'Kepala Bidang',
+                redirect: 'kabid/dashboard.html'
+            },
+            'kadis': {
+                username: 'kadis',
+                password: 'kadis123',
+                label: 'Kepala Dinas',
+                redirect: 'kadis/dashboard.html'
+            },
+            'admin': {
+                username: 'admin',
+                password: 'admin',
+                label: 'Admin Sistem',
+                redirect: 'admin/dashboard.html'
+            }
+        };
+
+        function portalLogin(roleId) {
+            const config = roleConfig[roleId];
+            if (!config) return;
+
+            // Authenticate using existing utils
+            const user = authenticateUser(config.username, config.password);
+            if (!user) return;
+
+            // Show Loading
+            const overlay = document.getElementById('loginOverlay');
+            const loader = document.getElementById('loaderContainer');
+            const msg = document.getElementById('loginMessage');
+            const sub = document.getElementById('loginSubMessage');
+
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100');
+            loader.classList.remove('scale-90');
+            loader.classList.add('scale-100');
+            
+            msg.textContent = `Akses ${config.label}`;
+            sub.textContent = `Otentikasi ${user.name}...`;
+
+            // Set session
+            setCurrentUser(user);
+
+            // Redirect
+            setTimeout(() => {
+                window.location.href = config.redirect;
+            }, 1000);
+        }
+
+        // Tracking Logic
+        function openTrackingModal() {
+            document.getElementById('trackingModal').classList.remove('hidden');
+            document.getElementById('trackingResult').classList.add('hidden');
+            document.getElementById('trackingNotFound').classList.add('hidden');
+            document.getElementById('trackingIdInput').value = '';
+            document.getElementById('trackingIdInput').focus();
+        }
+
+        function closeTrackingModal() {
+            document.getElementById('trackingModal').classList.add('hidden');
+        }
+
+        function getStatusTrackingBadge(status) {
+            const map = {
+                'DRAFT': { color: 'gray', text: 'Draft' },
+                'PENDING': { color: 'yellow', text: 'Verifikasi' },
+                'VERIFIED': { color: 'blue', text: 'Pembayaran' },
+                'SURVEY_NEEDED': { color: 'purple', text: 'Survey' },
+                'PENDING_KABID_APPROVAL': { color: 'indigo', text: 'Pimpinan' },
+                'REJECTED': { color: 'red', text: 'Revisi' },
+                'PEMBATALAN_PENDING': { color: 'orange', text: 'Batal' },
+                'COMPLETED': { color: 'green', text: 'Selesai' }
+            };
+            const s = map[status] || { color: 'gray', text: status };
+            return `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-${s.color}-500/10 text-${s.color}-400 border border-${s.color}-500/20">${s.text}</span>`;
+        }
+
+        function searchTracking() {
+            const id = document.getElementById('trackingIdInput').value.trim();
+            if (!id) return;
+
+            const submissions = JSON.parse(localStorage.getItem('bphtb_submissions') || '[]');
+            const submission = submissions.find(s => s.id.toLowerCase() === id.toLowerCase());
+
+            const resDiv = document.getElementById('trackingResult');
+            const notFoundDiv = document.getElementById('trackingNotFound');
+
+            if (submission) {
+                notFoundDiv.classList.add('hidden');
+                resDiv.classList.remove('hidden');
+                
+                document.getElementById('resNOP').textContent = submission.nop;
+                document.getElementById('resWP').textContent = submission.taxpayerName;
+                document.getElementById('resTrans').textContent = submission.transactionType;
+                document.getElementById('resNotaris').textContent = submission.notarisName;
+
+                const timeline = document.getElementById('trackingTimeline');
+                let html = '';
+
+                // Current Status
+                html += `
+                    <div class="relative pl-8">
+                        <div class="absolute -left-1 top-0 w-6 h-6 bg-indigo-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 z-10 border-4 border-gray-900">
+                             <i class="fa-solid fa-clock-rotate-left text-[10px]"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-sm font-black text-white uppercase tracking-tight">Status Saat Ini</h4>
+                            <span class="text-[10px] font-bold text-gray-500">${formatDate(submission.updatedAt)}</span>
+                        </div>
+                        <div class="bg-indigo-500/5 border border-indigo-500/20 rounded-2xl p-4">
+                            <div class="mb-3">${getStatusTrackingBadge(submission.status)}</div>
+                            <p class="text-xs text-gray-400 font-medium leading-relaxed italic">"${submission.notes || 'Dalam tinjauan petugas...'}"</p>
+                        </div>
+                    </div>
+                `;
+
+                // History (Reverse)
+                if (submission.activities && submission.activities.length > 0) {
+                    html += submission.activities.reverse().map(act => `
+                        <div class="relative pl-8 opacity-60">
+                            <div class="absolute -left-0.5 top-0 w-5 h-5 bg-gray-800 rounded-full flex items-center justify-center text-gray-500 z-10 border-4 border-gray-900">
+                                 <i class="fa-solid fa-circle text-[6px]"></i>
+                            </div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-xs font-bold text-gray-400 capitalize">${act.status.toLowerCase().replace(/_/g, ' ')}</h4>
+                                <span class="text-[9px] font-bold text-gray-600">${formatDate(act.timestamp)}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                timeline.innerHTML = html;
+            } else {
+                resDiv.classList.add('hidden');
+                notFoundDiv.classList.remove('hidden');
+            }
+        }
+
+        // Enter Listener
+        document.getElementById('trackingIdInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchTracking();
+        });
+
+        // Staggered Entrance
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.portal-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+
+            // Initialize Demo Data if missing core users
+            const users = JSON.parse(localStorage.getItem('bphtb_users') || '[]');
+            const hasLoket = users.some(u => u.username === 'loket');
+            if (!hasLoket) {
+                initializeDemoData();
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(1.05); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.08; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.15; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes animate-spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+        .animate-breathe { animation: breathe 8s ease-in-out infinite; }
+        .animate-spin-slow { animation: animate-spin-slow 3s linear infinite; }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+
+        @keyframes scale-up {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-scale-up { animation: scale-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+        
+        .portal-card { perspective: 1000px; }
+    </style>
+</body>
+
+</html>
